@@ -90,26 +90,55 @@
     }
     .unit-pill { background: #ebb937; color: #0e1b2b; border-color: #c99714; }
 
-    /* Highlight / Flat Mode Banner */
+    /* Highlight / Flat Mode Banner — Electric Blue Selection! */
     #highlight-banner {
       position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 15;
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(13,26,42,0.93); color: #ffffff;
-      border: 1.5px solid #ebb937;
-      padding: 6px 10px; border-radius: 999px;
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(8,22,42,0.94); color: #ffffff;
+      border: 1.5px solid #00a8ff;
+      padding: 6px 9px; border-radius: 999px;
       font-size: 11px; font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
-      max-width: calc(100vw - 18px);
+      box-shadow: 0 8px 24px rgba(0,115,230,0.32);
+      max-width: calc(100vw - 16px);
     }
-    #highlight-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+    #highlight-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; color: #7cd4ff; }
     .hb-btn {
-      background: #ebb937; color: #0e1b2b; border: none;
-      border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800;
+      background: #0095ff; color: #ffffff; border: none;
+      border-radius: 999px; padding: 4px 8.5px; font-size: 10px; font-weight: 800;
       cursor: pointer; white-space: nowrap;
     }
-    .hb-btn.secondary {
-      background: rgba(255,255,255,0.15); color: #ffffff;
+    .hb-btn.gold { background: #ebb937; color: #0e1b2b; }
+    .hb-btn.secondary { background: rgba(255,255,255,0.16); color: #ffffff; }
+
+    /* Flat Pattern Engineering Details Card */
+    #flat-details-card {
+      position: fixed; top: 118px; right: 10px; z-index: 14;
+      width: min(260px, 84vw);
+      background: rgba(10,22,38,0.93); color: #edf4fb;
+      border: 1.5px solid rgba(0,168,255,0.6);
+      border-radius: 12px; padding: 10px 11px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
     }
+    .fd-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 7px; padding-bottom: 5px;
+      border-bottom: 1px solid rgba(124,212,255,0.22);
+      font-size: 11px; font-weight: 800; color: #7cd4ff;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .fd-head-btns { display: flex; gap: 4px; }
+    .fd-head button {
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      background: rgba(0,168,255,0.2); color: #bfeaff; border: 1px solid rgba(0,168,255,0.4);
+      cursor: pointer;
+    }
+    .fd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+    .fd-item { display: flex; flex-direction: column; gap: 1px; }
+    .fd-item.full { grid-column: 1 / -1; }
+    .fd-lbl { font-size: 9px; color: #8cb2d6; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    .fd-val { font-size: 11.5px; color: #ffffff; font-weight: 700; word-break: break-word; }
 
     /* Measure Readout */
     #measure-banner {
@@ -166,11 +195,15 @@
       font-size: 11px; border: 1px solid transparent;
       background: rgba(128,145,165,0.12);
     }
-    .part-row.selected { border-color: #d49a16; background: rgba(235,185,55,0.24); }
+    .part-row.selected { border-color: #0095ff; background: rgba(0,149,255,0.18); }
     .part-row.hidden-part { opacity: 0.45; }
+    .part-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; cursor: pointer; }
     .part-name {
-      flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      cursor: pointer; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-weight: 700;
+    }
+    .part-sub {
+      font-size: 9px; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .part-flat-btn {
       font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 5px;
@@ -326,9 +359,21 @@
   </header>
 
   <div id="highlight-banner" class="hidden">
-    <span id="highlight-text">Part Highlighted</span>
-    <button class="hb-btn hidden" id="btnToggleFlat">FLAT</button>
-    <button class="hb-btn secondary" id="btnBackAssy">Full Assy</button>
+    <span id="highlight-text">Part Selected</span>
+    <button class="hb-btn" id="btnIsolate">Isolate</button>
+    <button class="hb-btn gold hidden" id="btnToggleFlat">FLAT</button>
+    <button class="hb-btn secondary" id="btnBackAssy">Full</button>
+  </div>
+
+  <div id="flat-details-card" class="hidden">
+    <div class="fd-head">
+      <span>Flat Specs</span>
+      <div class="fd-head-btns">
+        <button id="btnCopySpecs">Copy</button>
+        <button id="btnCloseSpecs">✕</button>
+      </div>
+    </div>
+    <div class="fd-grid" id="flat-details-grid"></div>
   </div>
 
   <div id="measure-banner" class="hidden">
@@ -425,7 +470,10 @@
     const toastEl = document.getElementById('toast');
     const highlightBanner = document.getElementById('highlight-banner');
     const highlightText = document.getElementById('highlight-text');
+    const btnIsolate = document.getElementById('btnIsolate');
     const btnToggleFlat = document.getElementById('btnToggleFlat');
+    const flatDetailsCard = document.getElementById('flat-details-card');
+    const flatDetailsGrid = document.getElementById('flat-details-grid');
 
     function showToast(msg, ms = 2600) {
       toastEl.textContent = msg;
@@ -526,6 +574,7 @@
     let assyRoot = null;          // Kept cached so switching FLAT <-> 3D Assembly is instant!
     let flatRoot = null;
     let inFlatMode = false;
+    let isIsolated = false;
     let activePartMeta = null;    // Metadata entry for currently highlighted/flat part
     let currentMeta = null;
     let currentFileUrl = null;
@@ -710,6 +759,13 @@
       const hasSel = selectedIndices.size > 0;
       partEntries.forEach((p, idx) => {
         const isSel = selectedIndices.has(idx);
+        if (isIsolated && hasSel) {
+          p.mesh.visible = isSel;
+        } else if (!isIsolated && !inFlatMode) {
+          if (p.userHidden) p.mesh.visible = false;
+          else p.mesh.visible = true;
+        }
+
         const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
         mats.forEach(m => {
           if (!m) return;
@@ -718,22 +774,90 @@
             m.opacity = p.origOpacity;
             m.depthWrite = true;
             if (m.emissive) {
-              m.emissive.setHex(hasSel && isSel ? 0x5c3e00 : 0x000000);
-              m.emissiveIntensity = hasSel && isSel ? 0.35 : 0;
+              // Crisp ELECTRIC BLUE highlight glow (stands out clearly against bronze & steel!)
+              m.emissive.setHex(hasSel && isSel && !isIsolated ? 0x0066dd : 0x000000);
+              m.emissiveIntensity = hasSel && isSel && !isIsolated ? 0.36 : 0;
             }
           } else {
             m.transparent = true;
-            m.opacity = 0.2;
+            m.opacity = 0.16;
             m.depthWrite = false;
             if (m.emissive) m.emissive.setHex(0x000000);
           }
         });
         if (p.edgeLine) {
           p.edgeLine.visible = edgesOn;
-          p.edgeLine.material.color.setHex(hasSel && isSel ? 0xffc83b : 0x161d26);
-          p.edgeLine.material.opacity = hasSel && isSel ? 0.95 : (hasSel ? 0.12 : 0.42);
+          p.edgeLine.material.color.setHex(hasSel && isSel ? 0x00a8ff : 0x161d26);
+          p.edgeLine.material.opacity = hasSel && isSel ? 0.98 : (hasSel ? 0.1 : 0.42);
         }
       });
+    }
+
+    function zoomToSelectedMeshes() {
+      if (selectedIndices.size === 0) return;
+      const box = new THREE.Box3();
+      let found = false;
+      selectedIndices.forEach(idx => {
+        const p = partEntries[idx];
+        if (p && p.mesh) { box.expandByObject(p.mesh); found = true; }
+      });
+      if (!found || box.isEmpty()) return;
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+      const vFov = camera.fov * (Math.PI / 180);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.35));
+      const fitDist = Math.max((size.y / 2) / Math.tan(vFov / 2), (Math.max(size.x, size.z) / 2) / Math.tan(hFov / 2)) * 2.05;
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
+      if (dir.lengthSq() < 0.01) dir.set(0.45, 0.25, 0.85).normalize();
+      controls.target.copy(center);
+      camera.position.copy(center).addScaledVector(dir, Math.max(fitDist, maxDim * 1.4));
+      controls.update();
+    }
+
+    function renderFlatDetailsCard(pm) {
+      if (!pm || !inFlatMode) { flatDetailsCard.classList.add('hidden'); return; }
+      const rawSize = (pm.flatSize || '').replace(/^Size:\s*/i, '').trim();
+      let dispSize = rawSize || '—';
+      let areaStr = '—';
+      const m = rawSize.match(/([\d.]+)\s*x\s*([\d.]+)/i);
+      if (m) {
+        const lMm = parseFloat(m[1]), wMm = parseFloat(m[2]);
+        if (useInches) dispSize = `${(lMm / 25.4).toFixed(2)} x ${(wMm / 25.4).toFixed(2)} in`;
+        else dispSize = `${lMm.toFixed(1)} x ${wMm.toFixed(1)} mm`;
+        const sqft = (lMm * wMm) / 92903.04;
+        const sqm = (lMm * wMm) / 1000000;
+        areaStr = useInches ? `${sqft.toFixed(2)} sq.ft` : `${sqm.toFixed(3)} m² (${sqft.toFixed(2)} ft²)`;
+      }
+      const thickStr = pm.thicknessMm ? (useInches ? `${(Number(pm.thicknessMm) / 25.4).toFixed(3)} in` : `${pm.thicknessMm} mm`) : '—';
+      const bendsStr = (pm.bends !== undefined && pm.bends !== '') ? String(pm.bends) : '—';
+      const wtStr = pm.weightKg && Number(pm.weightKg) > 0
+        ? (useInches ? `${(Number(pm.weightKg) * 2.20462).toFixed(2)} lb` : `${Number(pm.weightKg).toFixed(2)} kg`)
+        : '—';
+      const holeCount = (pm.holeCount !== undefined && pm.holeCount !== '') ? Number(pm.holeCount) : null;
+      const holeDiaStr = (pm.holeDetails || (holeCount === 0 ? 'None (0)' : '—')).replace(/\bDia\s+/gi, 'Ø').replace(/x\s+Ø/gi, '× Ø');
+      const slotStr = (pm.slotCount && Number(pm.slotCount) > 0) ? `${pm.slotCount} cutouts/slots` : '';
+
+      const items = [
+        { lbl: 'Flat Size', val: dispSize, full: true },
+        { lbl: 'Thickness', val: thickStr },
+        { lbl: 'Bends', val: bendsStr },
+        { lbl: 'Weight', val: wtStr },
+        { lbl: 'Blank Area', val: areaStr },
+        { lbl: `Round Holes${holeCount !== null ? ` (${holeCount})` : ''}`, val: holeDiaStr, full: true }
+      ];
+      if (slotStr) items.push({ lbl: 'Other Cutouts', val: slotStr, full: true });
+
+      flatDetailsGrid.innerHTML = items.map(it =>
+        `<div class="fd-item${it.full ? ' full' : ''}"><span class="fd-lbl">${it.lbl}</span><span class="fd-val">${it.val}</span></div>`
+      ).join('');
+      flatDetailsCard.classList.remove('hidden');
+    }
+
+    function hierarchyMatchesKey(hay, key) {
+      if (!hay || !key) return false;
+      const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`, 'i').test(hay);
     }
 
     function findPartMetaForMesh(entry) {
@@ -742,7 +866,7 @@
       for (const key of Object.keys(currentMeta.parts)) {
         const pm = currentMeta.parts[key];
         const mKey = (pm.match || '').toLowerCase();
-        if (mKey && hay.includes(mKey)) return pm;
+        if (mKey && hierarchyMatchesKey(hay, mKey)) return pm;
       }
       return null;
     }
@@ -761,11 +885,24 @@
           const isSel = activePartMeta && activePartMeta === pm;
           row.className = 'part-row' + (isSel ? ' selected' : '');
 
+          const info = document.createElement('div');
+          info.className = 'part-info';
+          info.onclick = () => highlightByPartMeta(pm);
           const name = document.createElement('span');
           name.className = 'part-name';
           name.textContent = `#${k} ${pm.name}`;
-          name.onclick = () => highlightByPartMeta(pm);
-          row.appendChild(name);
+          info.appendChild(name);
+          const subBits = [];
+          if (pm.thicknessMm) subBits.push(`${pm.thicknessMm}mm`);
+          if (pm.bends !== undefined && pm.bends !== '') subBits.push(`${pm.bends}B`);
+          if (pm.holeCount !== undefined && pm.holeCount !== '') subBits.push(`${pm.holeCount}H`);
+          if (subBits.length) {
+            const sub = document.createElement('span');
+            sub.className = 'part-sub';
+            sub.textContent = subBits.join(' • ');
+            info.appendChild(sub);
+          }
+          row.appendChild(info);
 
           if (pm.flatFile) {
             const fb = document.createElement('button');
@@ -808,7 +945,8 @@
         eye.textContent = p.mesh.visible ? '👁' : '🚫';
         eye.onclick = (e) => {
           e.stopPropagation();
-          p.mesh.visible = !p.mesh.visible;
+          p.userHidden = p.mesh.visible;
+          p.mesh.visible = !p.userHidden;
           buildPartsDrawer();
         };
 
@@ -831,44 +969,50 @@
     function showHighlightBanner(label, pm) {
       highlightText.textContent = inFlatMode ? `FLAT: ${label}` : label;
       if (inFlatMode) {
+        btnIsolate.classList.add('hidden');
         btnToggleFlat.textContent = '3D VIEW';
         btnToggleFlat.classList.remove('hidden');
-      } else if (pm && pm.flatFile) {
-        btnToggleFlat.textContent = 'FLAT';
-        btnToggleFlat.classList.remove('hidden');
       } else {
-        btnToggleFlat.classList.add('hidden');
+        btnIsolate.classList.remove('hidden');
+        btnIsolate.textContent = isIsolated ? 'Un-Isolate' : 'Isolate';
+        if (pm && pm.flatFile) {
+          btnToggleFlat.textContent = 'FLAT';
+          btnToggleFlat.classList.remove('hidden');
+        } else {
+          btnToggleFlat.classList.add('hidden');
+        }
       }
       highlightBanner.classList.remove('hidden');
     }
 
-    function highlightByPartMeta(pm) {
+    function highlightByPartMeta(pm, autoZoom = true) {
       if (!pm) return;
       if (inFlatMode) restoreAssemblyView();
 
       activePartMeta = pm;
+      isIsolated = false;
       const mKey = (pm.match || '').toLowerCase();
       selectedIndices.clear();
 
       if (mKey) {
         partEntries.forEach((p, idx) => {
-          if (p.fullHierarchy.includes(mKey)) {
+          if (hierarchyMatchesKey(p.fullHierarchy, mKey)) {
             selectedIndices.add(idx);
           }
         });
       }
 
       if (selectedIndices.size === 0) {
-        // Fallback: try base name before "("
         const shortKey = (pm.name || '').split('(')[0].trim().toLowerCase();
         if (shortKey) {
           partEntries.forEach((p, idx) => {
-            if (p.fullHierarchy.includes(shortKey)) selectedIndices.add(idx);
+            if (hierarchyMatchesKey(p.fullHierarchy, shortKey)) selectedIndices.add(idx);
           });
         }
       }
 
       applySelectionVisuals();
+      if (autoZoom && selectedIndices.size > 0) zoomToSelectedMeshes();
       showHighlightBanner(pm.name, pm);
       buildPartsDrawer();
     }
@@ -876,12 +1020,15 @@
     function clearHighlight() {
       selectedIndices.clear();
       activePartMeta = null;
+      isIsolated = false;
+      flatDetailsCard.classList.add('hidden');
       if (inFlatMode) {
         restoreAssemblyView();
         return;
       }
       applySelectionVisuals();
       highlightBanner.classList.add('hidden');
+      fitCamera(currentRoot, 1.62);
       buildPartsDrawer();
     }
 
@@ -932,6 +1079,7 @@
 
           updateHeaderMeta();
           showHighlightBanner(pm.name, pm);
+          renderFlatDetailsCard(pm);
           document.getElementById('parts-drawer').classList.add('hidden');
           document.getElementById('btnParts').classList.remove('active');
           overlay.classList.add('hidden');
@@ -961,6 +1109,7 @@
       fitCamera(assyRoot, 1.62);
       applySelectionVisuals();
       updateHeaderMeta();
+      flatDetailsCard.classList.add('hidden');
       if (activePartMeta) showHighlightBanner(activePartMeta.name, activePartMeta);
       else highlightBanner.classList.add('hidden');
       buildPartsDrawer();
@@ -1155,33 +1304,90 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // --- Tap-to-Measure ---
+    // --- Direct 3D Tap-to-Select Part (Electric Blue -> Isolate -> FLAT!) + Tap-to-Measure ---
     const raycaster = new THREE.Raycaster();
-    let downX = 0, downY = 0;
-    renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    let downX = 0, downY = 0, downTime = 0, downPtrId = null, multiTouch = false;
+    const activePtrs = new Set();
+    renderer.domElement.addEventListener('pointerdown', e => {
+      activePtrs.add(e.pointerId);
+      if (activePtrs.size > 1) { multiTouch = true; return; }
+      multiTouch = false;
+      downPtrId = e.pointerId;
+      downX = e.clientX;
+      downY = e.clientY;
+      downTime = performance.now();
+    });
+    renderer.domElement.addEventListener('pointercancel', e => {
+      activePtrs.delete(e.pointerId);
+      if (activePtrs.size === 0) downPtrId = null;
+    });
     renderer.domElement.addEventListener('pointerup', e => {
-      if (!measureActive || !currentRoot) return;
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      activePtrs.delete(e.pointerId);
+      if (!currentRoot) return;
+      if (multiTouch || e.pointerId !== downPtrId) {
+        if (activePtrs.size === 0) { multiTouch = false; downPtrId = null; }
+        return;
+      }
+      downPtrId = null;
+      const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      const elapsed = performance.now() - downTime;
+      // Generous mobile tap tolerance (high-DPI thumbs move 8–16px even on a quick tap!)
+      if (moveDist > 18 || elapsed > 550) return;
+
       const rect = renderer.domElement.getBoundingClientRect();
       const mouse = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(mouse, camera);
       const hits = raycaster.intersectObject(currentRoot, true).filter(h => h.object.isMesh && h.object.visible);
-      if (!hits.length) return;
-      const pt = hits[0].point.clone();
-      if (measurePts.length >= 2) clearMeasurements();
-      measurePts.push(pt);
-      const dot = new THREE.Mesh(
-        new THREE.SphereGeometry(modelMaxDim * 0.013, 16, 16),
-        new THREE.MeshBasicMaterial({ color: 0xebb937, depthTest: false })
-      );
-      dot.position.copy(pt); dot.renderOrder = 999; scene.add(dot); measureMarkers.push(dot);
-      if (measurePts.length === 1) measureText.textContent = 'Tap 2nd point';
-      else {
-        measureLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(measurePts), new THREE.LineBasicMaterial({ color: 0xebb937, depthTest: false }));
-        measureLine.renderOrder = 998; scene.add(measureLine);
-        measureLabel.classList.remove('hidden');
-        updateMeasureLabelPos();
+
+      // Mode A: Measure Tool Active
+      if (measureActive) {
+        if (!hits.length) return;
+        const pt = hits[0].point.clone();
+        if (measurePts.length >= 2) clearMeasurements();
+        measurePts.push(pt);
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(modelMaxDim * 0.013, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0x00a8ff, depthTest: false })
+        );
+        dot.position.copy(pt); dot.renderOrder = 999; scene.add(dot); measureMarkers.push(dot);
+        if (measurePts.length === 1) measureText.textContent = 'Tap 2nd point';
+        else {
+          measureLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(measurePts), new THREE.LineBasicMaterial({ color: 0x00a8ff, depthTest: false }));
+          measureLine.renderOrder = 998; scene.add(measureLine);
+          measureLabel.classList.remove('hidden');
+          updateMeasureLabelPos();
+        }
+        return;
       }
+
+      // Mode B: Direct Manual Part Selection in 3D Assembly!
+      if (inFlatMode) return;
+      if (!hits.length) {
+        if (selectedIndices.size > 0 && !isIsolated) clearHighlight();
+        return;
+      }
+      if (partEntries.length <= 1) {
+        showToast('Single-mesh model hai — .GLB multi-part assembly open karein!');
+      }
+      // Prefer hitting a non-ghosted or closest visible mesh cleanly
+      const hitMesh = hits[0].object;
+      const hitIdx = partEntries.findIndex(p => p.mesh === hitMesh);
+      if (hitIdx < 0) return;
+      const pEntry = partEntries[hitIdx];
+      const matchedPm = findPartMetaForMesh(pEntry);
+      activePartMeta = matchedPm;
+      isIsolated = false;
+      selectedIndices = new Set([hitIdx]);
+      // Only group sibling meshes when a distinct part match exists (never match Part1 -> Part10!)
+      if (matchedPm && matchedPm.match) {
+        const mKey = matchedPm.match.toLowerCase();
+        partEntries.forEach((p, i) => {
+          if (hierarchyMatchesKey(p.fullHierarchy, mKey)) selectedIndices.add(i);
+        });
+      }
+      applySelectionVisuals();
+      showHighlightBanner(matchedPm ? matchedPm.name : pEntry.name, matchedPm);
+      buildPartsDrawer();
     });
 
     // --- AR Mode ---
@@ -1210,6 +1416,28 @@
     };
 
     // --- Controls ---
+    btnIsolate.onclick = () => {
+      if (selectedIndices.size === 0) return;
+      isIsolated = !isIsolated;
+      applySelectionVisuals();
+      if (isIsolated) zoomToSelectedMeshes();
+      else fitCamera(currentRoot, 1.62);
+      showHighlightBanner(activePartMeta ? activePartMeta.name : highlightText.textContent, activePartMeta);
+    };
+    document.getElementById('btnCopySpecs').onclick = async () => {
+      if (!activePartMeta) return;
+      const txt = [
+        `Part: ${activePartMeta.name}`,
+        `Flat Size: ${activePartMeta.flatSize || '—'}`,
+        `Thickness: ${activePartMeta.thicknessMm ? activePartMeta.thicknessMm + ' mm' : '—'}`,
+        `Bends: ${activePartMeta.bends ?? '—'}`,
+        `Holes: ${activePartMeta.holeCount ?? '—'} (${activePartMeta.holeDetails || '—'})`,
+        `Weight: ${activePartMeta.weightKg ? activePartMeta.weightKg + ' kg' : '—'}`
+      ].join('\n');
+      try { await navigator.clipboard.writeText(txt); showToast('Flat specs copied!'); }
+      catch (_) { showToast('Copy not supported on this browser'); }
+    };
+    document.getElementById('btnCloseSpecs').onclick = () => flatDetailsCard.classList.add('hidden');
     btnToggleFlat.onclick = () => {
       if (inFlatMode) restoreAssemblyView();
       else if (activePartMeta) openFlatForPart(activePartMeta);
@@ -1221,6 +1449,7 @@
       e.target.textContent = useInches ? 'in' : 'mm';
       updateHeaderMeta();
       updateMeasureLabelPos();
+      if (inFlatMode && activePartMeta) renderFlatDetailsCard(activePartMeta);
     };
     document.getElementById('btnParts').onclick = (e) => {
       const dr = document.getElementById('parts-drawer');
