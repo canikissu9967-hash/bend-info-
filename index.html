@@ -676,13 +676,12 @@
       edgeLines.push(line);
     }
 
-    // TRUE-COLOR Material Preserver (keeps SolidWorks exact bronze, brown & blue-grey steel!)
+    // TRUE-COLOR Material Preserver (FrontSide kills 0.8mm thin-sheet Z-fighting!)
     function tuneMaterial(mat) {
       if (!mat) return mat;
       const clone = mat.clone();
-      clone.side = THREE.DoubleSide;
+      clone.side = THREE.FrontSide;
       if (clone.isMeshStandardMaterial) {
-        // Keep SolidWorks exported color UNTOUCHED — only tame extreme mirror/chalk values!
         if (clone.metalness !== undefined) {
           clone.metalness = Math.min(clone.metalness, 0.52);
         }
@@ -725,8 +724,9 @@
       const fitH = (Math.max(size.x, size.z) / 2) / Math.tan(hFov / 2);
       const fitDist = Math.max(fitV, fitH) * extraMargin;
 
-      camera.near = Math.max(maxDim / 6000, 0.001);
-      camera.far = maxDim * 60;
+      // Tight near/far ratio gives 1000x sharper depth precision on thin 0.8mm sheets!
+      camera.near = Math.max(maxDim * 0.04, 0.005);
+      camera.far = Math.max(maxDim * 18, 20);
       camera.updateProjectionMatrix();
 
       initialTarget.set(0, 0, 0);
@@ -1061,7 +1061,7 @@
           gScene.traverse(node => {
             if (node.isMesh) {
               node.castShadow = true;
-              node.receiveShadow = true;
+              node.receiveShadow = false; // Prevents shadow-acne patches on 0.8mm sheet metal!
               node.material = Array.isArray(node.material) ? node.material.map(tuneMaterial) : tuneMaterial(node.material);
               addCreaseEdges(node, 32, 0.55);
             }
@@ -1126,7 +1126,7 @@
       });
       const mesh = new THREE.Mesh(geometry, mat);
       mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.receiveShadow = false; // Prevents shadow-acne patches on thin sheets!
       addCreaseEdges(mesh, 30, 0.45);
       const group = new THREE.Group();
       group.add(mesh);
@@ -1158,7 +1158,7 @@
       gltfScene.traverse(node => {
         if (node.isMesh) {
           node.castShadow = true;
-          node.receiveShadow = true;
+          node.receiveShadow = false; // Keeps floor shadow while eliminating self-shadow acne!
           node.material = Array.isArray(node.material) ? node.material.map(tuneMaterial) : tuneMaterial(node.material);
           addCreaseEdges(node, 38, 0.42);
           const firstMat = Array.isArray(node.material) ? node.material[0] : node.material;
