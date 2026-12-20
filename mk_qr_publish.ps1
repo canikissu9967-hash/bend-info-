@@ -13,6 +13,11 @@ param(
     [Parameter(Mandatory = $false)][string]$PartIndex = "",
     [Parameter(Mandatory = $false)][string]$MatchKey = "",
     [Parameter(Mandatory = $false)][string]$FlatFile = "",
+    [Parameter(Mandatory = $false)][string]$ThicknessMm = "",
+    [Parameter(Mandatory = $false)][string]$Bends = "",
+    [Parameter(Mandatory = $false)][string]$HoleCount = "",
+    [Parameter(Mandatory = $false)][string]$HoleDetails = "",
+    [Parameter(Mandatory = $false)][string]$SlotCount = "",
     [Parameter(Mandatory = $false)][switch]$RegisterPartOnly,
     [Parameter(Mandatory = $false)][switch]$AutoPush,
     [Parameter(Mandatory = $false)][switch]$SkipPush,
@@ -137,11 +142,16 @@ if ($RegisterPartOnly) {
     }
 
     $partsHash[$PartIndex] = [ordered]@{
-        name     = $Title
-        match    = $MatchKey
-        flatFile = $flatFileName
-        flatSize = $SizeText
-        weightKg = $WeightKg
+        name        = $Title
+        match       = $MatchKey
+        flatFile    = $flatFileName
+        flatSize    = $SizeText
+        weightKg    = $WeightKg
+        thicknessMm = $ThicknessMm
+        bends       = $Bends
+        holeCount   = $HoleCount
+        holeDetails = $HoleDetails
+        slotCount   = $SlotCount
     }
 
     # Rebuild ordered metadata cleanly (PowerShell 5.1 safe!)
