@@ -27,31 +27,31 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
     }
-    /* Crisp Cyber Studio Backdrop (bright enough behind 3D model so bronze & dark metal pop!) */
-    #canvas-wrap {
-      position: fixed; inset: 0;
+    /* Crisp Cyber Studio Backdrop sits on body; grid sits BEHIND 3D canvas; ZERO lines on the model! */
+    body {
       background: radial-gradient(circle at 50% 48%, #263d54 0%, #0d1d2e 52%, #030a12 100%);
-      transition: background 0.3s ease;
     }
-    body.theme-light #canvas-wrap {
+    body.theme-light {
       background: radial-gradient(circle at 50% 44%, #dce4ee 0%, #b5c1d0 58%, #8594a8 100%);
     }
-    body.theme-dark #canvas-wrap {
+    body.theme-dark {
       background: radial-gradient(circle at 50% 46%, #142233 0%, #070e18 60%, #02050a 100%);
     }
-    /* Subtle tactical CAD grid & scanlines */
+    #canvas-wrap {
+      position: fixed; inset: 0; z-index: 2;
+      background: transparent;
+    }
+    /* Subtle tactical CAD grid BEHIND the 3D model (never covers the metal surface!) */
     .hud-grid-bg {
       position: fixed; inset: 0; pointer-events: none; z-index: 1;
       background-image:
-        linear-gradient(rgba(var(--accent-rgb), 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--accent-rgb), 0.055) 1px, transparent 1px);
+        linear-gradient(rgba(var(--accent-rgb), 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.065) 1px, transparent 1px);
       background-size: 38px 38px;
-      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.9) 100%);
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.92) 100%);
     }
-    .hud-scanlines {
-      position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.22;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
-    }
+    /* Disable scanlines over 3D viewport so assembly surface is 100% razor-clean */
+    .hud-scanlines { display: none; }
     /* 4-Corner Glowing HUD Framing Brackets */
     .hud-corner {
       position: fixed; width: 20px; height: 20px; pointer-events: none; z-index: 9;
@@ -103,16 +103,17 @@
       50% { transform: translateY(20px); opacity: 0.95; }
     }
     .hud-tag {
-      display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px;
-      font-family: var(--font-mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.06em;
+      display: inline-block; margin-left: 4px; padding: 1px 4px; border-radius: 3px;
+      font-family: var(--font-mono); font-size: 7px; font-weight: 800; letter-spacing: 0.05em;
       background: rgba(var(--accent-rgb), 0.14); color: var(--accent);
       border: 1px solid rgba(var(--accent-rgb), 0.45); vertical-align: middle;
     }
+    @media (max-width: 440px) { .hud-tag { display: none; } }
     .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .brand-tag-row { display: flex; align-items: center; gap: 4px; }
     .brand-tag {
       font-family: var(--font-mono);
-      font-size: 9px; font-weight: 900; letter-spacing: 0.08em;
+      font-size: 8px; font-weight: 900; letter-spacing: 0.05em;
       color: var(--accent); text-transform: uppercase;
       text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
