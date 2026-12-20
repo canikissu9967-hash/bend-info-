@@ -6,42 +6,73 @@
   <title>MK the Reverse Engineer — RealView 3D Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    /* === AUTO-NEST PRO J.A.R.V.I.S. CYBER-HUD THEME === */
+    :root {
+      --accent: #00f0ff;
+      --accent-rgb: 0, 240, 255;
+      --success: #00ff9d;
+      --warning: #ffb300;
+      --danger: #ff2a6d;
+      --hud-bg: rgba(4, 15, 28, 0.90);
+      --hud-border: rgba(var(--accent-rgb), 0.42);
+      --font-mono: "Consolas", "Courier New", ui-monospace, monospace;
+    }
+    body[data-hud="amber"] { --accent: #ffb300; --accent-rgb: 255, 179, 0; }
+    body[data-hud="green"] { --accent: #00ff9d; --accent-rgb: 0, 255, 157; }
+    body[data-hud="crimson"] { --accent: #ff2a6d; --accent-rgb: 255, 42, 109; }
+
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #aeb8c5; color: #122030;
+      background: #030a12; color: #e8f5ff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
-      transition: background 0.25s ease, color 0.25s ease;
     }
-    body.theme-dark { background: #141c26; color: #edf2f8; }
-    body.theme-light { background: #e8edf2; color: #122030; }
-
-    /* Default Studio = balanced cool slate-grey so BOTH dark bronze & light steel pop sharply! */
+    /* Crisp Cyber Studio Backdrop (bright enough behind 3D model so bronze & dark metal pop!) */
     #canvas-wrap {
       position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 42%, #dde3ea 0%, #bcc6d3 58%, #8f9cad 100%);
+      background: radial-gradient(circle at 50% 48%, #263d54 0%, #0d1d2e 52%, #030a12 100%);
       transition: background 0.3s ease;
     }
-    body.theme-dark #canvas-wrap {
-      background: radial-gradient(circle at 50% 38%, #2c384a 0%, #1a2330 58%, #0e141d 100%);
-    }
     body.theme-light #canvas-wrap {
-      background: radial-gradient(circle at 50% 38%, #f8fafc 0%, #e4e9f0 56%, #c7d0dc 100%);
+      background: radial-gradient(circle at 50% 44%, #dce4ee 0%, #b5c1d0 58%, #8594a8 100%);
     }
+    body.theme-dark #canvas-wrap {
+      background: radial-gradient(circle at 50% 46%, #142233 0%, #070e18 60%, #02050a 100%);
+    }
+    /* Subtle tactical CAD grid & scanlines */
+    .hud-grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        linear-gradient(rgba(var(--accent-rgb), 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.055) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.9) 100%);
+    }
+    .hud-scanlines {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.22;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+    }
+    /* 4-Corner Glowing HUD Framing Brackets */
+    .hud-corner {
+      position: fixed; width: 20px; height: 20px; pointer-events: none; z-index: 9;
+      border-color: var(--accent); border-style: solid; opacity: 0.72;
+      filter: drop-shadow(0 0 5px var(--accent));
+    }
+    .hud-corner.tl { top: 68px; left: 8px; border-width: 2px 0 0 2px; }
+    .hud-corner.tr { top: 68px; right: 8px; border-width: 2px 2px 0 0; }
+    .hud-corner.bl { bottom: 64px; left: 8px; border-width: 0 0 2px 2px; }
+    .hud-corner.br { bottom: 64px; right: 8px; border-width: 0 2px 2px 0; }
 
-    /* Header */
+    /* Top HUD Command Bar */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 12;
-      padding: 10px 12px 18px;
-      background: linear-gradient(180deg, rgba(220,227,235,0.92) 0%, rgba(220,227,235,0.45) 75%, rgba(220,227,235,0) 100%);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      pointer-events: none;
-    }
-    body.theme-dark header {
-      background: linear-gradient(180deg, rgba(16,22,32,0.92) 0%, rgba(16,22,32,0.45) 75%, rgba(16,22,32,0) 100%);
-    }
-    body.theme-light header {
-      background: linear-gradient(180deg, rgba(248,250,252,0.92) 0%, rgba(248,250,252,0.45) 75%, rgba(248,250,252,0) 100%);
+      padding: 8px 12px;
+      background: linear-gradient(180deg, rgba(2,12,24,0.96) 0%, rgba(3,16,30,0.88) 100%);
+      border-bottom: 1px solid var(--hud-border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(var(--accent-rgb), 0.18);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: auto;
     }
     .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
     /* EXACT Auto-Nest Pro Live Reactor MK Logo CSS */
@@ -73,71 +104,73 @@
     }
     .hud-tag {
       display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px;
-      font-family: Consolas, monospace; font-size: 8px; font-weight: 800; letter-spacing: 0.06em;
-      background: rgba(0,240,255,0.16); color: #007d8a; border: 1px solid rgba(0,240,255,0.45);
-      vertical-align: middle;
+      font-family: var(--font-mono); font-size: 7.5px; font-weight: 800; letter-spacing: 0.06em;
+      background: rgba(var(--accent-rgb), 0.14); color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.45); vertical-align: middle;
     }
-    body.theme-dark .hud-tag { background: rgba(0,240,255,0.14); color: #00f0ff; }
     .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .brand-tag-row { display: flex; align-items: center; gap: 5px; }
+    .brand-tag-row { display: flex; align-items: center; gap: 4px; }
     .brand-tag {
-      font-size: 9.5px; font-weight: 900; letter-spacing: 0.09em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #a67108 0%, #f5cb52 38%, #00a8c8 62%, #a67108 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: mkShimmer 4s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 9px; font-weight: 900; letter-spacing: 0.08em;
+      color: var(--accent); text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.theme-dark .brand-tag {
-      background: linear-gradient(90deg, #ebb937 0%, #fff4bf 38%, #3fd4f0 62%, #ebb937 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    @keyframes mkShimmer { to { background-position: 220% center; } }
     .live-dot {
-      width: 6.5px; height: 6.5px; border-radius: 50%;
-      background: #00d27a; box-shadow: 0 0 7px #00d27a;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--success); box-shadow: 0 0 8px var(--success);
       animation: mkDotBlink 1.5s ease-in-out infinite; flex-shrink: 0;
     }
-    @keyframes mkDotBlink { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+    @keyframes mkDotBlink { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
     #model-title {
-      font-size: 14.5px; font-weight: 800; color: #0e1e30;
+      font-size: 13.5px; font-weight: 800; color: #ffffff;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.theme-dark #model-title { color: #ffffff; }
     #model-meta {
-      font-size: 10.5px; color: #36495f;
+      font-family: var(--font-mono);
+      font-size: 9.5px; color: #8fb8d0;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.theme-dark #model-meta { color: #b5c4d6; }
 
-    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .hud-top-row { display: flex; align-items: center; gap: 4px; }
+    .hud-theme-dots {
+      display: flex; gap: 2px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: 5px; padding: 2px;
+    }
+    .hud-t-btn {
+      font-family: var(--font-mono); font-size: 8.5px; font-weight: 800;
+      padding: 2px 4px; border-radius: 3px; border: none; cursor: pointer;
+      background: transparent; color: #9dbbd0;
+    }
+    .hud-t-btn.active { background: var(--accent); color: #02101a; }
     .call-badge {
       pointer-events: auto;
-      font-size: 10.5px; font-weight: 700; color: #0f2136;
-      border: 1px solid rgba(140,98,10,0.45);
-      background: rgba(255,255,255,0.88);
-      padding: 5px 9px; border-radius: 7px; white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 9.5px; font-weight: 800; color: var(--warning);
+      border: 1px solid rgba(255,179,0,0.48);
+      background: rgba(255,179,0,0.09);
+      padding: 3.5px 7px; border-radius: 5px; white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 2px 8px rgba(15,33,54,0.1);
-    }
-    body.theme-dark .call-badge {
-      color: #ebb937; background: rgba(15,25,40,0.88); border-color: rgba(235,185,55,0.45);
     }
     .spec-pills {
-      display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
+      display: flex; gap: 4px; align-items: center; justify-content: flex-end;
       pointer-events: auto;
     }
+    .hud-clock {
+      font-family: var(--font-mono); font-size: 8.5px; color: var(--success);
+      letter-spacing: 0.04em; display: none;
+    }
+    @media (min-width: 560px) { .hud-clock { display: inline; } }
     .spec-pill {
-      font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
-      background: rgba(15,33,54,0.12); color: #122840;
-      border: 1px solid rgba(15,33,54,0.16);
+      font-family: var(--font-mono);
+      font-size: 9.5px; font-weight: 800; padding: 2.5px 6px; border-radius: 4px;
+      background: rgba(var(--accent-rgb), 0.14); color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.38);
       cursor: pointer; white-space: nowrap;
     }
-    body.theme-dark .spec-pill {
-      background: rgba(235,185,55,0.16); color: #f6d57c; border-color: rgba(235,185,55,0.32);
-    }
-    .unit-pill { background: #ebb937; color: #0e1b2b; border-color: #c99714; }
+    .unit-pill { background: var(--warning); color: #04101a; border-color: #d49600; }
 
     /* Highlight / Flat Mode Banner — Electric Blue Selection! */
     #highlight-banner {
@@ -213,19 +246,15 @@
       white-space: nowrap;
     }
 
-    /* Parts Drawer */
+    /* Parts Drawer — Cyber HUD Glass */
     #parts-drawer {
       position: fixed; top: 76px; left: 10px; bottom: 72px; z-index: 16;
       width: min(275px, 80vw);
-      background: rgba(242,246,250,0.96); color: #12263d;
-      border: 1px solid rgba(15,33,54,0.18); border-radius: 14px;
-      box-shadow: 0 12px 34px rgba(10,22,38,0.22);
+      background: var(--hud-bg); color: #e8f5ff;
+      border: 1px solid var(--hud-border); border-radius: 10px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.52), 0 0 18px rgba(var(--accent-rgb), 0.12);
       backdrop-filter: blur(12px);
       display: flex; flex-direction: column; overflow: hidden;
-    }
-    body.theme-dark #parts-drawer {
-      background: rgba(16,24,36,0.95); color: #e8eef5;
-      border-color: rgba(180,195,210,0.22);
     }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -267,17 +296,17 @@
     #tools-sheet {
       position: fixed; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 18;
       width: min(360px, calc(100vw - 16px)); max-height: 54vh; overflow-y: auto;
-      background: rgba(14,24,38,0.95); color: #eef4fa;
-      border: 1.5px solid rgba(235,185,55,0.45); border-radius: 16px;
-      padding: 11px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+      background: var(--hud-bg); color: #eef4fa;
+      border: 1.5px solid var(--hud-border); border-radius: 12px;
+      padding: 11px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55), 0 0 20px rgba(var(--accent-rgb), 0.16);
       backdrop-filter: blur(14px);
     }
     .ts-head {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 11.5px; font-weight: 800; color: #ebb937;
-      letter-spacing: 0.06em; text-transform: uppercase;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.08em; text-transform: uppercase;
       margin-bottom: 8px; padding-bottom: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
     }
     .ts-head button {
       background: transparent; border: none; color: #cfdbe8; font-size: 14px; cursor: pointer;
@@ -288,7 +317,7 @@
       font-size: 10px; font-weight: 700; color: #9db4cd;
       text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
     }
-    .ts-slider { width: 100%; accent-color: #ebb937; cursor: pointer; }
+    .ts-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .ts-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .ts-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -296,7 +325,7 @@
       background: rgba(255,255,255,0.09); color: #e4edf7;
       border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
     }
-    .ts-chip.active { background: #ebb937; color: #0e1b2b; border-color: #ebb937; }
+    .ts-chip.active { background: var(--accent); color: #02101a; border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4); }
     .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; }
 
     /* Step-by-Step Assembly Guide Bar */
@@ -353,46 +382,40 @@
       padding: 2px 6px; font-size: 9.5px; font-weight: 800; white-space: nowrap;
     }
 
-    /* Bottom Toolbar */
+    /* Bottom HUD Command Dock */
     .hint {
       position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%);
-      z-index: 9; font-size: 10px; color: #24364a;
-      background: rgba(255,255,255,0.72); padding: 3px 10px; border-radius: 999px;
-      border: 1px solid rgba(16,32,51,0.1);
-      white-space: nowrap; pointer-events: none;
-    }
-    body.theme-dark .hint {
-      color: #a8bdd4; background: rgba(13,22,36,0.7); border-color: transparent;
+      z-index: 9; font-family: var(--font-mono); font-size: 9.5px; color: var(--accent);
+      background: rgba(3,14,26,0.78); padding: 3px 10px; border-radius: 4px;
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      white-space: nowrap; pointer-events: none; letter-spacing: 0.04em;
     }
     .toolbar {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 11px; left: 50%; transform: translateX(-50%);
       z-index: 13; display: flex; align-items: center; gap: 4px;
-      background: rgba(248,250,252,0.92);
-      border: 1px solid rgba(16,32,51,0.16);
-      box-shadow: 0 8px 24px rgba(16,32,51,0.18);
-      padding: 5px 7px; border-radius: 999px;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.52), 0 0 16px rgba(var(--accent-rgb), 0.14);
+      padding: 5px 7px; border-radius: 10px;
       backdrop-filter: blur(12px);
       max-width: calc(100vw - 14px); overflow-x: auto;
     }
-    body.theme-dark .toolbar {
-      background: rgba(15,23,36,0.92);
-      border-color: rgba(180,195,210,0.22);
-    }
     .btn {
-      background: transparent; color: #162a42;
-      border: 1px solid rgba(16,32,51,0.16);
-      border-radius: 999px; padding: 6px 9.5px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
-      white-space: nowrap; transition: all 0.15s ease;
+      font-family: var(--font-mono);
+      background: rgba(var(--accent-rgb), 0.08); color: #d8eefc;
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      border-radius: 6px; padding: 6px 9px;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; transition: all 0.15s ease; letter-spacing: 0.03em;
     }
-    body.theme-dark .btn { color: #dce7f2; border-color: rgba(180,195,210,0.22); }
-    .btn:hover, .btn.active { background: #142840; color: #ffffff; border-color: #142840; }
-    body.theme-dark .btn:hover, body.theme-dark .btn.active {
-      background: #ebb937; color: #0d1624; border-color: #ebb937;
+    .btn:hover, .btn.active {
+      background: var(--accent); color: #02101a; border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
     }
     .btn-ar {
-      background: linear-gradient(135deg, #f3c84b 0%, #d49b1a 100%);
-      color: #0d1a29 !important; border-color: #c78f14 !important;
+      background: linear-gradient(135deg, #00f0ff 0%, #00c48c 100%);
+      color: #02101a !important; border-color: #00f0ff !important;
+      box-shadow: 0 0 12px rgba(0,240,255,0.4);
     }
 
     /* Splash & PIN Lock — Exact Auto-Nest Pro Chamfered Cyber Card */
@@ -496,6 +519,12 @@
 </head>
 <body>
   <div id="canvas-wrap"></div>
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+  <div class="hud-scanlines" aria-hidden="true"></div>
+  <div class="hud-corner tl" aria-hidden="true"></div>
+  <div class="hud-corner tr" aria-hidden="true"></div>
+  <div class="hud-corner bl" aria-hidden="true"></div>
+  <div class="hud-corner br" aria-hidden="true"></div>
 
   <header>
     <div class="brand-row">
@@ -545,8 +574,17 @@
       </div>
     </div>
     <div class="header-right">
-      <a class="call-badge" href="tel:9953763803">Call: 9953763803</a>
+      <div class="hud-top-row">
+        <div class="hud-theme-dots" role="group" aria-label="HUD Accent Color">
+          <button type="button" class="hud-t-btn active" data-hud="cyan" title="Cyan Core">CY</button>
+          <button type="button" class="hud-t-btn" data-hud="amber" title="Iron Amber">AM</button>
+          <button type="button" class="hud-t-btn" data-hud="green" title="Matrix Green">GR</button>
+          <button type="button" class="hud-t-btn" data-hud="crimson" title="Crimson Strike">CR</button>
+        </div>
+        <a class="call-badge" href="tel:9953763803">9953763803</a>
+      </div>
       <div class="spec-pills">
+        <span class="hud-clock" id="hud-clock">00:00:00 // SYNC</span>
         <span class="spec-pill hidden" id="weight-pill"></span>
         <button class="spec-pill unit-pill" id="btnUnit" title="Toggle mm / inch">mm</button>
       </div>
@@ -2208,7 +2246,25 @@
     }
     animate();
 
-    // Reactor Overdrive Pulse easter-egg on header logo tap (matches Auto-Nest Pro!)
+    // Reactor Overdrive Pulse + Auto-Nest Pro HUD Accent Switcher + Live Clock
+    document.querySelectorAll('.hud-t-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.hud-t-btn').forEach(x => x.classList.toggle('active', x === b));
+        if (b.dataset.hud === 'cyan') document.body.removeAttribute('data-hud');
+        else document.body.setAttribute('data-hud', b.dataset.hud);
+      };
+    });
+    const hudClock = document.getElementById('hud-clock');
+    if (hudClock) {
+      const tick = () => {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        hudClock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} // SYNC`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
     const mkBrandIcon = document.getElementById('mk-brand-icon');
     if (mkBrandIcon) {
       mkBrandIcon.onclick = () => {
