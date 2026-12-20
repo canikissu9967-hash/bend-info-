@@ -44,21 +44,40 @@
       background: linear-gradient(180deg, rgba(248,250,252,0.92) 0%, rgba(248,250,252,0.45) 75%, rgba(248,250,252,0) 100%);
     }
     .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    /* EXACT Auto-Nest Pro Live Reactor MK Logo CSS */
+    :root { --mk-accent: #00f0ff; --mk-success: #00ff9d; }
     .mk-live-wrap {
-      position: relative; width: 42px; height: 42px; flex-shrink: 0;
+      position: relative; width: 44px; height: 44px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 0 8px rgba(0,168,200,0.42));
-      animation: mkGlowPulse 2.8s ease-in-out infinite;
+      cursor: pointer; border-radius: 50%;
+      filter: drop-shadow(0 0 8px rgba(0,240,255,0.45));
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
-    .mk-live-svg { width: 42px; height: 42px; overflow: visible; }
-    .mk-ring-outer { transform-origin: 50px 50px; animation: mkSpinCW 10s linear infinite; }
-    .mk-ring-inner { transform-origin: 50px 50px; animation: mkSpinCCW 14s linear infinite; }
+    .mk-live-wrap:active { transform: scale(0.92); }
+    .mk-live-wrap.overdrive { filter: drop-shadow(0 0 18px #00f0ff) drop-shadow(0 0 10px #ffb300); }
+    .mk-live-svg { overflow: visible; display: block; }
+    .ring-cw-slow { transform-origin: 50px 50px; animation: mkSpinCW 11s linear infinite; }
+    .ring-ccw-mid { transform-origin: 50px 50px; animation: mkSpinCCW 8s linear infinite; }
+    .ring-cw-fast { transform-origin: 50px 50px; animation: mkSpinCW 5s linear infinite; }
+    .photon-orbit { transform-origin: 50px 50px; animation: mkSpinCW 3.8s linear infinite; }
+    .mk-live-wrap.overdrive .ring-cw-slow { animation-duration: 1.8s; }
+    .mk-live-wrap.overdrive .ring-ccw-mid { animation-duration: 1.3s; }
+    .mk-live-wrap.overdrive .ring-cw-fast { animation-duration: 0.9s; }
+    .mk-live-wrap.overdrive .photon-orbit { animation-duration: 0.7s; }
+    .mk-scan-beam { animation: mkScanSweep 2.4s ease-in-out infinite; }
     @keyframes mkSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes mkSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes mkGlowPulse {
-      0%, 100% { filter: drop-shadow(0 0 6px rgba(0,168,200,0.38)); }
-      50% { filter: drop-shadow(0 0 13px rgba(235,185,55,0.68)); }
+    @keyframes mkScanSweep {
+      0%, 100% { transform: translateY(-20px); opacity: 0.35; }
+      50% { transform: translateY(20px); opacity: 0.95; }
     }
+    .hud-tag {
+      display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px;
+      font-family: Consolas, monospace; font-size: 8px; font-weight: 800; letter-spacing: 0.06em;
+      background: rgba(0,240,255,0.16); color: #007d8a; border: 1px solid rgba(0,240,255,0.45);
+      vertical-align: middle;
+    }
+    body.theme-dark .hud-tag { background: rgba(0,240,255,0.14); color: #00f0ff; }
     .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .brand-tag-row { display: flex; align-items: center; gap: 5px; }
     .brand-tag {
@@ -376,27 +395,49 @@
       color: #0d1a29 !important; border-color: #c78f14 !important;
     }
 
-    /* Splash & PIN Lock */
+    /* Splash & PIN Lock — Exact Auto-Nest Pro Chamfered Cyber Card */
     #overlay, #pin-overlay {
       position: fixed; inset: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #1d314b 0%, #101b2a 70%, #09101a 100%);
-      color: #eef4fa; gap: 14px; padding: 24px; text-align: center;
+      background: #02080d;
+      color: #eef4fa; gap: 14px; padding: 18px; text-align: center;
     }
-    .splash-logo { width: 82px; height: 82px; filter: drop-shadow(0 8px 24px rgba(0,153,184,0.3)); }
+    .an-card {
+      position: relative; width: min(440px, 92vw);
+      padding: 34px 22px 28px;
+      background: radial-gradient(circle at 50% 34%, #06252c 0%, #041319 52%, #02090d 100%);
+      clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      box-shadow: inset 0 0 40px rgba(0,229,255,0.08);
+    }
+    .an-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      border-top: 1.5px solid #00e5ff; border-bottom: 1.5px solid #00e5ff;
+      border-left: 1.5px solid rgba(0,229,255,0.85); border-right: 1.5px solid rgba(0,229,255,0.85);
+      clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+    }
+    .splash-logo { width: 128px; height: 128px; filter: drop-shadow(0 0 18px rgba(0,229,255,0.28)); }
     .splash-brand {
-      font-size: 15px; font-weight: 800; letter-spacing: 0.1em;
-      color: #ebb937; text-transform: uppercase;
+      font-size: 16px; font-weight: 900; letter-spacing: 0.14em;
+      color: #ffffff; text-transform: uppercase; line-height: 1.35;
     }
-    .splash-sub { font-size: 11.5px; color: #9eb3ca; margin-top: -8px; }
+    .splash-contact {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 11px; color: #ffc107; letter-spacing: 0.04em;
+    }
     .prog-wrap {
-      width: 210px; height: 5px; border-radius: 999px;
-      background: rgba(255,255,255,0.12); overflow: hidden;
+      width: 100%; max-width: 340px; height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 6px;
     }
     .prog-bar {
       height: 100%; width: 12%; border-radius: 999px;
-      background: linear-gradient(90deg, #00a5c4, #ebb937);
+      background: linear-gradient(90deg, #00e5ff 0%, #00e676 100%);
+      box-shadow: 0 0 10px rgba(0,230,118,0.65);
       transition: width 0.25s ease;
+    }
+    .an-status {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10.5px; color: #7ca7b8; letter-spacing: 0.14em; text-transform: uppercase;
     }
     .drop-box {
       border: 1.5px dashed rgba(235,185,55,0.55); border-radius: 12px;
@@ -458,21 +499,45 @@
 
   <header>
     <div class="brand-row">
-      <div class="mk-live-wrap" aria-label="MK Live Logo">
-        <svg class="mk-live-svg" viewBox="0 0 100 100">
-          <g class="mk-ring-outer">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="#00a8c8" stroke-width="3" stroke-dasharray="14 8 4 8" stroke-linecap="round"/>
+      <div id="mk-brand-icon" class="mk-live-wrap" title="Click for Reactor Overdrive Pulse" role="button" tabindex="0">
+        <svg class="mk-live-svg" viewBox="0 0 100 100" width="44" height="44" fill="none">
+          <defs>
+            <linearGradient id="mkGradHdr" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="55%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffb300"/>
+            </linearGradient>
+            <clipPath id="mkHexClipHdr"><polygon points="50,18 78,34 78,66 50,82 22,66 22,34"/></clipPath>
+          </defs>
+          <g class="ring-cw-slow">
+            <circle cx="50" cy="50" r="46" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="10 6 2 6"/>
+            <path d="M50 4 A46 46 0 0 1 88 24" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M50 96 A46 46 0 0 1 12 76" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/>
           </g>
-          <g class="mk-ring-inner">
-            <circle cx="50" cy="50" r="39" fill="none" stroke="#ebb937" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <g class="ring-ccw-mid">
+            <circle cx="50" cy="50" r="39" stroke="#00ff9d" stroke-opacity="0.58" stroke-width="1.4" stroke-dasharray="2 4.5"/>
+            <path d="M16 32 A39 39 0 0 1 68 15" stroke="#00ff9d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M84 68 A39 39 0 0 1 32 85" stroke="#ff2a6d" stroke-width="1.8" stroke-linecap="round"/>
           </g>
-          <polygon points="50,15 78,27 86,50 78,73 50,85 22,73 14,50 22,27" fill="#0b1a2b" stroke="#ebb937" stroke-width="2.4"/>
-          <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1">MK</text>
+          <g class="ring-cw-fast">
+            <circle cx="50" cy="50" r="32" stroke="#ffb300" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="16 12"/>
+          </g>
+          <g class="photon-orbit">
+            <circle cx="50" cy="4" r="2.7" fill="#00f0ff"/>
+            <circle cx="50" cy="96" r="2.4" fill="#ffb300"/>
+          </g>
+          <polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="rgba(0, 24, 42, 0.9)" stroke="#00f0ff" stroke-width="1.8"/>
+          <polygon points="50,22 74,36 74,64 50,78 26,64 26,36" fill="none" stroke="#ffb300" stroke-opacity="0.55" stroke-width="0.9"/>
+          <g clip-path="url(#mkHexClipHdr)">
+            <rect class="mk-scan-beam" x="18" y="48" width="64" height="3" fill="#00ff9d" fill-opacity="0.65"/>
+          </g>
+          <text class="mk-core-text" x="50" y="59" text-anchor="middle" fill="url(#mkGradHdr)" font-family="Consolas, monospace" font-size="27" font-weight="900">MK</text>
         </svg>
       </div>
       <div class="brand">
         <div class="brand-tag-row">
-          <div class="brand-tag">MK the Reverse Engineer</div>
+          <div class="brand-tag">MK THE REVERSE ENGINEER</div>
+          <span class="hud-tag">3D PRO</span>
           <span class="live-dot" title="Live 3D"></span>
         </div>
         <div id="model-title">Loading 3D...</div>
@@ -601,24 +666,37 @@
   <div class="footer-contact">manishkumarg094@gmail.com</div>
   <div id="toast" class="hidden"></div>
 
-  <!-- Branded Loading Splash -->
+  <!-- Branded Live Splash — EXACT Auto-Nest Pro SVG & Card -->
   <div id="overlay">
-    <svg class="splash-logo" viewBox="0 0 100 100">
-      <polygon points="50,3 88,20 97,50 88,80 50,97 12,80 3,50 12,20" fill="#0b1a2b" stroke="#00a8c8" stroke-width="4.5"/>
-      <polygon points="50,12 81,25 88,50 81,75 50,88 19,75 12,50 19,25" fill="none" stroke="#ebb937" stroke-width="3.2"/>
-      <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">MK</text>
-    </svg>
-    <div class="splash-brand">MK the Reverse Engineer</div>
-    <div class="splash-sub">RealView 3D Studio</div>
-    <div class="prog-wrap" id="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
-    <div id="status-text" style="font-size:13px;color:#cfdbe8;">Preparing photorealistic studio...</div>
-    <div class="drop-box hidden" id="drop-box">
-      <div style="font-size:14px;font-weight:700;color:#ebb937;">Local Test Mode</div>
-      <div style="font-size:12px;color:#b8c7d9;margin-top:6px;">
-        Test karne ke liye apni <b>.GLB</b> ya <b>.STL</b> file select karein.
+    <div class="an-card">
+      <svg class="mk-live-svg splash-logo" viewBox="0 0 100 100" width="112" height="112" fill="none">
+        <defs>
+          <linearGradient id="mkGradSpl" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f0ff"/><stop offset="55%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffb300"/>
+          </linearGradient>
+          <clipPath id="mkHexClipSpl"><polygon points="50,18 78,34 78,66 50,82 22,66 22,34"/></clipPath>
+        </defs>
+        <g class="ring-cw-slow"><circle cx="50" cy="50" r="46" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="10 6 2 6"/><path d="M50 4 A46 46 0 0 1 88 24" stroke="#00f0ff" stroke-width="2.6" stroke-linecap="round"/><path d="M50 96 A46 46 0 0 1 12 76" stroke="#ffb300" stroke-width="2.6" stroke-linecap="round"/></g>
+        <g class="ring-ccw-mid"><circle cx="50" cy="50" r="39" stroke="#00ff9d" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="2 4.5"/><path d="M16 32 A39 39 0 0 1 68 15" stroke="#00ff9d" stroke-width="2" stroke-linecap="round"/><path d="M84 68 A39 39 0 0 1 32 85" stroke="#ff2a6d" stroke-width="1.8" stroke-linecap="round"/></g>
+        <g class="ring-cw-fast"><circle cx="50" cy="50" r="32" stroke="#ffb300" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="16 12"/></g>
+        <g class="photon-orbit"><circle cx="50" cy="4" r="2.8" fill="#00f0ff"/><circle cx="50" cy="96" r="2.5" fill="#ffb300"/></g>
+        <polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="rgba(0, 24, 42, 0.92)" stroke="#00f0ff" stroke-width="1.8"/>
+        <polygon points="50,22 74,36 74,64 50,78 26,64 26,36" fill="none" stroke="#ffb300" stroke-opacity="0.55" stroke-width="0.9"/>
+        <g clip-path="url(#mkHexClipSpl)"><rect class="mk-scan-beam" x="18" y="48" width="64" height="3" fill="#00ff9d" fill-opacity="0.7"/></g>
+        <text class="mk-core-text" x="50" y="59" text-anchor="middle" fill="url(#mkGradSpl)" font-family="Consolas, monospace" font-size="27" font-weight="900">MK</text>
+      </svg>
+      <div class="splash-brand">MK THE REVERSE ENGINEER // 3D STUDIO PRO</div>
+      <div class="splash-contact">MOB: 9953763803 &middot; manishkumarg094@gmail.com</div>
+      <div class="prog-wrap" id="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+      <div class="an-status" id="status-text">INITIALIZING REALVIEW 3D ENGINE...</div>
+      <div class="drop-box hidden" id="drop-box">
+        <div style="font-size:14px;font-weight:700;color:#ebb937;">Local Test Mode</div>
+        <div style="font-size:12px;color:#b8c7d9;margin-top:6px;">
+          Test karne ke liye apni <b>.GLB</b> ya <b>.STL</b> file select karein.
+        </div>
+        <label for="fileInput">Choose .GLB / .STL File</label>
+        <input type="file" id="fileInput" accept=".glb,.gltf,.stl" />
       </div>
-      <label for="fileInput">Choose .GLB / .STL File</label>
-      <input type="file" id="fileInput" accept=".glb,.gltf,.stl" />
     </div>
   </div>
 
@@ -2129,6 +2207,16 @@
       updateHumanTagPos();
     }
     animate();
+
+    // Reactor Overdrive Pulse easter-egg on header logo tap (matches Auto-Nest Pro!)
+    const mkBrandIcon = document.getElementById('mk-brand-icon');
+    if (mkBrandIcon) {
+      mkBrandIcon.onclick = () => {
+        mkBrandIcon.classList.add('overdrive');
+        clearTimeout(mkBrandIcon._t);
+        mkBrandIcon._t = setTimeout(() => mkBrandIcon.classList.remove('overdrive'), 2200);
+      };
+    }
 
     const params = new URLSearchParams(window.location.search);
     const modelId = params.get('m');
