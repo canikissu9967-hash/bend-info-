@@ -1,0 +1,104 @@
+﻿{
+    "id":  "cktzcd89",
+    "file":  "cktzcd89.glb",
+    "title":  "Assem1",
+    "client":  "Client",
+    "size":  "1830.5 x 863.6 x 127.0 mm   (72.07 x 34.00 x 5.00 in)",
+    "weightKg":  "14.52",
+    "partOf":  "",
+    "date":  "20-12-2026",
+    "pinHash":  "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "parts":  {
+                  "1":  {
+                            "name":  "Part9 (Edge-Flange4)",
+                            "match":  "Part9",
+                            "flatFile":  "cktzcd89_f1.glb",
+                            "flatSize":  "274.4 x 237.1 mm",
+                            "weightKg":  "0.09"
+                        },
+                  "2":  {
+                            "name":  "Part9 (Base-Flange1)",
+                            "match":  "Part9",
+                            "flatFile":  "cktzcd89_f2.glb",
+                            "flatSize":  "323.1 x 262.5 mm",
+                            "weightKg":  "0.06"
+                        },
+                  "3":  {
+                            "name":  "Part10 (Edge-Flange1)",
+                            "match":  "Part10",
+                            "flatFile":  "cktzcd89_f3.glb",
+                            "flatSize":  "338.7 x 295.6 mm",
+                            "weightKg":  "0.05"
+                        },
+                  "4":  {
+                            "name":  "Part10 (Base-Flange1)",
+                            "match":  "Part10",
+                            "flatFile":  "cktzcd89_f4.glb",
+                            "flatSize":  "262.5 x 97.6 mm",
+                            "weightKg":  "0.02"
+                        },
+                  "5":  {
+                            "name":  "Part4",
+                            "match":  "Part4",
+                            "flatFile":  "cktzcd89_f5.glb",
+                            "flatSize":  "772.1 x 181.9 mm",
+                            "weightKg":  "0.11"
+                        },
+                  "6":  {
+                            "name":  "Part2",
+                            "match":  "Part2",
+                            "flatFile":  "cktzcd89_f6.glb",
+                            "flatSize":  "2128.3 x 346.6 mm",
+                            "weightKg":  "0.47"
+                        },
+                  "7":  {
+                            "name":  "Part3",
+                            "match":  "Part3",
+                            "flatFile":  "cktzcd89_f7.glb",
+                            "flatSize":  "2128.3 x 230.5 mm",
+                            "weightKg":  "0.30"
+                        },
+                  "8":  {
+                            "name":  "Part9 (Edge-Flange3)",
+                            "match":  "Part9",
+                            "flatFile":  "cktzcd89_f8.glb",
+                            "flatSize":  "731.5 x 36.8 mm",
+                            "weightKg":  "0.02"
+                        },
+                  "9":  {
+                            "name":  "Part9 (Edge-Flange5)",
+                            "match":  "Part9",
+                            "flatFile":  "cktzcd89_f9.glb",
+                            "flatSize":  "530.5 x 61.4 mm",
+                            "weightKg":  "0.03"
+                        },
+                  "10":  {
+                             "name":  "Part5",
+                             "match":  "Part5",
+                             "flatFile":  "cktzcd89_f10.glb",
+                             "flatSize":  "772.1 x 121.7 mm",
+                             "weightKg":  "0.07"
+                         },
+                  "11":  {
+                             "name":  "Part10 (Edge-Flange2)",
+                             "match":  "Part10",
+                             "flatFile":  "cktzcd89_f11.glb",
+                             "flatSize":  "271.5 x 61.4 mm",
+                             "weightKg":  "0.01"
+                         },
+                  "12":  {
+                             "name":  "Part10 (Mirror1)",
+                             "match":  "Part10",
+                             "flatFile":  "cktzcd89_f12.glb",
+                             "flatSize":  "271.5 x 61.4 mm",
+                             "weightKg":  "0.01"
+                         },
+                  "13":  {
+                             "name":  "Part10 (Edge-Flange3)",
+                             "match":  "Part10",
+                             "flatFile":  "cktzcd89_f13.glb",
+                             "flatSize":  "557.4 x 36.8 mm",
+                             "weightKg":  "0.02"
+                         }
+              }
+}
