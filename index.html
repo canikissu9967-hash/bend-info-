@@ -43,14 +43,44 @@
     body.theme-light header {
       background: linear-gradient(180deg, rgba(248,250,252,0.92) 0%, rgba(248,250,252,0.45) 75%, rgba(248,250,252,0) 100%);
     }
-    .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .mk-mini-logo { width: 34px; height: 34px; flex-shrink: 0; }
-    .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .brand-tag {
-      font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
-      color: #8c620a; text-transform: uppercase;
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mk-live-wrap {
+      position: relative; width: 42px; height: 42px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(0,168,200,0.42));
+      animation: mkGlowPulse 2.8s ease-in-out infinite;
     }
-    body.theme-dark .brand-tag { color: #ebb937; }
+    .mk-live-svg { width: 42px; height: 42px; overflow: visible; }
+    .mk-ring-outer { transform-origin: 50px 50px; animation: mkSpinCW 10s linear infinite; }
+    .mk-ring-inner { transform-origin: 50px 50px; animation: mkSpinCCW 14s linear infinite; }
+    @keyframes mkSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes mkSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes mkGlowPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(0,168,200,0.38)); }
+      50% { filter: drop-shadow(0 0 13px rgba(235,185,55,0.68)); }
+    }
+    .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .brand-tag-row { display: flex; align-items: center; gap: 5px; }
+    .brand-tag {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #a67108 0%, #f5cb52 38%, #00a8c8 62%, #a67108 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: mkShimmer 4s linear infinite;
+    }
+    body.theme-dark .brand-tag {
+      background: linear-gradient(90deg, #ebb937 0%, #fff4bf 38%, #3fd4f0 62%, #ebb937 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    @keyframes mkShimmer { to { background-position: 220% center; } }
+    .live-dot {
+      width: 6.5px; height: 6.5px; border-radius: 50%;
+      background: #00d27a; box-shadow: 0 0 7px #00d27a;
+      animation: mkDotBlink 1.5s ease-in-out infinite; flex-shrink: 0;
+    }
+    @keyframes mkDotBlink { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
     #model-title {
       font-size: 14.5px; font-weight: 800; color: #0e1e30;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -428,13 +458,23 @@
 
   <header>
     <div class="brand-row">
-      <svg class="mk-mini-logo" viewBox="0 0 100 100" aria-label="MK Logo">
-        <polygon points="50,3 88,20 97,50 88,80 50,97 12,80 3,50 12,20" fill="#0b1a2b" stroke="#00a8c8" stroke-width="4.5"/>
-        <polygon points="50,12 81,25 88,50 81,75 50,88 19,75 12,50 19,25" fill="none" stroke="#ebb937" stroke-width="3.2"/>
-        <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">MK</text>
-      </svg>
+      <div class="mk-live-wrap" aria-label="MK Live Logo">
+        <svg class="mk-live-svg" viewBox="0 0 100 100">
+          <g class="mk-ring-outer">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#00a8c8" stroke-width="3" stroke-dasharray="14 8 4 8" stroke-linecap="round"/>
+          </g>
+          <g class="mk-ring-inner">
+            <circle cx="50" cy="50" r="39" fill="none" stroke="#ebb937" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"/>
+          </g>
+          <polygon points="50,15 78,27 86,50 78,73 50,85 22,73 14,50 22,27" fill="#0b1a2b" stroke="#ebb937" stroke-width="2.4"/>
+          <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1">MK</text>
+        </svg>
+      </div>
       <div class="brand">
-        <div class="brand-tag">MK the Reverse Engineer</div>
+        <div class="brand-tag-row">
+          <div class="brand-tag">MK the Reverse Engineer</div>
+          <span class="live-dot" title="Live 3D"></span>
+        </div>
         <div id="model-title">Loading 3D...</div>
         <div id="model-meta">RealView 3D Studio</div>
       </div>
@@ -1258,6 +1298,7 @@
           renderFlatDetailsCard(pm);
           if (ledGroup) ledGroup.visible = false;
           if (humanGroup) humanGroup.visible = false;
+          if (explodeLinesGroup) explodeLinesGroup.visible = false;
           humanTag.classList.add('hidden');
           pinsLayer.innerHTML = '';
           pinPopover.classList.add('hidden');
@@ -1293,6 +1334,7 @@
       flatDetailsCard.classList.add('hidden');
       if (ledGroup) ledGroup.visible = true;
       if (humanGroup) humanGroup.visible = true;
+      if (explodeLinesGroup) explodeLinesGroup.visible = true;
       renderPinMarkers();
       if (activePartMeta) showHighlightBanner(activePartMeta.name, activePartMeta);
       else highlightBanner.classList.add('hidden');
@@ -1367,22 +1409,68 @@
       scene.add(gltfScene);
       fitCamera(gltfScene, 1.62);
 
-      // Compute explode vectors for every part relative to assembly center (world -> local)
+      // Compute smart ANTI-OVERLAP 3-axis CAD Explode offsets (world -> local)
       gltfScene.updateMatrixWorld(true);
       const aBox = new THREE.Box3().setFromObject(gltfScene);
       assyBoxSize.copy(aBox.getSize(new THREE.Vector3()));
       const aCenter = aBox.getCenter(new THREE.Vector3());
+      const spreadX = Math.max(assyBoxSize.x, modelMaxDim * 0.4);
+      const spreadY = Math.max(assyBoxSize.y, modelMaxDim * 0.4);
+      const nParts = assyPartEntries.length;
+
+      // Measure every part's world box center & size
       assyPartEntries.forEach(p => {
         const mb = new THREE.Box3().setFromObject(p.mesh);
-        const mc = mb.getCenter(new THREE.Vector3());
-        p.worldCenter = mc.clone();
-        const dir = mc.sub(aCenter);
-        if (dir.lengthSq() < 0.00001) dir.set(0, 0, 1);
-        else dir.normalize();
+        p.worldCenter = mb.getCenter(new THREE.Vector3());
+        p.worldSize = mb.getSize(new THREE.Vector3());
+        // Initial radial spread along X & Y from assembly center
+        const dx = (p.worldCenter.x - aCenter.x) / (spreadX * 0.5 || 1);
+        const dy = (p.worldCenter.y - aCenter.y) / (spreadY * 0.5 || 1);
+        const dz = (p.worldCenter.z - aCenter.z) / (Math.max(assyBoxSize.z, modelMaxDim * 0.15) * 0.5 || 1);
+        p.explodeWorldOffset = new THREE.Vector3(
+          dx * modelMaxDim * 0.42,
+          dy * modelMaxDim * 0.42,
+          dz * modelMaxDim * 0.36
+        );
+      });
+
+      // Layer ALL parts cleanly along Z (front-to-back) so stacked panels ("O" + back plate + rails) NEVER overlap!
+      const sortedZ = assyPartEntries.map((p, i) => ({ i, z: p.worldCenter.z, area: p.worldSize.x * p.worldSize.y }))
+        .sort((a, b) => (a.z - b.z) || (b.area - a.area));
+      const zStep = modelMaxDim * (nParts > 1 ? Math.min(0.14, 0.95 / nParts) : 0);
+      sortedZ.forEach((item, rank) => {
+        const centeredRank = rank - (nParts - 1) / 2;
+        assyPartEntries[item.i].explodeWorldOffset.z += centeredRank * zStep;
+      });
+
+      // 8 passes of 3D anti-collision repulsion so NO two parts sit on top of each other!
+      for (let pass = 0; pass < 8; pass++) {
+        for (let i = 0; i < nParts; i++) {
+          for (let j = i + 1; j < nParts; j++) {
+            const A = assyPartEntries[i], B = assyPartEntries[j];
+            const posA = A.worldCenter.clone().add(A.explodeWorldOffset);
+            const posB = B.worldCenter.clone().add(B.explodeWorldOffset);
+            const delta = posB.sub(posA);
+            const minSepX = (A.worldSize.x + B.worldSize.x) * 0.24 + modelMaxDim * 0.05;
+            const minSepY = (A.worldSize.y + B.worldSize.y) * 0.24 + modelMaxDim * 0.05;
+            const minSepZ = (A.worldSize.z + B.worldSize.z) * 0.5 + modelMaxDim * 0.09;
+            if (Math.abs(delta.x) < minSepX && Math.abs(delta.y) < minSepY && Math.abs(delta.z) < minSepZ) {
+              // Push cleanly forward/backward along Z for thin overlapping panels!
+              const sgnZ = delta.z >= 0 ? 1 : -1;
+              const pushZ = (minSepZ - Math.abs(delta.z)) * 0.52;
+              A.explodeWorldOffset.z -= sgnZ * pushZ;
+              B.explodeWorldOffset.z += sgnZ * pushZ;
+            }
+          }
+        }
+      }
+
+      // Convert each world offset to mesh-parent local space once for buttery 60 FPS slider!
+      assyPartEntries.forEach(p => {
         const invParent = new THREE.Matrix4().copy(p.mesh.parent.matrixWorld).invert();
-        const localZero = new THREE.Vector3(0, 0, 0).applyMatrix4(invParent);
-        const localDir = dir.clone().applyMatrix4(invParent).sub(localZero);
-        p.explodeDir = localDir.normalize();
+        const l0 = new THREE.Vector3(0, 0, 0).applyMatrix4(invParent);
+        const l1 = p.explodeWorldOffset.clone().applyMatrix4(invParent);
+        p.explodeLocalOffset = l1.sub(l0);
       });
 
       loadSavedPins();
@@ -1642,15 +1730,34 @@
     };
 
     // --- 7 Next-Level Studio Tool Helpers ---
+    let explodeLinesGroup = null;
     function applyExplode(pct) {
       explodePct = pct;
       document.getElementById('explode-val').textContent = `${pct}%`;
       if (inFlatMode || !assyRoot) return;
-      const maxPush = modelMaxDim * 0.55 * (pct / 100);
-      assyPartEntries.forEach(p => {
-        if (!p.origPos || !p.explodeDir) return;
-        p.mesh.position.copy(p.origPos).addScaledVector(p.explodeDir, maxPush);
+      const t = pct / 100;
+      if (explodeLinesGroup) { scene.remove(explodeLinesGroup); explodeLinesGroup = null; }
+      const showTraces = t > 0.02;
+      if (showTraces) explodeLinesGroup = new THREE.Group();
+      const lineMat = new THREE.LineDashedMaterial({
+        color: 0x00a8ff, transparent: true, opacity: 0.48,
+        dashSize: modelMaxDim * 0.022, gapSize: modelMaxDim * 0.014
       });
+
+      assyPartEntries.forEach(p => {
+        if (!p.origPos || !p.explodeLocalOffset) return;
+        p.mesh.position.copy(p.origPos).addScaledVector(p.explodeLocalOffset, t);
+        if (showTraces && p.worldCenter && p.explodeWorldOffset) {
+          const curWorld = p.worldCenter.clone().addScaledVector(p.explodeWorldOffset, t);
+          if (curWorld.distanceTo(p.worldCenter) > modelMaxDim * 0.02) {
+            const lg = new THREE.BufferGeometry().setFromPoints([p.worldCenter, curWorld]);
+            const ln = new THREE.Line(lg, lineMat);
+            ln.computeLineDistances();
+            explodeLinesGroup.add(ln);
+          }
+        }
+      });
+      if (explodeLinesGroup) scene.add(explodeLinesGroup);
     }
 
     const FINISH_MAP = {
