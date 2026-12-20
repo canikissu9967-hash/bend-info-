@@ -8,71 +8,71 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #e9eef4; color: #162436;
+      background: #aeb8c5; color: #122030;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    body.theme-luxury { background: #0c121b; color: #eef3f9; }
-    body.theme-warm { background: #f2ede4; color: #2a2118; }
+    body.theme-dark { background: #141c26; color: #edf2f8; }
+    body.theme-light { background: #e8edf2; color: #122030; }
 
+    /* Default Studio = balanced cool slate-grey so BOTH dark bronze & light steel pop sharply! */
     #canvas-wrap {
       position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 36%, #ffffff 0%, #edf2f7 48%, #c9d3df 100%);
-      transition: background 0.35s ease;
+      background: radial-gradient(circle at 50% 42%, #dde3ea 0%, #bcc6d3 58%, #8f9cad 100%);
+      transition: background 0.3s ease;
     }
-    body.theme-luxury #canvas-wrap {
-      background: radial-gradient(circle at 50% 35%, #233044 0%, #101824 56%, #060a10 100%);
+    body.theme-dark #canvas-wrap {
+      background: radial-gradient(circle at 50% 38%, #2c384a 0%, #1a2330 58%, #0e141d 100%);
     }
-    body.theme-warm #canvas-wrap {
-      background: radial-gradient(circle at 50% 35%, #fffcf6 0%, #efe6d8 54%, #d5c7b2 100%);
+    body.theme-light #canvas-wrap {
+      background: radial-gradient(circle at 50% 38%, #f8fafc 0%, #e4e9f0 56%, #c7d0dc 100%);
     }
 
     /* Header */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 12;
       padding: 10px 12px 18px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 75%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(180deg, rgba(220,227,235,0.92) 0%, rgba(220,227,235,0.45) 75%, rgba(220,227,235,0) 100%);
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
       pointer-events: none;
     }
-    body.theme-luxury header {
-      background: linear-gradient(180deg, rgba(8,13,22,0.92) 0%, rgba(8,13,22,0.45) 75%, rgba(8,13,22,0) 100%);
+    body.theme-dark header {
+      background: linear-gradient(180deg, rgba(16,22,32,0.92) 0%, rgba(16,22,32,0.45) 75%, rgba(16,22,32,0) 100%);
     }
-    body.theme-warm header {
-      background: linear-gradient(180deg, rgba(250,245,236,0.92) 0%, rgba(250,245,236,0.45) 75%, rgba(250,245,236,0) 100%);
+    body.theme-light header {
+      background: linear-gradient(180deg, rgba(248,250,252,0.92) 0%, rgba(248,250,252,0.45) 75%, rgba(248,250,252,0) 100%);
     }
     .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .mk-mini-logo { width: 34px; height: 34px; flex-shrink: 0; }
     .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .brand-tag {
       font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
-      color: #a9770e; text-transform: uppercase;
+      color: #8c620a; text-transform: uppercase;
     }
-    body.theme-luxury .brand-tag { color: #ebb937; }
+    body.theme-dark .brand-tag { color: #ebb937; }
     #model-title {
-      font-size: 14.5px; font-weight: 800; color: #0f2136;
+      font-size: 14.5px; font-weight: 800; color: #0e1e30;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.theme-luxury #model-title { color: #ffffff; }
-    body.theme-warm #model-title { color: #2b2116; }
+    body.theme-dark #model-title { color: #ffffff; }
     #model-meta {
-      font-size: 10.5px; color: #4a6078;
+      font-size: 10.5px; color: #36495f;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.theme-luxury #model-meta { color: #b5c4d6; }
+    body.theme-dark #model-meta { color: #b5c4d6; }
 
     .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
     .call-badge {
       pointer-events: auto;
       font-size: 10.5px; font-weight: 700; color: #0f2136;
-      border: 1px solid rgba(169,119,14,0.45);
-      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(140,98,10,0.45);
+      background: rgba(255,255,255,0.88);
       padding: 5px 9px; border-radius: 7px; white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 2px 8px rgba(15,33,54,0.08);
+      box-shadow: 0 2px 8px rgba(15,33,54,0.1);
     }
-    body.theme-luxury .call-badge {
+    body.theme-dark .call-badge {
       color: #ebb937; background: rgba(15,25,40,0.88); border-color: rgba(235,185,55,0.45);
     }
     .spec-pills {
@@ -81,28 +81,48 @@
     }
     .spec-pill {
       font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
-      background: rgba(15,33,54,0.08); color: #1d3552;
-      border: 1px solid rgba(15,33,54,0.12);
+      background: rgba(15,33,54,0.12); color: #122840;
+      border: 1px solid rgba(15,33,54,0.16);
       cursor: pointer; white-space: nowrap;
     }
-    body.theme-luxury .spec-pill {
-      background: rgba(235,185,55,0.14); color: #f6d57c; border-color: rgba(235,185,55,0.3);
+    body.theme-dark .spec-pill {
+      background: rgba(235,185,55,0.16); color: #f6d57c; border-color: rgba(235,185,55,0.32);
     }
-    .unit-pill { background: #ebb937; color: #0e1b2b; border-color: #d6a520; }
+    .unit-pill { background: #ebb937; color: #0e1b2b; border-color: #c99714; }
+
+    /* Highlight / Flat Mode Banner */
+    #highlight-banner {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 15;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(13,26,42,0.93); color: #ffffff;
+      border: 1.5px solid #ebb937;
+      padding: 6px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+      max-width: calc(100vw - 18px);
+    }
+    #highlight-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+    .hb-btn {
+      background: #ebb937; color: #0e1b2b; border: none;
+      border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .hb-btn.secondary {
+      background: rgba(255,255,255,0.15); color: #ffffff;
+    }
 
     /* Measure Readout */
     #measure-banner {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 14;
+      position: fixed; top: 118px; left: 50%; transform: translateX(-50%); z-index: 14;
       display: flex; align-items: center; gap: 8px;
       background: rgba(12,24,40,0.92); color: #ffffff;
       border: 1px solid rgba(235,185,55,0.65);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-      white-space: nowrap;
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.26); white-space: nowrap;
     }
     #measure-banner button {
       background: rgba(255,255,255,0.14); color: #ebb937; border: none;
-      border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .measure-3d-label {
       position: fixed; z-index: 11; pointer-events: none;
@@ -117,21 +137,21 @@
 
     /* Parts Drawer */
     #parts-drawer {
-      position: fixed; top: 76px; left: 10px; bottom: 72px; z-index: 15;
-      width: min(260px, 76vw);
-      background: rgba(255,255,255,0.94); color: #12263d;
-      border: 1px solid rgba(15,33,54,0.14); border-radius: 14px;
-      box-shadow: 0 12px 34px rgba(10,22,38,0.18);
+      position: fixed; top: 76px; left: 10px; bottom: 72px; z-index: 16;
+      width: min(275px, 80vw);
+      background: rgba(242,246,250,0.96); color: #12263d;
+      border: 1px solid rgba(15,33,54,0.18); border-radius: 14px;
+      box-shadow: 0 12px 34px rgba(10,22,38,0.22);
       backdrop-filter: blur(12px);
       display: flex; flex-direction: column; overflow: hidden;
     }
-    body.theme-luxury #parts-drawer {
-      background: rgba(13,22,36,0.94); color: #e8eef5;
+    body.theme-dark #parts-drawer {
+      background: rgba(16,24,36,0.95); color: #e8eef5;
       border-color: rgba(180,195,210,0.22);
     }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-bottom: 1px solid rgba(128,145,165,0.22);
+      padding: 10px 12px; border-bottom: 1px solid rgba(128,145,165,0.24);
       font-size: 12.5px; font-weight: 800;
     }
     .drawer-head-btns { display: flex; gap: 5px; }
@@ -141,57 +161,61 @@
     }
     .drawer-list { overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .part-row {
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 5px;
       padding: 6px 8px; border-radius: 8px;
-      font-size: 11.5px; border: 1px solid transparent;
-      background: rgba(128,145,165,0.08);
+      font-size: 11px; border: 1px solid transparent;
+      background: rgba(128,145,165,0.12);
     }
-    .part-row.selected { border-color: #ebb937; background: rgba(235,185,55,0.16); }
+    .part-row.selected { border-color: #d49a16; background: rgba(235,185,55,0.24); }
     .part-row.hidden-part { opacity: 0.45; }
     .part-name {
       flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      cursor: pointer; font-weight: 600;
+      cursor: pointer; font-weight: 700;
+    }
+    .part-flat-btn {
+      font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 5px;
+      background: #142840; color: #ebb937; border: none; cursor: pointer; flex-shrink: 0;
     }
     .eye-btn {
       background: transparent; border: none; color: inherit; font-size: 13px;
-      cursor: pointer; padding: 2px 4px; border-radius: 5px;
+      cursor: pointer; padding: 2px 3px; border-radius: 5px; flex-shrink: 0;
     }
 
     /* Bottom Toolbar */
     .hint {
       position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%);
-      z-index: 9; font-size: 10px; color: #475b73;
+      z-index: 9; font-size: 10px; color: #24364a;
       background: rgba(255,255,255,0.72); padding: 3px 10px; border-radius: 999px;
-      border: 1px solid rgba(16,32,51,0.08);
+      border: 1px solid rgba(16,32,51,0.1);
       white-space: nowrap; pointer-events: none;
     }
-    body.theme-luxury .hint {
-      color: #9bb0c7; background: rgba(13,22,36,0.68); border-color: transparent;
+    body.theme-dark .hint {
+      color: #a8bdd4; background: rgba(13,22,36,0.7); border-color: transparent;
     }
     .toolbar {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       z-index: 13; display: flex; align-items: center; gap: 4px;
-      background: rgba(255,255,255,0.92);
-      border: 1px solid rgba(16,32,51,0.12);
-      box-shadow: 0 8px 24px rgba(16,32,51,0.14);
+      background: rgba(248,250,252,0.92);
+      border: 1px solid rgba(16,32,51,0.16);
+      box-shadow: 0 8px 24px rgba(16,32,51,0.18);
       padding: 5px 7px; border-radius: 999px;
       backdrop-filter: blur(12px);
       max-width: calc(100vw - 14px); overflow-x: auto;
     }
-    body.theme-luxury .toolbar {
-      background: rgba(13,22,36,0.9);
+    body.theme-dark .toolbar {
+      background: rgba(15,23,36,0.92);
       border-color: rgba(180,195,210,0.22);
     }
     .btn {
-      background: transparent; color: #1c324c;
-      border: 1px solid rgba(16,32,51,0.14);
+      background: transparent; color: #162a42;
+      border: 1px solid rgba(16,32,51,0.16);
       border-radius: 999px; padding: 6px 9.5px;
       font-size: 11px; font-weight: 700; cursor: pointer;
       white-space: nowrap; transition: all 0.15s ease;
     }
-    body.theme-luxury .btn { color: #dce7f2; border-color: rgba(180,195,210,0.22); }
+    body.theme-dark .btn { color: #dce7f2; border-color: rgba(180,195,210,0.22); }
     .btn:hover, .btn.active { background: #142840; color: #ffffff; border-color: #142840; }
-    body.theme-luxury .btn:hover, body.theme-luxury .btn.active {
+    body.theme-dark .btn:hover, body.theme-dark .btn.active {
       background: #ebb937; color: #0d1624; border-color: #ebb937;
     }
     .btn-ar {
@@ -199,14 +223,14 @@
       color: #0d1a29 !important; border-color: #c78f14 !important;
     }
 
-    /* Splash & PIN Lock Overlays */
+    /* Splash & PIN Lock */
     #overlay, #pin-overlay {
       position: fixed; inset: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #162942 0%, #0b1522 70%, #060b12 100%);
+      background: radial-gradient(circle at 50% 35%, #1d314b 0%, #101b2a 70%, #09101a 100%);
       color: #eef4fa; gap: 14px; padding: 24px; text-align: center;
     }
-    .splash-logo { width: 84px; height: 84px; filter: drop-shadow(0 8px 24px rgba(0,153,184,0.32)); }
+    .splash-logo { width: 82px; height: 82px; filter: drop-shadow(0 8px 24px rgba(0,153,184,0.3)); }
     .splash-brand {
       font-size: 15px; font-weight: 800; letter-spacing: 0.1em;
       color: #ebb937; text-transform: uppercase;
@@ -232,7 +256,6 @@
     }
     .drop-box input { display: none; }
 
-    /* PIN Card */
     .pin-card {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(235,185,55,0.35);
@@ -243,7 +266,6 @@
     .pin-dot {
       width: 14px; height: 14px; border-radius: 50%;
       border: 2px solid #ebb937; background: transparent;
-      transition: background 0.15s;
     }
     .pin-dot.filled { background: #ebb937; }
     .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -255,7 +277,6 @@
     .pin-key:active { background: #ebb937; color: #0d1624; }
     #pin-err { font-size: 12px; color: #ff7a7a; min-height: 16px; margin-top: 8px; }
 
-    /* Toast */
     #toast {
       position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 40;
       background: rgba(12,24,40,0.92); color: #ffd970;
@@ -266,7 +287,7 @@
     .hidden { display: none !important; }
     .footer-contact {
       position: fixed; bottom: 14px; right: 14px; z-index: 8;
-      font-size: 10px; color: #5c7088; display: none;
+      font-size: 10px; color: #36495f; display: none;
     }
     @media (min-width: 760px) { .footer-contact { display: block; } }
   </style>
@@ -284,7 +305,6 @@
 
   <header>
     <div class="brand-row">
-      <!-- MK Branded SVG Emblem -->
       <svg class="mk-mini-logo" viewBox="0 0 100 100" aria-label="MK Logo">
         <polygon points="50,3 88,20 97,50 88,80 50,97 12,80 3,50 12,20" fill="#0b1a2b" stroke="#00a8c8" stroke-width="4.5"/>
         <polygon points="50,12 81,25 88,50 81,75 50,88 19,75 12,50 19,25" fill="none" stroke="#ebb937" stroke-width="3.2"/>
@@ -305,6 +325,12 @@
     </div>
   </header>
 
+  <div id="highlight-banner" class="hidden">
+    <span id="highlight-text">Part Highlighted</span>
+    <button class="hb-btn hidden" id="btnToggleFlat">FLAT</button>
+    <button class="hb-btn secondary" id="btnBackAssy">Full Assy</button>
+  </div>
+
   <div id="measure-banner" class="hidden">
     <span id="measure-text">Tap 2 points on model</span>
     <button id="btnClearMeasure">Clear</button>
@@ -322,13 +348,13 @@
     <div class="drawer-list" id="parts-list"></div>
   </aside>
 
-  <div class="hint" id="hint-bar">1 finger: Rotate &bull; Pinch: Zoom &bull; 2 fingers: Pan</div>
+  <div class="hint">1 finger: Rotate &bull; Pinch: Zoom &bull; 2 fingers: Pan</div>
 
   <div class="toolbar">
     <button class="btn btn-ar" id="btnAR">AR</button>
     <button class="btn" id="btnParts">Parts</button>
     <button class="btn" id="btnMeasure">Measure</button>
-    <button class="btn" id="btnTheme">Showroom</button>
+    <button class="btn" id="btnTheme">Studio</button>
     <button class="btn active" id="btnEdges">Edges</button>
     <button class="btn" id="btnSpin">Spin</button>
     <button class="btn" id="btnReset">Reset</button>
@@ -359,7 +385,7 @@
     </div>
   </div>
 
-  <!-- Optional 4-digit PIN Lock Overlay -->
+  <!-- Optional 4-digit PIN Lock -->
   <div id="pin-overlay" class="hidden">
     <div class="pin-card">
       <div style="font-size:13px;font-weight:800;color:#ebb937;letter-spacing:0.06em;">PROTECTED 3D VIEW</div>
@@ -397,6 +423,9 @@
     const metaEl = document.getElementById('model-meta');
     const weightPill = document.getElementById('weight-pill');
     const toastEl = document.getElementById('toast');
+    const highlightBanner = document.getElementById('highlight-banner');
+    const highlightText = document.getElementById('highlight-text');
+    const btnToggleFlat = document.getElementById('btnToggleFlat');
 
     function showToast(msg, ms = 2600) {
       toastEl.textContent = msg;
@@ -405,7 +434,7 @@
       showToast._t = setTimeout(() => toastEl.classList.add('hidden'), ms);
     }
 
-    // --- Renderer: Photorealistic ACES Filmic Studio ---
+    // --- Renderer: TRUE-COLOR Balanced Studio (no white blowout / no mirror-chrome override!) ---
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.01, 100000);
     camera.position.set(3, 1.4, 4);
@@ -415,128 +444,77 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 0.88;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
-    // --- Custom KeyShot/Visualize-Style Procedural Softbox Studio Environment ---
-    function createSoftboxEnvMap(mode = 'showroom') {
+    // Subtle softbox environment — preserves EXACT dark bronze/brown & cool grey steel colors!
+    function createStudioEnv(mode = 'studio') {
       const envScene = new THREE.Scene();
-      const baseColor = mode === 'luxury' ? 0x0a0f18 : (mode === 'warm' ? 0x453b2f : 0x263140);
+      const baseColor = mode === 'dark' ? 0x161d28 : (mode === 'light' ? 0x5c6878 : 0x3b4452);
       envScene.background = new THREE.Color(baseColor);
 
       const addPanel = (color, intensity, pos, rot, sx, sy) => {
-        const mat = new THREE.MeshBasicMaterial({
-          color: new THREE.Color(color).multiplyScalar(intensity),
-          side: THREE.DoubleSide
-        });
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), mat);
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(sx, sy),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+        );
         m.position.set(...pos);
         m.rotation.set(...rot);
         envScene.add(m);
       };
 
-      // Huge overhead key softbox (gives crisp top highlight across bent edges!)
-      addPanel(0xfffaf0, mode === 'luxury' ? 4.8 : 3.8, [0, 9, 1], [Math.PI / 2, 0, 0], 12, 8);
-      // Tall right warm strip light (jewelry-like metallic bronze reflections!)
-      addPanel(0xffe6bf, mode === 'luxury' ? 5.2 : 3.5, [9, 3.5, 4], [0, -Math.PI / 2.2, 0], 4.5, 10);
-      // Tall left cool strip light (rich steel blue-grey contrast!)
-      addPanel(0xc8e1ff, mode === 'luxury' ? 4.2 : 3.2, [-9, 3.8, 3], [0, Math.PI / 2.2, 0], 5.5, 10);
-      // Back rim strip (separates edges sharply from background!)
-      addPanel(0xffffff, mode === 'luxury' ? 3.8 : 2.5, [0, 4.5, -10], [0, 0, 0], 14, 3.5);
-      // Subtle front fill card (keeps front arches legible without blowing out)
-      addPanel(0xeef4ff, mode === 'luxury' ? 1.8 : 2.2, [0, 2, 11], [0, Math.PI, 0], 12, 5);
-      // Dark horizon reflection band (creates real glossy metal dark/light sheen!)
-      const bandColor = mode === 'luxury' ? 0x05070b : 0x1b2430;
-      const band = new THREE.Mesh(
-        new THREE.CylinderGeometry(12, 12, 2.2, 32, 1, true),
-        new THREE.MeshBasicMaterial({ color: bandColor, side: THREE.BackSide })
-      );
-      band.position.y = 0.2;
-      envScene.add(band);
+      // Moderate intensities so bronze stays RICH BROWN/BRONZE instead of turning chrome silver!
+      addPanel(0xfff6e8, 1.55, [0, 9, 1.5], [Math.PI / 2, 0, 0], 11, 7);
+      addPanel(0xffebd0, 1.35, [9, 3.8, 3.5], [0, -Math.PI / 2.2, 0], 4, 9);
+      addPanel(0xd7e6f7, 1.15, [-9, 3.8, 3], [0, Math.PI / 2.2, 0], 4.5, 9);
+      addPanel(0xf5f8fc, 1.05, [0, 4.5, -10], [0, 0, 0], 12, 3.5);
+      addPanel(0xeef2f7, 0.85, [0, 2, 11], [0, Math.PI, 0], 11, 4.5);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const tex = pmrem.fromScene(envScene, 0.035).texture;
+      const tex = pmrem.fromScene(envScene, 0.045).texture;
       pmrem.dispose();
       return tex;
     }
 
-    let envTex = createSoftboxEnvMap('showroom');
+    let envTex = createStudioEnv('studio');
     scene.environment = envTex;
-    scene.environmentIntensity = 1.05;
+    scene.environmentIntensity = 0.52;
 
-    // --- Subtle Brushed Metal Micro-Grain Bump & Roughness Map ---
-    function createBrushedTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#808080';
-      ctx.fillRect(0, 0, 256, 256);
-      for (let y = 0; y < 256; y++) {
-        const v = 112 + Math.floor(Math.random() * 34);
-        ctx.fillStyle = `rgb(${v},${v},${v})`;
-        ctx.fillRect(0, y, 256, 1);
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(4, 4);
-      return tex;
-    }
-    const brushedTex = createBrushedTexture();
-
-    // --- Lights + Soft Studio Contact Shadow ---
-    const hemiLight = new THREE.HemisphereLight(0xf6f9ff, 0x5c6878, 0.55);
+    // Soft balanced 3-point lighting
+    const hemiLight = new THREE.HemisphereLight(0xf0f4f9, 0x525d6d, 0.62);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xfff8ed, 1.15);
     keyLight.position.set(6, 10, 8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.015;
-    keyLight.shadow.radius = 5;
+    keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xc2dcfa, 0.65);
+    const fillLight = new THREE.DirectionalLight(0xc8dcf5, 0.55);
     fillLight.position.set(-7, 4, 5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffdfb0, 0.9);
+    const rimLight = new THREE.DirectionalLight(0xffe0b5, 0.5);
     rimLight.position.set(-3, 5, -9);
     scene.add(rimLight);
 
-    // Shadow catcher + soft radial ambient occlusion contact blob under model
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.24 });
+    // Subtle ground shadow plane
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.25 });
     const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
-    function createContactShadowTex() {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(128, 128, 18, 128, 128, 124);
-      g.addColorStop(0, 'rgba(0,0,0,0.34)');
-      g.addColorStop(0.55, 'rgba(0,0,0,0.12)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 256, 256);
-      return new THREE.CanvasTexture(c);
-    }
-    const contactPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshBasicMaterial({ map: createContactShadowTex(), transparent: true, depthWrite: false, opacity: 0.85 })
-    );
-    contactPlane.rotation.x = -Math.PI / 2;
-    scene.add(contactPlane);
-
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.autoRotate = false;
-    controls.autoRotateSpeed = 1.5;
+    controls.autoRotateSpeed = 1.4;
 
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
@@ -545,21 +523,26 @@
 
     // State
     let currentRoot = null;
+    let assyRoot = null;          // Kept cached so switching FLAT <-> 3D Assembly is instant!
+    let flatRoot = null;
+    let inFlatMode = false;
+    let activePartMeta = null;    // Metadata entry for currently highlighted/flat part
     let currentMeta = null;
     let currentFileUrl = null;
     let currentExt = 'glb';
-    let unitsToMm = 1000; // GLB from SolidWorks = meters (1 = 1000 mm); STL = mm
+    let unitsToMm = 1000;
     let useInches = false;
     let edgeLines = [];
-    let partEntries = [];
-    let selectedPartIdx = -1;
+    let partEntries = [];         // Meshes of currentRoot
+    let assyPartEntries = [];
+    let selectedIndices = new Set();
     let edgesOn = true;
-    let themeMode = 'showroom'; // showroom | luxury | warm
+    let themeMode = 'studio';     // studio | dark | light
     let initialCamPos = new THREE.Vector3(3, 1.4, 4);
     let initialTarget = new THREE.Vector3(0, 0, 0);
     let modelMaxDim = 1;
 
-    // Measurement state
+    // Measure state
     let measureActive = false;
     let measurePts = [];
     let measureMarkers = [];
@@ -574,6 +557,20 @@
 
     function updateHeaderMeta() {
       if (!currentMeta) return;
+      if (inFlatMode && activePartMeta) {
+        titleEl.textContent = `FLAT: ${activePartMeta.name}`;
+        metaEl.textContent = activePartMeta.flatSize ? `Flat Size: ${activePartMeta.flatSize}` : 'Unfolded Sheet Metal Blank';
+        if (activePartMeta.weightKg && Number(activePartMeta.weightKg) > 0) {
+          const kg = Number(activePartMeta.weightKg);
+          weightPill.textContent = useInches ? `${(kg * 2.20462).toFixed(2)} lb` : `${kg.toFixed(2)} kg`;
+          weightPill.classList.remove('hidden');
+        } else {
+          weightPill.classList.add('hidden');
+        }
+        return;
+      }
+
+      titleEl.textContent = currentMeta.title || '3D Model';
       const parts = [];
       if (currentMeta.client) parts.push(`Client: ${currentMeta.client}`);
       if (currentMeta.size) {
@@ -596,17 +593,6 @@
       }
     }
 
-    function clearModel() {
-      if (currentRoot) {
-        scene.remove(currentRoot);
-        currentRoot = null;
-      }
-      edgeLines = [];
-      partEntries = [];
-      selectedPartIdx = -1;
-      clearMeasurements();
-    }
-
     function clearMeasurements() {
       measurePts = [];
       measureMarkers.forEach(m => scene.remove(m));
@@ -620,21 +606,18 @@
       if (measurePts.length !== 2 || measureLabel.classList.contains('hidden')) return;
       const mid = new THREE.Vector3().addVectors(measurePts[0], measurePts[1]).multiplyScalar(0.5);
       const proj = mid.clone().project(camera);
-      const x = (proj.x * 0.5 + 0.5) * window.innerWidth;
-      const y = (-proj.y * 0.5 + 0.5) * window.innerHeight;
-      measureLabel.style.left = `${x}px`;
-      measureLabel.style.top = `${y}px`;
-      const distMm = measurePts[0].distanceTo(measurePts[1]) * unitsToMm;
-      const lbl = formatLen(distMm);
+      measureLabel.style.left = `${(proj.x * 0.5 + 0.5) * window.innerWidth}px`;
+      measureLabel.style.top = `${(-proj.y * 0.5 + 0.5) * window.innerHeight}px`;
+      const lbl = formatLen(measurePts[0].distanceTo(measurePts[1]) * unitsToMm);
       measureLabel.textContent = lbl;
       measureText.textContent = `Distance: ${lbl}`;
     }
 
-    function addCreaseEdges(mesh, thresholdDeg = 38, opacity = 0.28) {
+    function addCreaseEdges(mesh, thresholdDeg = 38, opacity = 0.42) {
       if (!mesh.geometry) return;
       const eGeo = new THREE.EdgesGeometry(mesh.geometry, thresholdDeg);
       const eMat = new THREE.LineBasicMaterial({
-        color: themeMode === 'luxury' ? 0x05080d : 0x1a222d,
+        color: 0x161d26,
         transparent: true,
         opacity
       });
@@ -644,47 +627,26 @@
       edgeLines.push(line);
     }
 
-    // Smart SolidWorks GLB material enhancer (turns flat CAD colors into rich KeyShot metals!)
-    function enhanceMaterial(mat) {
-      if (!mat || !mat.isMeshStandardMaterial) return mat;
+    // TRUE-COLOR Material Preserver (keeps SolidWorks exact bronze, brown & blue-grey steel!)
+    function tuneMaterial(mat) {
+      if (!mat) return mat;
       const clone = mat.clone();
       clone.side = THREE.DoubleSide;
-      const c = clone.color || new THREE.Color(0x999999);
-      const hsl = {};
-      c.getHSL(hsl);
-
-      const isWarmMetal = (hsl.h >= 0.04 && hsl.h <= 0.16 && hsl.s >= 0.18); // bronze/brass/gold/copper
-      const isDarkMetal = (hsl.l < 0.26);
-      const isNeutral = (hsl.s < 0.16);
-
-      if (isWarmMetal) {
-        // Rich brushed bronze / brass / gold
-        clone.metalness = Math.max(clone.metalness || 0, 0.86);
-        clone.roughness = 0.28;
-        clone.envMapIntensity = 1.35;
-        clone.bumpMap = brushedTex;
-        clone.bumpScale = 0.00035;
-        clone.color.multiplyScalar(0.95);
-      } else if (isDarkMetal) {
-        // Anodized dark bronze / gunmetal
-        clone.metalness = Math.max(clone.metalness || 0, 0.78);
-        clone.roughness = 0.34;
-        clone.envMapIntensity = 1.25;
-      } else if (isNeutral && hsl.l > 0.45) {
-        // Cool satin steel / powder-coat backing panels (no white blowout!)
-        clone.metalness = Math.max(clone.metalness || 0, 0.32);
-        clone.roughness = 0.38;
-        clone.envMapIntensity = 0.95;
-        if (hsl.l > 0.75) clone.color.multiplyScalar(0.86);
-      } else {
-        clone.envMapIntensity = 1.05;
-        clone.roughness = Math.min(clone.roughness || 0.42, 0.48);
+      if (clone.isMeshStandardMaterial) {
+        // Keep SolidWorks exported color UNTOUCHED — only tame extreme mirror/chalk values!
+        if (clone.metalness !== undefined) {
+          clone.metalness = Math.min(clone.metalness, 0.52);
+        }
+        if (clone.roughness !== undefined) {
+          clone.roughness = Math.max(0.34, Math.min(clone.roughness, 0.58));
+        }
+        clone.envMapIntensity = 0.55;
       }
       clone.needsUpdate = true;
       return clone;
     }
 
-    function fitCamera(object) {
+    function fitCamera(object, extraMargin = 1.62) {
       const box = new THREE.Box3().setFromObject(object);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
@@ -693,19 +655,13 @@
 
       object.position.sub(center);
 
-      // Ground contact shadow plane
-      const floorY = -size.y / 2 - maxDim * 0.004;
-      shadowPlane.position.set(0, floorY, 0);
+      shadowPlane.position.set(0, -size.y / 2 - maxDim * 0.004, 0);
       shadowPlane.scale.set(maxDim * 7, maxDim * 7, 1);
 
-      contactPlane.position.set(0, floorY + maxDim * 0.001, 0);
-      contactPlane.scale.set(size.x * 1.45, Math.max(size.z * 2.2, maxDim * 0.9), 1);
-
-      // Studio light rig scaled cleanly to model size
-      keyLight.position.set(maxDim * 1.3, maxDim * 2.1, maxDim * 1.7);
+      keyLight.position.set(maxDim * 1.3, maxDim * 2.0, maxDim * 1.7);
       keyLight.shadow.camera.near = maxDim * 0.1;
       keyLight.shadow.camera.far = maxDim * 12;
-      const d = maxDim * 1.65;
+      const d = maxDim * 1.7;
       keyLight.shadow.camera.left = -d; keyLight.shadow.camera.right = d;
       keyLight.shadow.camera.top = d; keyLight.shadow.camera.bottom = -d;
       keyLight.shadow.camera.updateProjectionMatrix();
@@ -713,23 +669,23 @@
       fillLight.position.set(-maxDim * 1.7, maxDim * 0.9, maxDim * 1.3);
       rimLight.position.set(-maxDim * 0.7, maxDim * 1.2, -maxDim * 2.0);
 
-      // Fit wide models cleanly on BOTH portrait phones and desktop
+      // Clean generous fit on BOTH portrait phones & desktop!
       const vFov = camera.fov * (Math.PI / 180);
       const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.35));
       const fitV = (size.y / 2) / Math.tan(vFov / 2);
       const fitH = (Math.max(size.x, size.z) / 2) / Math.tan(hFov / 2);
-      const fitDist = Math.max(fitV, fitH) * 1.48;
+      const fitDist = Math.max(fitV, fitH) * extraMargin;
 
       camera.near = Math.max(maxDim / 6000, 0.001);
       camera.far = maxDim * 60;
       camera.updateProjectionMatrix();
 
       initialTarget.set(0, 0, 0);
-      initialCamPos.set(fitDist * 0.44, fitDist * 0.2, fitDist * 0.92);
+      initialCamPos.set(fitDist * 0.42, fitDist * 0.22, fitDist * 0.92);
       camera.position.copy(initialCamPos);
       controls.target.copy(initialTarget);
       controls.maxDistance = maxDim * 10;
-      controls.minDistance = maxDim * 0.16;
+      controls.minDistance = maxDim * 0.14;
       controls.update();
     }
 
@@ -740,125 +696,355 @@
       return s || `Part ${fallbackIdx + 1}`;
     }
 
+    function getNodeHierarchyName(node) {
+      const names = [];
+      let cur = node;
+      while (cur) {
+        if (cur.name) names.push(cur.name);
+        cur = cur.parent;
+      }
+      return names.join(' | ').toLowerCase();
+    }
+
+    function applySelectionVisuals() {
+      const hasSel = selectedIndices.size > 0;
+      partEntries.forEach((p, idx) => {
+        const isSel = selectedIndices.has(idx);
+        const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
+        mats.forEach(m => {
+          if (!m) return;
+          if (!hasSel || isSel) {
+            m.transparent = p.origTrans;
+            m.opacity = p.origOpacity;
+            m.depthWrite = true;
+            if (m.emissive) {
+              m.emissive.setHex(hasSel && isSel ? 0x5c3e00 : 0x000000);
+              m.emissiveIntensity = hasSel && isSel ? 0.35 : 0;
+            }
+          } else {
+            m.transparent = true;
+            m.opacity = 0.2;
+            m.depthWrite = false;
+            if (m.emissive) m.emissive.setHex(0x000000);
+          }
+        });
+        if (p.edgeLine) {
+          p.edgeLine.visible = edgesOn;
+          p.edgeLine.material.color.setHex(hasSel && isSel ? 0xffc83b : 0x161d26);
+          p.edgeLine.material.opacity = hasSel && isSel ? 0.95 : (hasSel ? 0.12 : 0.42);
+        }
+      });
+    }
+
+    function findPartMetaForMesh(entry) {
+      if (!currentMeta || !currentMeta.parts) return null;
+      const hay = entry.fullHierarchy;
+      for (const key of Object.keys(currentMeta.parts)) {
+        const pm = currentMeta.parts[key];
+        const mKey = (pm.match || '').toLowerCase();
+        if (mKey && hay.includes(mKey)) return pm;
+      }
+      return null;
+    }
+
     function buildPartsDrawer() {
       const list = document.getElementById('parts-list');
       list.innerHTML = '';
+
+      // If metadata has sheet-metal parts list (with Flat GLBs!), show that cleanly first!
+      const metaPartsKeys = (currentMeta && currentMeta.parts) ? Object.keys(currentMeta.parts) : [];
+      if (!inFlatMode && metaPartsKeys.length > 0) {
+        document.getElementById('parts-count').textContent = `Sheet Metal (${metaPartsKeys.length})`;
+        metaPartsKeys.forEach(k => {
+          const pm = currentMeta.parts[k];
+          const row = document.createElement('div');
+          const isSel = activePartMeta && activePartMeta === pm;
+          row.className = 'part-row' + (isSel ? ' selected' : '');
+
+          const name = document.createElement('span');
+          name.className = 'part-name';
+          name.textContent = `#${k} ${pm.name}`;
+          name.onclick = () => highlightByPartMeta(pm);
+          row.appendChild(name);
+
+          if (pm.flatFile) {
+            const fb = document.createElement('button');
+            fb.className = 'part-flat-btn';
+            fb.textContent = 'FLAT';
+            fb.onclick = (e) => { e.stopPropagation(); openFlatForPart(pm); };
+            row.appendChild(fb);
+          }
+
+          list.appendChild(row);
+        });
+        return;
+      }
+
+      // Fallback: show raw GLB meshes with Eye hide/show
       document.getElementById('parts-count').textContent = `Parts (${partEntries.length})`;
       partEntries.forEach((p, idx) => {
         const row = document.createElement('div');
-        row.className = 'part-row' + (p.mesh.visible ? '' : ' hidden-part') + (selectedPartIdx === idx ? ' selected' : '');
+        row.className = 'part-row' + (p.mesh.visible ? '' : ' hidden-part') + (selectedIndices.has(idx) ? ' selected' : '');
+
         const name = document.createElement('span');
         name.className = 'part-name';
         name.textContent = p.name;
-        name.onclick = () => toggleHighlightPart(idx);
+        name.onclick = () => {
+          if (selectedIndices.size === 1 && selectedIndices.has(idx)) {
+            selectedIndices.clear();
+            activePartMeta = null;
+            highlightBanner.classList.add('hidden');
+          } else {
+            selectedIndices = new Set([idx]);
+            activePartMeta = findPartMetaForMesh(p);
+            showHighlightBanner(p.name, activePartMeta);
+          }
+          applySelectionVisuals();
+          buildPartsDrawer();
+        };
+
         const eye = document.createElement('button');
         eye.className = 'eye-btn';
         eye.textContent = p.mesh.visible ? '👁' : '🚫';
-        eye.title = 'Hide / Show';
         eye.onclick = (e) => {
           e.stopPropagation();
           p.mesh.visible = !p.mesh.visible;
           buildPartsDrawer();
         };
+
         row.appendChild(name);
+        if (!inFlatMode) {
+          const pm = findPartMetaForMesh(p);
+          if (pm && pm.flatFile) {
+            const fb = document.createElement('button');
+            fb.className = 'part-flat-btn';
+            fb.textContent = 'FLAT';
+            fb.onclick = (e) => { e.stopPropagation(); openFlatForPart(pm); };
+            row.appendChild(fb);
+          }
+        }
         row.appendChild(eye);
         list.appendChild(row);
       });
     }
 
-    function toggleHighlightPart(idx) {
-      if (selectedPartIdx === idx) {
-        selectedPartIdx = -1;
-        partEntries.forEach(p => {
-          const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
-          mats.forEach(m => { if (m) { m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true; } });
-        });
+    function showHighlightBanner(label, pm) {
+      highlightText.textContent = inFlatMode ? `FLAT: ${label}` : label;
+      if (inFlatMode) {
+        btnToggleFlat.textContent = '3D VIEW';
+        btnToggleFlat.classList.remove('hidden');
+      } else if (pm && pm.flatFile) {
+        btnToggleFlat.textContent = 'FLAT';
+        btnToggleFlat.classList.remove('hidden');
       } else {
-        selectedPartIdx = idx;
-        partEntries.forEach((p, i) => {
-          const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
-          mats.forEach(m => {
-            if (!m) return;
-            if (i === idx) {
-              m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true;
-            } else {
-              m.transparent = true; m.opacity = 0.16; m.depthWrite = false;
-            }
-          });
+        btnToggleFlat.classList.add('hidden');
+      }
+      highlightBanner.classList.remove('hidden');
+    }
+
+    function highlightByPartMeta(pm) {
+      if (!pm) return;
+      if (inFlatMode) restoreAssemblyView();
+
+      activePartMeta = pm;
+      const mKey = (pm.match || '').toLowerCase();
+      selectedIndices.clear();
+
+      if (mKey) {
+        partEntries.forEach((p, idx) => {
+          if (p.fullHierarchy.includes(mKey)) {
+            selectedIndices.add(idx);
+          }
         });
       }
+
+      if (selectedIndices.size === 0) {
+        // Fallback: try base name before "("
+        const shortKey = (pm.name || '').split('(')[0].trim().toLowerCase();
+        if (shortKey) {
+          partEntries.forEach((p, idx) => {
+            if (p.fullHierarchy.includes(shortKey)) selectedIndices.add(idx);
+          });
+        }
+      }
+
+      applySelectionVisuals();
+      showHighlightBanner(pm.name, pm);
+      buildPartsDrawer();
+    }
+
+    function clearHighlight() {
+      selectedIndices.clear();
+      activePartMeta = null;
+      if (inFlatMode) {
+        restoreAssemblyView();
+        return;
+      }
+      applySelectionVisuals();
+      highlightBanner.classList.add('hidden');
+      buildPartsDrawer();
+    }
+
+    function openFlatForPart(pm) {
+      if (!pm || !pm.flatFile) {
+        showToast('Is part ka flat 3D available nahi hai.');
+        return;
+      }
+      activePartMeta = pm;
+      overlay.classList.remove('hidden');
+      progWrap.classList.remove('hidden');
+      dropBox.classList.add('hidden');
+      statusText.textContent = `Loading Flat Pattern: ${pm.name}...`;
+      progBar.style.width = '50%';
+
+      const url = `./models/${pm.flatFile}`;
+      gltfLoader.load(
+        url,
+        gltf => {
+          if (assyRoot) assyRoot.visible = false;
+          if (flatRoot) scene.remove(flatRoot);
+          clearMeasurements();
+
+          const gScene = gltf.scene;
+          const tmpBox = new THREE.Box3().setFromObject(gScene);
+          const tmpSize = tmpBox.getSize(new THREE.Vector3());
+          unitsToMm = Math.max(tmpSize.x, tmpSize.y, tmpSize.z) < 50 ? 1000 : 1;
+
+          edgeLines = [];
+          gScene.traverse(node => {
+            if (node.isMesh) {
+              node.castShadow = true;
+              node.receiveShadow = true;
+              node.material = Array.isArray(node.material) ? node.material.map(tuneMaterial) : tuneMaterial(node.material);
+              addCreaseEdges(node, 32, 0.55);
+            }
+          });
+
+          flatRoot = gScene;
+          currentRoot = flatRoot;
+          inFlatMode = true;
+          scene.add(flatRoot);
+          fitCamera(flatRoot, 1.48);
+          // Look nicely straight-on at flat pattern!
+          camera.position.set(0, modelMaxDim * 1.45, modelMaxDim * 0.55);
+          controls.target.set(0, 0, 0);
+          controls.update();
+
+          updateHeaderMeta();
+          showHighlightBanner(pm.name, pm);
+          document.getElementById('parts-drawer').classList.add('hidden');
+          document.getElementById('btnParts').classList.remove('active');
+          overlay.classList.add('hidden');
+        },
+        xhr => { if (xhr.total) progBar.style.width = `${Math.min(95, 50 + Math.round((xhr.loaded / xhr.total) * 45))}%`; },
+        err => {
+          overlay.classList.add('hidden');
+          showToast('Flat 3D load error: ' + (err.message || err), 3500);
+        }
+      );
+    }
+
+    function restoreAssemblyView() {
+      if (!assyRoot) return;
+      if (flatRoot) { scene.remove(flatRoot); flatRoot = null; }
+      inFlatMode = false;
+      assyRoot.visible = true;
+      currentRoot = assyRoot;
+      partEntries = assyPartEntries;
+      edgeLines = partEntries.map(p => p.edgeLine).filter(Boolean);
+      clearMeasurements();
+
+      const tmpBox = new THREE.Box3().setFromObject(assyRoot);
+      const tmpSize = tmpBox.getSize(new THREE.Vector3());
+      unitsToMm = Math.max(tmpSize.x, tmpSize.y, tmpSize.z) < 50 ? 1000 : 1;
+
+      fitCamera(assyRoot, 1.62);
+      applySelectionVisuals();
+      updateHeaderMeta();
+      if (activePartMeta) showHighlightBanner(activePartMeta.name, activePartMeta);
+      else highlightBanner.classList.add('hidden');
       buildPartsDrawer();
     }
 
     function addStlGeometry(geometry) {
-      clearModel();
-      unitsToMm = 1; // SolidWorks STL export = mm
+      if (assyRoot) scene.remove(assyRoot);
+      if (flatRoot) { scene.remove(flatRoot); flatRoot = null; }
+      edgeLines = [];
+      unitsToMm = 1;
       geometry.computeVertexNormals();
       const mat = new THREE.MeshStandardMaterial({
-        color: 0xb08444, metalness: 0.85, roughness: 0.27,
-        envMapIntensity: 1.35, bumpMap: brushedTex, bumpScale: 0.4,
-        side: THREE.DoubleSide
+        color: 0x9c7848, metalness: 0.48, roughness: 0.4, envMapIntensity: 0.65, side: THREE.DoubleSide
       });
       const mesh = new THREE.Mesh(geometry, mat);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
-      addCreaseEdges(mesh, 30, 0.34);
-
+      addCreaseEdges(mesh, 30, 0.45);
       const group = new THREE.Group();
       group.add(mesh);
       group.rotation.x = -Math.PI / 2;
 
-      partEntries = [{ name: currentMeta?.title || 'Part 1', mesh, origTrans: false, origOpacity: 1 }];
+      assyRoot = group;
       currentRoot = group;
+      assyPartEntries = [{ name: currentMeta?.title || 'Part 1', mesh, fullHierarchy: (currentMeta?.title || '').toLowerCase(), edgeLine: edgeLines[0], origTrans: false, origOpacity: 1 }];
+      partEntries = assyPartEntries;
       scene.add(group);
-      fitCamera(group);
+      fitCamera(group, 1.62);
       buildPartsDrawer();
       overlay.classList.add('hidden');
     }
 
-    function addGltfScene(gltfScene) {
-      clearModel();
-      // Detect units cleanly: SolidWorks GLB is meters (1 = 1000 mm)
+    function addGltfScene(gltfScene, highlightPartIdx) {
+      if (assyRoot) scene.remove(assyRoot);
+      if (flatRoot) { scene.remove(flatRoot); flatRoot = null; }
+      edgeLines = [];
+      assyPartEntries = [];
+      selectedIndices.clear();
+      inFlatMode = false;
+
       const tmpBox = new THREE.Box3().setFromObject(gltfScene);
       const tmpSize = tmpBox.getSize(new THREE.Vector3());
-      const tmpMax = Math.max(tmpSize.x, tmpSize.y, tmpSize.z);
-      unitsToMm = tmpMax < 50 ? 1000 : 1;
+      unitsToMm = Math.max(tmpSize.x, tmpSize.y, tmpSize.z) < 50 ? 1000 : 1;
 
       let idx = 0;
       gltfScene.traverse(node => {
         if (node.isMesh) {
           node.castShadow = true;
           node.receiveShadow = true;
-          if (Array.isArray(node.material)) {
-            node.material = node.material.map(m => enhanceMaterial(m));
-          } else {
-            node.material = enhanceMaterial(node.material);
-          }
-          addCreaseEdges(node, 40, 0.26);
+          node.material = Array.isArray(node.material) ? node.material.map(tuneMaterial) : tuneMaterial(node.material);
+          addCreaseEdges(node, 38, 0.42);
           const firstMat = Array.isArray(node.material) ? node.material[0] : node.material;
-          const pName = cleanMeshName(node.name || node.parent?.name, idx++);
-          partEntries.push({
-            name: pName, mesh: node,
+          assyPartEntries.push({
+            name: cleanMeshName(node.name || node.parent?.name, idx++),
+            mesh: node,
+            fullHierarchy: getNodeHierarchyName(node),
+            edgeLine: edgeLines[edgeLines.length - 1],
             origTrans: !!firstMat?.transparent,
             origOpacity: firstMat?.opacity ?? 1
           });
         }
       });
 
+      assyRoot = gltfScene;
       currentRoot = gltfScene;
+      partEntries = assyPartEntries;
       scene.add(gltfScene);
-      fitCamera(gltfScene);
-      buildPartsDrawer();
+      fitCamera(gltfScene, 1.62);
+
+      // If opened from an individual Part QR (?m=assyId&p=partNum), highlight that part right inside the assembly!
+      if (highlightPartIdx && currentMeta && currentMeta.parts && currentMeta.parts[highlightPartIdx]) {
+        highlightByPartMeta(currentMeta.parts[highlightPartIdx]);
+      } else {
+        buildPartsDrawer();
+      }
       overlay.classList.add('hidden');
     }
 
-    // --- Optional 4-digit PIN Lock (SHA-256) ---
+    // --- Optional 4-digit PIN Lock ---
     async function sha256Hex(str) {
       const buf = new TextEncoder().encode(str);
       const hash = await crypto.subtle.digest('SHA-256', buf);
       return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
     function askPin(expectedHash, title) {
       return new Promise(resolve => {
         const pinOverlay = document.getElementById('pin-overlay');
@@ -867,11 +1053,9 @@
         document.getElementById('pin-title').textContent = title ? `PIN for ${title}` : 'Enter 4-Digit PIN';
         pinOverlay.classList.remove('hidden');
         overlay.classList.add('hidden');
-
         let entered = '';
         const paint = () => dots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
-        const pad = document.getElementById('pin-pad');
-        pad.onclick = async (e) => {
+        document.getElementById('pin-pad').onclick = async (e) => {
           const k = e.target?.dataset?.k;
           if (!k) return;
           err.textContent = '';
@@ -880,8 +1064,7 @@
           else if (entered.length < 4) entered += k;
           paint();
           if (entered.length === 4) {
-            const h = await sha256Hex(entered);
-            if (h.toLowerCase() === expectedHash.toLowerCase()) {
+            if ((await sha256Hex(entered)).toLowerCase() === expectedHash.toLowerCase()) {
               pinOverlay.classList.add('hidden');
               overlay.classList.remove('hidden');
               resolve(true);
@@ -895,10 +1078,9 @@
       });
     }
 
-    async function loadById(modelId) {
+    async function loadById(modelId, highlightPartIdx) {
       const safeId = modelId.replace(/[^a-zA-Z0-9_-]/g, '');
       if (!safeId) { showDropMode(); return; }
-
       try {
         statusText.textContent = 'Loading model info...';
         progBar.style.width = '20%';
@@ -909,22 +1091,19 @@
         } catch (_) {}
 
         currentMeta = meta || { title: safeId };
-        titleEl.textContent = currentMeta.title || safeId;
         updateHeaderMeta();
 
-        if (meta && meta.pinHash) {
-          await askPin(meta.pinHash, meta.title || safeId);
-        }
+        if (meta && meta.pinHash) await askPin(meta.pinHash, meta.title || safeId);
 
         currentExt = (meta && meta.file) ? meta.file.split('.').pop().toLowerCase() : 'glb';
         currentFileUrl = (meta && meta.file) ? `./models/${meta.file}` : `./models/${safeId}.glb`;
-        statusText.textContent = 'Rendering photorealistic 3D...';
+        statusText.textContent = 'Loading 3D model...';
         progBar.style.width = '45%';
 
         if (currentExt === 'glb' || currentExt === 'gltf') {
           gltfLoader.load(
             currentFileUrl,
-            gltf => { progBar.style.width = '100%'; addGltfScene(gltf.scene); },
+            gltf => { progBar.style.width = '100%'; addGltfScene(gltf.scene, highlightPartIdx); },
             xhr => { if (xhr.total) progBar.style.width = `${Math.min(95, 45 + Math.round((xhr.loaded / xhr.total) * 50))}%`; },
             err => showError('3D GLB load nahi hui: ' + (err.message || err))
           );
@@ -936,9 +1115,7 @@
             err => showError('3D STL load nahi hui: ' + (err.message || err))
           );
         }
-      } catch (e) {
-        showError('Error: ' + e.message);
-      }
+      } catch (e) { showError('Error: ' + e.message); }
     }
 
     function showError(msg) {
@@ -949,19 +1126,14 @@
     function showDropMode() {
       progWrap.classList.add('hidden');
       titleEl.textContent = '3D Studio Ready';
-      metaEl.textContent = 'Select a .GLB or .STL file to render';
+      metaEl.textContent = 'Select a .GLB or .STL file';
       statusText.textContent = '';
       dropBox.classList.remove('hidden');
     }
 
-    document.getElementById('fileInput').addEventListener('change', e => {
-      if (e.target.files[0]) handleLocalFile(e.target.files[0]);
-    });
+    document.getElementById('fileInput').addEventListener('change', e => { if (e.target.files[0]) handleLocalFile(e.target.files[0]); });
     window.addEventListener('dragover', e => e.preventDefault());
-    window.addEventListener('drop', e => {
-      e.preventDefault();
-      if (e.dataTransfer.files?.[0]) handleLocalFile(e.dataTransfer.files[0]);
-    });
+    window.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files?.[0]) handleLocalFile(e.dataTransfer.files[0]); });
 
     function handleLocalFile(file) {
       overlay.classList.remove('hidden');
@@ -969,14 +1141,12 @@
       progWrap.classList.remove('hidden');
       progBar.style.width = '60%';
       currentMeta = { title: file.name };
-      titleEl.textContent = file.name;
-      metaEl.textContent = 'Local RealView Render';
+      updateHeaderMeta();
       const reader = new FileReader();
-      const lower = file.name.toLowerCase();
       reader.onload = () => {
-        if (lower.endsWith('.glb') || lower.endsWith('.gltf')) {
+        if (file.name.toLowerCase().endsWith('.glb') || file.name.toLowerCase().endsWith('.gltf')) {
           currentExt = 'glb';
-          gltfLoader.parse(reader.result, '', gltf => addGltfScene(gltf.scene), err => showError(err.message || 'Parse failed'));
+          gltfLoader.parse(reader.result, '', gltf => addGltfScene(gltf.scene, null), err => showError(err.message || 'Parse failed'));
         } else {
           currentExt = 'stl';
           addStlGeometry(new STLLoader().parse(reader.result));
@@ -985,89 +1155,67 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // --- Tap-to-Measure Raycasting (ignores drags/rotations!) ---
+    // --- Tap-to-Measure ---
     const raycaster = new THREE.Raycaster();
     let downX = 0, downY = 0;
     renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
     renderer.domElement.addEventListener('pointerup', e => {
       if (!measureActive || !currentRoot) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
-
       const rect = renderer.domElement.getBoundingClientRect();
-      const mouse = new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1
-      );
+      const mouse = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(mouse, camera);
-      const targets = partEntries.filter(p => p.mesh.visible).map(p => p.mesh);
-      const hits = raycaster.intersectObjects(targets, false);
+      const hits = raycaster.intersectObject(currentRoot, true).filter(h => h.object.isMesh && h.object.visible);
       if (!hits.length) return;
-
       const pt = hits[0].point.clone();
       if (measurePts.length >= 2) clearMeasurements();
       measurePts.push(pt);
-
       const dot = new THREE.Mesh(
-        new THREE.SphereGeometry(modelMaxDim * 0.014, 16, 16),
+        new THREE.SphereGeometry(modelMaxDim * 0.013, 16, 16),
         new THREE.MeshBasicMaterial({ color: 0xebb937, depthTest: false })
       );
-      dot.position.copy(pt);
-      dot.renderOrder = 999;
-      scene.add(dot);
-      measureMarkers.push(dot);
-
-      if (measurePts.length === 1) {
-        measureText.textContent = 'Tap 2nd point';
-      } else {
-        const lineGeo = new THREE.BufferGeometry().setFromPoints(measurePts);
-        measureLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xebb937, depthTest: false }));
-        measureLine.renderOrder = 998;
-        scene.add(measureLine);
+      dot.position.copy(pt); dot.renderOrder = 999; scene.add(dot); measureMarkers.push(dot);
+      if (measurePts.length === 1) measureText.textContent = 'Tap 2nd point';
+      else {
+        measureLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(measurePts), new THREE.LineBasicMaterial({ color: 0xebb937, depthTest: false }));
+        measureLine.renderOrder = 998; scene.add(measureLine);
         measureLabel.classList.remove('hidden');
         updateMeasureLabelPos();
       }
     });
 
-    // --- AR Mode (Android Scene Viewer + iOS Quick Look USDZ) ---
+    // --- AR Mode ---
     document.getElementById('btnAR').onclick = async () => {
       if (!currentRoot) return;
       const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-      if (isAndroid && currentFileUrl && currentExt === 'glb') {
-        const absUrl = new URL(currentFileUrl, window.location.href).href;
-        const title = encodeURIComponent(currentMeta?.title || 'MK 3D Model');
-        const fallback = encodeURIComponent(window.location.href);
-        const intent = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(absUrl)}&mode=ar_only&title=${title}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${fallback};end;`;
-        window.location.href = intent;
+      const activeFile = (inFlatMode && activePartMeta?.flatFile) ? `./models/${activePartMeta.flatFile}` : currentFileUrl;
+      if (/Android/i.test(ua) && activeFile && activeFile.toLowerCase().endsWith('.glb')) {
+        const absUrl = new URL(activeFile, window.location.href).href;
+        const title = encodeURIComponent(inFlatMode && activePartMeta ? activePartMeta.name : (currentMeta?.title || 'MK 3D'));
+        window.location.href = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(absUrl)}&mode=ar_only&title=${title}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;`;
         return;
       }
-
-      if (isIOS) {
+      if (/iPhone|iPad|iPod/i.test(ua)) {
         showToast('Preparing AR model for iPhone...', 3500);
         try {
-          const exporter = new USDZExporter();
-          const arr = await exporter.parse(currentRoot);
-          const blob = new Blob([arr], { type: 'model/vnd.usdz+zip' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.setAttribute('rel', 'ar');
-          a.setAttribute('href', url);
-          a.appendChild(document.createElement('img'));
-          document.body.appendChild(a);
-          a.click();
+          const arr = await new USDZExporter().parse(currentRoot);
+          const url = URL.createObjectURL(new Blob([arr], { type: 'model/vnd.usdz+zip' }));
+          const a = document.createElement('a'); a.setAttribute('rel', 'ar'); a.setAttribute('href', url);
+          a.appendChild(document.createElement('img')); document.body.appendChild(a); a.click();
           setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
-        } catch (err) {
-          showToast('AR export error: ' + (err.message || err));
-        }
+        } catch (err) { showToast('AR error: ' + (err.message || err)); }
         return;
       }
-
-      showToast('AR Mode ke liye is page ko Android ya iPhone par open karein!');
+      showToast('AR Mode ke liye phone browser mein open karein!');
     };
 
-    // --- Toolbar Buttons ---
+    // --- Controls ---
+    btnToggleFlat.onclick = () => {
+      if (inFlatMode) restoreAssemblyView();
+      else if (activePartMeta) openFlatForPart(activePartMeta);
+    };
+    document.getElementById('btnBackAssy').onclick = clearHighlight;
+
     document.getElementById('btnUnit').onclick = (e) => {
       useInches = !useInches;
       e.target.textContent = useInches ? 'in' : 'mm';
@@ -1084,13 +1232,8 @@
       document.getElementById('btnParts').classList.remove('active');
     };
     document.getElementById('btnShowAll').onclick = () => {
-      selectedPartIdx = -1;
-      partEntries.forEach(p => {
-        p.mesh.visible = true;
-        const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
-        mats.forEach(m => { if (m) { m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true; } });
-      });
-      buildPartsDrawer();
+      assyPartEntries.forEach(p => { p.mesh.visible = true; });
+      clearHighlight();
     };
     document.getElementById('btnMeasure').onclick = (e) => {
       measureActive = !measureActive;
@@ -1101,24 +1244,22 @@
     };
     document.getElementById('btnClearMeasure').onclick = clearMeasurements;
 
-    const themes = ['showroom', 'luxury', 'warm'];
-    const themeNames = { showroom: 'Showroom', luxury: 'Luxury', warm: 'Warm' };
+    const themes = ['studio', 'dark', 'light'];
+    const themeLabels = { studio: 'Studio', dark: 'Dark', light: 'Light' };
     document.getElementById('btnTheme').onclick = (e) => {
       const next = themes[(themes.indexOf(themeMode) + 1) % themes.length];
       themeMode = next;
-      document.body.classList.remove('theme-luxury', 'theme-warm');
-      if (next !== 'showroom') document.body.classList.add(`theme-${next}`);
-      e.target.textContent = themeNames[next];
+      document.body.classList.remove('theme-dark', 'theme-light');
+      if (next !== 'studio') document.body.classList.add(`theme-${next}`);
+      e.target.textContent = themeLabels[next];
 
-      const newEnv = createSoftboxEnvMap(next);
+      const newEnv = createStudioEnv(next);
       scene.environment = newEnv;
       if (envTex) envTex.dispose();
       envTex = newEnv;
 
-      scene.environmentIntensity = next === 'luxury' ? 1.2 : (next === 'warm' ? 1.05 : 1.0);
-      shadowMat.opacity = next === 'luxury' ? 0.5 : 0.24;
-      contactPlane.material.opacity = next === 'luxury' ? 0.95 : 0.8;
-      edgeLines.forEach(l => l.material.color.setHex(next === 'luxury' ? 0x05080d : 0x1a222d));
+      scene.environmentIntensity = next === 'dark' ? 0.65 : (next === 'light' ? 0.45 : 0.52);
+      shadowMat.opacity = next === 'dark' ? 0.48 : 0.25;
     };
 
     document.getElementById('btnEdges').onclick = (e) => {
@@ -1156,7 +1297,8 @@
 
     const params = new URLSearchParams(window.location.search);
     const modelId = params.get('m');
-    if (modelId) loadById(modelId);
+    const partParam = params.get('p');
+    if (modelId) loadById(modelId, partParam);
     else showDropMode();
   </script>
 </body>

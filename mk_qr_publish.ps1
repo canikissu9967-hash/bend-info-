@@ -10,6 +10,10 @@ param(
     [Parameter(Mandatory = $false)][string]$QrOutPath = "",
     [Parameter(Mandatory = $false)][string]$BaseUrl = "",
     [Parameter(Mandatory = $false)][string]$RepoDir = "C:\MK_3D_QR",
+    [Parameter(Mandatory = $false)][string]$PartIndex = "",
+    [Parameter(Mandatory = $false)][string]$MatchKey = "",
+    [Parameter(Mandatory = $false)][string]$FlatFile = "",
+    [Parameter(Mandatory = $false)][switch]$RegisterPartOnly,
     [Parameter(Mandatory = $false)][switch]$AutoPush,
     [Parameter(Mandatory = $false)][switch]$SkipPush,
     [Parameter(Mandatory = $false)][switch]$PushAllOnly
@@ -35,17 +39,45 @@ function Find-GitExe {
     return $null
 }
 
+function Save-QrPng([string]$url, [string]$outPath) {
+    $qrDir = Split-Path -Parent $outPath
+    if ($qrDir -and (-not (Test-Path $qrDir))) {
+        New-Item -ItemType Directory -Path $qrDir -Force | Out-Null
+    }
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $encoded = [System.Uri]::EscapeDataString($url)
+    $done = $false
+
+    if (-not $done) {
+        try {
+            Invoke-WebRequest -Uri "https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=10&ecc=M&data=$encoded" -OutFile $outPath -UseBasicParsing -TimeoutSec 20
+            if ((Test-Path $outPath) -and ((Get-Item $outPath).Length -gt 200)) { $done = $true; Write-Log "QR OK via qrserver" }
+        } catch { Write-Log "qrserver failed: $($_.Exception.Message)" }
+    }
+    if (-not $done) {
+        try {
+            Invoke-WebRequest -Uri "https://quickchart.io/qr?size=420&margin=2&ecLevel=M&text=$encoded" -OutFile $outPath -UseBasicParsing -TimeoutSec 20
+            if ((Test-Path $outPath) -and ((Get-Item $outPath).Length -gt 200)) { $done = $true; Write-Log "QR OK via quickchart" }
+        } catch { Write-Log "quickchart failed: $($_.Exception.Message)" }
+    }
+    if (-not $done) {
+        try {
+            if (Get-Command python -ErrorAction SilentlyContinue) {
+                $pyCode = "import qrcode; img=qrcode.make(r'''$url'''); img.save(r'''$outPath''')"
+                python -c $pyCode
+                if ((Test-Path $outPath) -and ((Get-Item $outPath).Length -gt 200)) { $done = $true; Write-Log "QR OK via python" }
+            }
+        } catch { Write-Log "python qr failed: $($_.Exception.Message)" }
+    }
+    return $done
+}
+
 function Invoke-GitPushAll([string]$repo, [string]$commitMsg) {
     $gitExe = Find-GitExe
     $gitDir = Join-Path $repo ".git"
-    if (-not $gitExe) {
-        Write-Log "SKIP git push: git not installed"
-        return $false
-    }
-    if (-not (Test-Path $gitDir)) {
-        Write-Log "SKIP git push: .git folder not found in $repo"
-        return $false
-    }
+    if (-not $gitExe) { Write-Log "SKIP git push: git not installed"; return $false }
+    if (-not (Test-Path $gitDir)) { Write-Log "SKIP git push: .git folder missing"; return $false }
+
     Push-Location $repo
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
@@ -64,25 +96,77 @@ function Invoke-GitPushAll([string]$repo, [string]$commitMsg) {
     }
 }
 
-# Batch push mode (used once at the end of macro after exporting assembly + part QRs!)
+# --- Mode 1: Batch Push Only ---
 if ($PushAllOnly) {
     Write-Log "--- Batch Git Push Start ---"
-    $ok = Invoke-GitPushAll -repo $RepoDir -commitMsg "Publish 3D viewer models batch ($(Get-Date -Format 'dd-MM-yyyy HH:mm'))"
-    if ($ok) {
-        Write-Log "Batch push OK"
-        Write-Output "PUSH_OK"
+    $ok = Invoke-GitPushAll -repo $RepoDir -commitMsg "Publish 3D assembly, highlights & flats ($(Get-Date -Format 'dd-MM-yyyy HH:mm'))"
+    if ($ok) { Write-Output "PUSH_OK"; exit 0 } else { exit 1 }
+}
+
+# --- Mode 2: Register Part Inside Assembly JSON + Generate Highlight QR (?m=assyId&p=partIdx) ---
+if ($RegisterPartOnly) {
+    if ([string]::IsNullOrWhiteSpace($ModelId) -or [string]::IsNullOrWhiteSpace($PartIndex)) {
+        Write-Log "ERROR: RegisterPartOnly requires ModelId and PartIndex"
+        exit 2
+    }
+    Write-Log "--- Register Part #$PartIndex ($Title | match=$MatchKey) into $ModelId ---"
+
+    $metaPath = Join-Path $modelsDir "$ModelId.json"
+    if (Test-Path $metaPath) {
+        $metaObj = Get-Content -Path $metaPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    } else {
+        $metaObj = [PSCustomObject]@{ id = $ModelId; file = "$ModelId.glb"; title = $ModelId }
+    }
+
+    # Ensure .parts hashtable exists
+    $partsHash = [ordered]@{}
+    if ($metaObj.PSObject.Properties.Name -contains "parts" -and $metaObj.parts) {
+        foreach ($prop in $metaObj.parts.PSObject.Properties) {
+            $partsHash[$prop.Name] = $prop.Value
+        }
+    }
+
+    # Copy optional unfolded flat 3D GLB file
+    $flatFileName = ""
+    if (-not [string]::IsNullOrWhiteSpace($FlatFile) -and (Test-Path $FlatFile)) {
+        $fExt = [System.IO.Path]::GetExtension($FlatFile).ToLower()
+        if ([string]::IsNullOrEmpty($fExt)) { $fExt = ".glb" }
+        $flatFileName = "${ModelId}_f${PartIndex}${fExt}"
+        Copy-Item -Path $FlatFile -Destination (Join-Path $modelsDir $flatFileName) -Force
+        Write-Log "Saved flat 3D: $flatFileName ($((Get-Item (Join-Path $modelsDir $flatFileName)).Length) bytes)"
+    }
+
+    $partsHash[$PartIndex] = [ordered]@{
+        name     = $Title
+        match    = $MatchKey
+        flatFile = $flatFileName
+        flatSize = $SizeText
+        weightKg = $WeightKg
+    }
+
+    # Rebuild ordered metadata cleanly (PowerShell 5.1 safe!)
+    $outMeta = [ordered]@{}
+    foreach ($prop in $metaObj.PSObject.Properties) {
+        if ($prop.Name -ne "parts") { $outMeta[$prop.Name] = $prop.Value }
+    }
+    $outMeta["parts"] = $partsHash
+    $outMeta | ConvertTo-Json -Depth 6 | Set-Content -Path $metaPath -Encoding UTF8
+
+    $cleanBase = $BaseUrl.Trim().TrimEnd("/")
+    $partUrl = "$cleanBase/?m=$ModelId&p=$PartIndex"
+    if (Save-QrPng -url $partUrl -outPath $QrOutPath) {
+        Write-Output "OK|$partUrl"
         exit 0
     } else {
-        Write-Log "Batch push finished with warnings"
         exit 1
     }
 }
 
+# --- Mode 3: Publish Full Assembly / Standalone Part ---
 if ([string]::IsNullOrWhiteSpace($ModelFile) -or [string]::IsNullOrWhiteSpace($ModelId)) {
     Write-Log "ERROR: ModelFile and ModelId are required."
     exit 2
 }
-
 Write-Log "--- QR Publish ($ModelId | $Title) ---"
 
 if (-not (Test-Path $ModelFile)) {
@@ -90,34 +174,19 @@ if (-not (Test-Path $ModelFile)) {
     exit 2
 }
 
-# Copy index.html if missing in RepoDir
-$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$srcIndex = Join-Path $scriptDir "index.html"
-$dstIndex = Join-Path $RepoDir "index.html"
-if ((Test-Path $srcIndex) -and (-not (Test-Path $dstIndex))) {
-    Copy-Item -Path $srcIndex -Destination $dstIndex -Force
-}
-
-# Copy 3D model file (.glb / .stl)
 $ext = [System.IO.Path]::GetExtension($ModelFile).ToLower()
 if ([string]::IsNullOrEmpty($ext)) { $ext = ".glb" }
 $destModelName = "$ModelId$ext"
-$destModelPath = Join-Path $modelsDir $destModelName
-Copy-Item -Path $ModelFile -Destination $destModelPath -Force
-Write-Log "Saved $destModelPath ($((Get-Item $destModelPath).Length) bytes)"
+Copy-Item -Path $ModelFile -Destination (Join-Path $modelsDir $destModelName) -Force
+Write-Log "Saved $destModelName ($((Get-Item (Join-Path $modelsDir $destModelName)).Length) bytes)"
 
-# Optional SHA-256 PIN hash (never stores plaintext PIN!)
 $pinHash = ""
 if (-not [string]::IsNullOrWhiteSpace($Pin)) {
-    $cleanPin = $Pin.Trim()
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    $bytes = [System.Text.Encoding]::UTF8.GetBytes($cleanPin)
-    $hashBytes = $sha.ComputeHash($bytes)
-    $pinHash = ($hashBytes | ForEach-Object { $_.ToString("x2") }) -join ""
+    $pinHash = (($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($Pin.Trim()))) | ForEach-Object { $_.ToString("x2") }) -join ""
     $sha.Dispose()
 }
 
-# Save metadata JSON for the web viewer
 $meta = [ordered]@{
     id       = $ModelId
     file     = $destModelName
@@ -127,83 +196,26 @@ $meta = [ordered]@{
     weightKg = $WeightKg
     partOf   = $PartOf
     date     = (Get-Date -Format "dd-MM-yyyy")
+    parts    = [ordered]@{}
 }
 if ($pinHash -ne "") { $meta["pinHash"] = $pinHash }
-$metaPath = Join-Path $modelsDir "$ModelId.json"
-$meta | ConvertTo-Json -Depth 3 | Set-Content -Path $metaPath -Encoding UTF8
+$meta | ConvertTo-Json -Depth 6 | Set-Content -Path (Join-Path $modelsDir "$ModelId.json") -Encoding UTF8
 
-# Build final share URL
 $cleanBase = $BaseUrl.Trim().TrimEnd("/")
 $viewUrl = "$cleanBase/?m=$ModelId"
 if ([string]::IsNullOrWhiteSpace($PartOf)) {
     Set-Content -Path (Join-Path $RepoDir "last_url.txt") -Value $viewUrl -Encoding UTF8
 }
 
-# Ensure QR output directory exists
-$qrDir = Split-Path -Parent $QrOutPath
-if ($qrDir -and (-not (Test-Path $qrDir))) {
-    New-Item -ItemType Directory -Path $qrDir -Force | Out-Null
-}
-
-# Generate crisp QR code PNG (3 fallbacks!)
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$encoded = [System.Uri]::EscapeDataString($viewUrl)
-$qrDone = $false
-
-if (-not $qrDone) {
-    try {
-        $qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=10&ecc=M&data=$encoded"
-        Invoke-WebRequest -Uri $qrApiUrl -OutFile $QrOutPath -UseBasicParsing -TimeoutSec 20
-        if ((Test-Path $QrOutPath) -and ((Get-Item $QrOutPath).Length -gt 200)) {
-            $qrDone = $true
-            Write-Log "QR OK via qrserver"
-        }
-    } catch {
-        Write-Log "qrserver failed: $($_.Exception.Message)"
-    }
-}
-
-if (-not $qrDone) {
-    try {
-        $qrApiUrl2 = "https://quickchart.io/qr?size=420&margin=2&ecLevel=M&text=$encoded"
-        Invoke-WebRequest -Uri $qrApiUrl2 -OutFile $QrOutPath -UseBasicParsing -TimeoutSec 20
-        if ((Test-Path $QrOutPath) -and ((Get-Item $QrOutPath).Length -gt 200)) {
-            $qrDone = $true
-            Write-Log "QR OK via quickchart"
-        }
-    } catch {
-        Write-Log "quickchart failed: $($_.Exception.Message)"
-    }
-}
-
-if (-not $qrDone) {
-    try {
-        if (Get-Command python -ErrorAction SilentlyContinue) {
-            $pyCode = "import qrcode; img=qrcode.make(r'''$viewUrl'''); img.save(r'''$QrOutPath''')"
-            python -c $pyCode
-            if ((Test-Path $QrOutPath) -and ((Get-Item $QrOutPath).Length -gt 200)) {
-                $qrDone = $true
-                Write-Log "QR OK via python qrcode"
-            }
-        }
-    } catch {
-        Write-Log "python qrcode failed: $($_.Exception.Message)"
-    }
-}
-
+$qrDone = Save-QrPng -url $viewUrl -outPath $QrOutPath
 if ($qrDone -and [string]::IsNullOrWhiteSpace($PartOf)) {
     try { Copy-Item -Path $QrOutPath -Destination (Join-Path $RepoDir "last_qr.png") -Force } catch {}
 }
 
-# Optional single-item push (skipped during batch part exports)
 if ($AutoPush -and (-not $SkipPush)) {
     Invoke-GitPushAll -repo $RepoDir -commitMsg "Add 3D model $ModelId ($Title)" | Out-Null
 }
 
-if (-not $qrDone) {
-    Write-Log "ERROR: All QR generators failed!"
-    exit 1
-}
-
+if (-not $qrDone) { Write-Log "ERROR: All QR generators failed!"; exit 1 }
 Write-Output "OK|$viewUrl"
 exit 0
