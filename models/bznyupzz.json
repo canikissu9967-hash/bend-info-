@@ -1,0 +1,133 @@
+﻿{
+    "id":  "bznyupzz",
+    "file":  "bznyupzz.glb",
+    "title":  "Assem1",
+    "client":  "Client",
+    "size":  "1525.7 x 863.6 x 112.7 mm   (60.07 x 34.00 x 4.44 in)",
+    "weightKg":  "13.20",
+    "partOf":  "",
+    "date":  "20-12-2026",
+    "pinHash":  "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "parts":  {
+                  "1":  {
+                            "name":  "Part8 (Edge-Flange4)",
+                            "match":  "Part8",
+                            "flatFile":  "bznyupzz_f1.glb",
+                            "flatSize":  "477.2 x 470.5 mm",
+                            "weightKg":  "0.11",
+                            "thicknessMm":  "0.8",
+                            "bends":  "4",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "2"
+                        },
+                  "2":  {
+                            "name":  "Part6 (Cut-Extrude2)",
+                            "match":  "Part6",
+                            "flatFile":  "bznyupzz_f2.glb",
+                            "flatSize":  "835.6 x 608.0 mm",
+                            "weightKg":  "0.22",
+                            "thicknessMm":  "0.8",
+                            "bends":  "13",
+                            "holeCount":  "2",
+                            "holeDetails":  "2x Dia 28.0 mm",
+                            "slotCount":  "314"
+                        },
+                  "3":  {
+                            "name":  "Part2",
+                            "match":  "Part2",
+                            "flatFile":  "bznyupzz_f3.glb",
+                            "flatSize":  "1751.8 x 332.0 mm",
+                            "weightKg":  "0.41",
+                            "thicknessMm":  "0.8",
+                            "bends":  "14",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "4":  {
+                            "name":  "Part4",
+                            "match":  "Part4",
+                            "flatFile":  "bznyupzz_f4.glb",
+                            "flatSize":  "835.6 x 163.5 mm",
+                            "weightKg":  "0.10",
+                            "thicknessMm":  "0.8",
+                            "bends":  "5",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "5":  {
+                            "name":  "Part8 (Edge-Flange5)",
+                            "match":  "Part8",
+                            "flatFile":  "bznyupzz_f5.glb",
+                            "flatSize":  "516.9 x 63.7 mm",
+                            "weightKg":  "0.03",
+                            "thicknessMm":  "0.8",
+                            "bends":  "39",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "6":  {
+                            "name":  "Part8 (Edge-Flange7)",
+                            "match":  "Part8",
+                            "flatFile":  "bznyupzz_f6.glb",
+                            "flatSize":  "806.1 x 64.5 mm",
+                            "weightKg":  "0.04",
+                            "thicknessMm":  "0.8",
+                            "bends":  "43",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "7":  {
+                            "name":  "Part8 (Mirror2)",
+                            "match":  "Part8",
+                            "flatFile":  "bznyupzz_f7.glb",
+                            "flatSize":  "516.9 x 63.7 mm",
+                            "weightKg":  "0.03",
+                            "thicknessMm":  "0.8",
+                            "bends":  "39",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "8":  {
+                            "name":  "Part6 (Edge-Flange5)",
+                            "match":  "Part6",
+                            "flatFile":  "bznyupzz_f8.glb",
+                            "flatSize":  "239.7 x 63.7 mm",
+                            "weightKg":  "0.01",
+                            "thicknessMm":  "0.8",
+                            "bends":  "19",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "9":  {
+                            "name":  "Part6 (Edge-Flange6)",
+                            "match":  "Part6",
+                            "flatFile":  "bznyupzz_f9.glb",
+                            "flatSize":  "479.5 x 63.7 mm",
+                            "weightKg":  "0.02",
+                            "thicknessMm":  "0.8",
+                            "bends":  "39",
+                            "holeCount":  "0",
+                            "holeDetails":  "None (0)",
+                            "slotCount":  "1"
+                        },
+                  "10":  {
+                             "name":  "Part3",
+                             "match":  "Part3",
+                             "flatFile":  "bznyupzz_f10.glb",
+                             "flatSize":  "1650.3 x 178.5 mm",
+                             "weightKg":  "0.22",
+                             "thicknessMm":  "0.8",
+                             "bends":  "9",
+                             "holeCount":  "0",
+                             "holeDetails":  "None (0)",
+                             "slotCount":  "1"
+                         }
+              }
+}
