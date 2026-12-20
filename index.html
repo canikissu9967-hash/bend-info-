@@ -214,6 +214,96 @@
       cursor: pointer; padding: 2px 3px; border-radius: 5px; flex-shrink: 0;
     }
 
+    /* Studio Tools Bottom Sheet */
+    #tools-sheet {
+      position: fixed; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 18;
+      width: min(360px, calc(100vw - 16px)); max-height: 54vh; overflow-y: auto;
+      background: rgba(14,24,38,0.95); color: #eef4fa;
+      border: 1.5px solid rgba(235,185,55,0.45); border-radius: 16px;
+      padding: 11px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+      backdrop-filter: blur(14px);
+    }
+    .ts-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 800; color: #ebb937;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .ts-head button {
+      background: transparent; border: none; color: #cfdbe8; font-size: 14px; cursor: pointer;
+    }
+    .ts-sec { margin-bottom: 9px; }
+    .ts-lbl {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; font-weight: 700; color: #9db4cd;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
+    }
+    .ts-slider { width: 100%; accent-color: #ebb937; cursor: pointer; }
+    .ts-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ts-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 5px 8.5px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); color: #e4edf7;
+      border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+    }
+    .ts-chip.active { background: #ebb937; color: #0e1b2b; border-color: #ebb937; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; }
+
+    /* Step-by-Step Assembly Guide Bar */
+    #step-bar {
+      position: fixed; top: 118px; left: 50%; transform: translateX(-50%); z-index: 16;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(10,22,38,0.94); color: #ffffff;
+      border: 1.5px solid #ebb937; border-radius: 999px;
+      padding: 6px 10px; font-size: 11px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      max-width: calc(100vw - 16px);
+    }
+    #step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; color: #ffe082; }
+    #step-bar button {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      border-radius: 999px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    #step-bar button.play-main { background: #ebb937; color: #0d1b2b; }
+
+    /* Interactive 3D Callout Pins */
+    #pins-layer { position: fixed; inset: 0; pointer-events: none; z-index: 11; }
+    .pin-marker {
+      position: fixed; pointer-events: auto;
+      transform: translate(-50%, -50%);
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #0095ff; color: #ffffff; font-size: 11px; font-weight: 900;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 12px rgba(0,149,255,0.55);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    #pin-popover {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 19;
+      background: rgba(10,22,38,0.96); color: #eef4fa;
+      border: 1.5px solid #00a8ff; border-radius: 12px;
+      padding: 10px 12px; width: min(290px, 88vw);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+      font-size: 12px;
+    }
+    .pp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #7cd4ff; margin-bottom: 4px; }
+    .pp-btns { display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end; }
+    .pp-btns button {
+      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
+      border: none; cursor: pointer; background: rgba(255,255,255,0.14); color: #fff;
+    }
+    .pp-btns .pp-del { background: #c63939; }
+
+    /* Scale Human Tag */
+    #human-tag {
+      position: fixed; z-index: 10; pointer-events: none;
+      transform: translate(-50%, -120%);
+      background: rgba(10,22,38,0.88); color: #7cd4ff;
+      border: 1px solid rgba(0,168,255,0.5); border-radius: 5px;
+      padding: 2px 6px; font-size: 9.5px; font-weight: 800; white-space: nowrap;
+    }
+
     /* Bottom Toolbar */
     .hint {
       position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%);
@@ -393,10 +483,72 @@
     <div class="drawer-list" id="parts-list"></div>
   </aside>
 
+  <div id="pins-layer"></div>
+  <div id="human-tag" class="hidden">5.8 ft (1768 mm)</div>
+
+  <div id="step-bar" class="hidden">
+    <button id="btnStepPrev">◀</button>
+    <button id="btnStepPlay" class="play-main">Play</button>
+    <button id="btnStepNext">▶</button>
+    <span id="step-label">Step 1</span>
+    <button id="btnStepClose">✕</button>
+  </div>
+
+  <div id="pin-popover" class="hidden">
+    <div class="pp-head"><span id="pp-title">Pin #1</span><button id="pp-close" style="background:none;border:none;color:#ccc;cursor:pointer;">✕</button></div>
+    <div id="pp-text"></div>
+    <div class="pp-btns"><button class="pp-del" id="pp-delete">Delete</button></div>
+  </div>
+
+  <aside id="tools-sheet" class="hidden">
+    <div class="ts-head">
+      <span>Studio Tools</span>
+      <button id="btnCloseTools">✕</button>
+    </div>
+
+    <div class="ts-sec">
+      <div class="ts-lbl"><span>Exploded View</span><span id="explode-val">0%</span></div>
+      <input type="range" class="ts-slider" id="explodeSlider" min="0" max="100" value="0" />
+    </div>
+
+    <div class="ts-sec">
+      <div class="ts-lbl"><span>Finish / Color Preview</span></div>
+      <div class="ts-chips" id="finish-chips">
+        <button class="ts-chip active" data-finish="original">Original</button>
+        <button class="ts-chip" data-finish="gold"><span class="swatch" style="background:#d4af37;"></span>PVD Gold</button>
+        <button class="ts-chip" data-finish="rosegold"><span class="swatch" style="background:#c98a73;"></span>Rose Gold</button>
+        <button class="ts-chip" data-finish="bronze"><span class="swatch" style="background:#6c4e2e;"></span>Bronze</button>
+        <button class="ts-chip" data-finish="ss"><span class="swatch" style="background:#cfd6df;"></span>SS Mirror</button>
+        <button class="ts-chip" data-finish="black"><span class="swatch" style="background:#1e2228;"></span>Matte Black</button>
+      </div>
+    </div>
+
+    <div class="ts-sec">
+      <div class="ts-lbl"><span>LED Backlight (Night Look)</span></div>
+      <div class="ts-chips" id="led-chips">
+        <button class="ts-chip active" data-led="off">Off</button>
+        <button class="ts-chip" data-led="warm"><span class="swatch" style="background:#ffcf87;"></span>Warm</button>
+        <button class="ts-chip" data-led="gold"><span class="swatch" style="background:#ffb300;"></span>Gold</button>
+        <button class="ts-chip" data-led="cool"><span class="swatch" style="background:#a8e6ff;"></span>Cool</button>
+      </div>
+    </div>
+
+    <div class="ts-sec" style="margin-bottom:2px;">
+      <div class="ts-lbl"><span>Interactive</span></div>
+      <div class="ts-chips">
+        <button class="ts-chip" id="btnStartSteps">▶ Assembly Steps</button>
+        <button class="ts-chip" id="btnHumanScale">Human Scale (5.8 ft)</button>
+        <button class="ts-chip" id="btnAddPin">+ Add Pin</button>
+        <button class="ts-chip" id="btnClearPins">Clear Pins</button>
+      </div>
+    </div>
+  </aside>
+
   <div class="hint">1 finger: Rotate &bull; Pinch: Zoom &bull; 2 fingers: Pan</div>
 
   <div class="toolbar">
     <button class="btn btn-ar" id="btnAR">AR</button>
+    <button class="btn" id="btnTools">Tools</button>
     <button class="btn" id="btnParts">Parts</button>
     <button class="btn" id="btnMeasure">Measure</button>
     <button class="btn" id="btnTheme">Studio</button>
@@ -599,6 +751,28 @@
     const measureLabel = document.getElementById('measure-label');
     const measureBanner = document.getElementById('measure-banner');
     const measureText = document.getElementById('measure-text');
+
+    // Next-Level 7 Interactive Features State
+    let explodePct = 0;
+    let currentFinish = 'original';
+    let currentLedMode = 'off';
+    let ledGroup = null;
+    let humanGroup = null;
+    let showHuman = false;
+    let addPinMode = false;
+    let pins = [];
+    let activePinId = null;
+    let stepMode = false;
+    let stepIdx = 0;
+    let stepTimer = null;
+    let stepOrder = [];
+    let assyBoxSize = new THREE.Vector3(1, 1, 1);
+    const pinsLayer = document.getElementById('pins-layer');
+    const humanTag = document.getElementById('human-tag');
+    const toolsSheet = document.getElementById('tools-sheet');
+    const stepBar = document.getElementById('step-bar');
+    const stepLabel = document.getElementById('step-label');
+    const pinPopover = document.getElementById('pin-popover');
 
     function formatLen(mm) {
       return useInches ? `${(mm / 25.4).toFixed(2)} in` : `${mm.toFixed(1)} mm`;
@@ -837,6 +1011,7 @@
       const holeCount = (pm.holeCount !== undefined && pm.holeCount !== '') ? Number(pm.holeCount) : null;
       const holeDiaStr = (pm.holeDetails || (holeCount === 0 ? 'None (0)' : '—')).replace(/\bDia\s+/gi, 'Ø').replace(/x\s+Ø/gi, '× Ø');
       const slotStr = (pm.slotCount && Number(pm.slotCount) > 0) ? `${pm.slotCount} cutouts/slots` : '';
+      const bendSumStr = (pm.bendSummary || '').trim();
 
       const items = [
         { lbl: 'Flat Size', val: dispSize, full: true },
@@ -846,6 +1021,7 @@
         { lbl: 'Blank Area', val: areaStr },
         { lbl: `Round Holes${holeCount !== null ? ` (${holeCount})` : ''}`, val: holeDiaStr, full: true }
       ];
+      if (bendSumStr) items.push({ lbl: 'Bend Angles (UP/DOWN)', val: bendSumStr, full: true });
       if (slotStr) items.push({ lbl: 'Other Cutouts', val: slotStr, full: true });
 
       flatDetailsGrid.innerHTML = items.map(it =>
@@ -1080,6 +1256,11 @@
           updateHeaderMeta();
           showHighlightBanner(pm.name, pm);
           renderFlatDetailsCard(pm);
+          if (ledGroup) ledGroup.visible = false;
+          if (humanGroup) humanGroup.visible = false;
+          humanTag.classList.add('hidden');
+          pinsLayer.innerHTML = '';
+          pinPopover.classList.add('hidden');
           document.getElementById('parts-drawer').classList.add('hidden');
           document.getElementById('btnParts').classList.remove('active');
           overlay.classList.add('hidden');
@@ -1110,6 +1291,9 @@
       applySelectionVisuals();
       updateHeaderMeta();
       flatDetailsCard.classList.add('hidden');
+      if (ledGroup) ledGroup.visible = true;
+      if (humanGroup) humanGroup.visible = true;
+      renderPinMarkers();
       if (activePartMeta) showHighlightBanner(activePartMeta.name, activePartMeta);
       else highlightBanner.classList.add('hidden');
       buildPartsDrawer();
@@ -1162,11 +1346,15 @@
           node.material = Array.isArray(node.material) ? node.material.map(tuneMaterial) : tuneMaterial(node.material);
           addCreaseEdges(node, 38, 0.42);
           const firstMat = Array.isArray(node.material) ? node.material[0] : node.material;
+          const origMats = Array.isArray(node.material) ? node.material.map(m => m.clone()) : node.material.clone();
           assyPartEntries.push({
             name: cleanMeshName(node.name || node.parent?.name, idx++),
             mesh: node,
             fullHierarchy: getNodeHierarchyName(node),
             edgeLine: edgeLines[edgeLines.length - 1],
+            origPos: node.position.clone(),
+            origMat: origMats,
+            explodeDir: new THREE.Vector3(0, 0, 0),
             origTrans: !!firstMat?.transparent,
             origOpacity: firstMat?.opacity ?? 1
           });
@@ -1178,6 +1366,29 @@
       partEntries = assyPartEntries;
       scene.add(gltfScene);
       fitCamera(gltfScene, 1.62);
+
+      // Compute explode vectors for every part relative to assembly center (world -> local)
+      gltfScene.updateMatrixWorld(true);
+      const aBox = new THREE.Box3().setFromObject(gltfScene);
+      assyBoxSize.copy(aBox.getSize(new THREE.Vector3()));
+      const aCenter = aBox.getCenter(new THREE.Vector3());
+      assyPartEntries.forEach(p => {
+        const mb = new THREE.Box3().setFromObject(p.mesh);
+        const mc = mb.getCenter(new THREE.Vector3());
+        p.worldCenter = mc.clone();
+        const dir = mc.sub(aCenter);
+        if (dir.lengthSq() < 0.00001) dir.set(0, 0, 1);
+        else dir.normalize();
+        const invParent = new THREE.Matrix4().copy(p.mesh.parent.matrixWorld).invert();
+        const localZero = new THREE.Vector3(0, 0, 0).applyMatrix4(invParent);
+        const localDir = dir.clone().applyMatrix4(invParent).sub(localZero);
+        p.explodeDir = localDir.normalize();
+      });
+
+      loadSavedPins();
+      if (currentFinish !== 'original') applyFinish(currentFinish);
+      if (currentLedMode !== 'off') applyLedBacklight(currentLedMode);
+      if (showHuman) buildHumanSilhouette();
 
       // If opened from an individual Part QR (?m=assyId&p=partNum), highlight that part right inside the assembly!
       if (highlightPartIdx && currentMeta && currentMeta.parts && currentMeta.parts[highlightPartIdx]) {
@@ -1360,6 +1571,21 @@
         return;
       }
 
+      // Mode A2: Interactive 3D Callout Pin Mode
+      if (addPinMode) {
+        if (!hits.length) return;
+        const noteTxt = prompt('Pin Note likhein (e.g. "TIG weld here", "PVD face"):');
+        if (!noteTxt || !noteTxt.trim()) return;
+        const pt = hits[0].point.clone();
+        pins.push({ id: Date.now(), x: pt.x, y: pt.y, z: pt.z, text: noteTxt.trim() });
+        savePins();
+        renderPinMarkers();
+        addPinMode = false;
+        document.getElementById('btnAddPin').classList.remove('active');
+        showToast('Pin #' + pins.length + ' added!');
+        return;
+      }
+
       // Mode B: Direct Manual Part Selection in 3D Assembly!
       if (inFlatMode) return;
       if (!hits.length) {
@@ -1415,7 +1641,290 @@
       showToast('AR Mode ke liye phone browser mein open karein!');
     };
 
+    // --- 7 Next-Level Studio Tool Helpers ---
+    function applyExplode(pct) {
+      explodePct = pct;
+      document.getElementById('explode-val').textContent = `${pct}%`;
+      if (inFlatMode || !assyRoot) return;
+      const maxPush = modelMaxDim * 0.55 * (pct / 100);
+      assyPartEntries.forEach(p => {
+        if (!p.origPos || !p.explodeDir) return;
+        p.mesh.position.copy(p.origPos).addScaledVector(p.explodeDir, maxPush);
+      });
+    }
+
+    const FINISH_MAP = {
+      gold:     { color: 0xd4a83b, metalness: 0.72, roughness: 0.28, env: 0.85 },
+      rosegold: { color: 0xc5856c, metalness: 0.70, roughness: 0.30, env: 0.82 },
+      bronze:   { color: 0x6b4e31, metalness: 0.62, roughness: 0.38, env: 0.72 },
+      ss:       { color: 0xcfd6de, metalness: 0.78, roughness: 0.22, env: 0.90 },
+      black:    { color: 0x20242a, metalness: 0.45, roughness: 0.52, env: 0.55 }
+    };
+    function applyFinish(mode) {
+      currentFinish = mode;
+      document.querySelectorAll('#finish-chips .ts-chip').forEach(b => b.classList.toggle('active', b.dataset.finish === mode));
+      assyPartEntries.forEach(p => {
+        if (mode === 'original') {
+          p.mesh.material = Array.isArray(p.origMat) ? p.origMat.map(m => m.clone()) : p.origMat.clone();
+        } else {
+          const f = FINISH_MAP[mode];
+          if (!f) return;
+          p.mesh.material = new THREE.MeshStandardMaterial({
+            color: f.color, metalness: f.metalness, roughness: f.roughness,
+            envMapIntensity: f.env, side: THREE.FrontSide
+          });
+        }
+      });
+      applySelectionVisuals();
+    }
+
+    function applyLedBacklight(mode) {
+      currentLedMode = mode;
+      document.querySelectorAll('#led-chips .ts-chip').forEach(b => b.classList.toggle('active', b.dataset.led === mode));
+      if (ledGroup) { scene.remove(ledGroup); ledGroup = null; }
+      if (mode === 'off') {
+        if (themeMode === 'dark') setTheme('studio');
+        return;
+      }
+      setTheme('dark');
+      const colorHex = mode === 'gold' ? 0xffb300 : (mode === 'cool' ? 0x99e2ff : 0xffd28a);
+      ledGroup = new THREE.Group();
+
+      // Glowing soft diffuser panel directly behind the assembly (night showroom look!)
+      const gW = assyBoxSize.x * 1.04;
+      const gH = assyBoxSize.y * 1.04;
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const gr = ctx.createRadialGradient(128, 128, 18, 128, 128, 130);
+      const colCss = new THREE.Color(colorHex).getStyle();
+      gr.addColorStop(0, '#ffffff');
+      gr.addColorStop(0.32, colCss);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, 256, 256);
+      const glowMat = new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.92,
+        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+      const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(gW * 1.25, gH * 1.25), glowMat);
+      backPlane.position.set(0, 0, -Math.max(assyBoxSize.z * 0.72, modelMaxDim * 0.08));
+      ledGroup.add(backPlane);
+
+      // Subtle rear warm rim lights bouncing onto edges
+      const pLight1 = new THREE.PointLight(colorHex, modelMaxDim * 2.2, modelMaxDim * 4);
+      pLight1.position.set(-gW * 0.3, 0, -Math.max(assyBoxSize.z * 0.6, modelMaxDim * 0.06));
+      const pLight2 = new THREE.PointLight(colorHex, modelMaxDim * 2.2, modelMaxDim * 4);
+      pLight2.position.set(gW * 0.3, 0, -Math.max(assyBoxSize.z * 0.6, modelMaxDim * 0.06));
+      ledGroup.add(pLight1, pLight2);
+      scene.add(ledGroup);
+    }
+
+    function buildHumanSilhouette() {
+      if (humanGroup) { scene.remove(humanGroup); humanGroup = null; }
+      if (!showHuman || !assyRoot || inFlatMode) { humanTag.classList.add('hidden'); return; }
+      // Real physical 5.8 ft (1768 mm) human silhouette standing beside the model!
+      const h = (1768 / unitsToMm);
+      const mat = new THREE.MeshBasicMaterial({ color: themeMode === 'dark' ? 0x5ab8ff : 0x1c3552, transparent: true, opacity: 0.62 });
+      const g = new THREE.Group();
+      const head = new THREE.Mesh(new THREE.SphereGeometry(h * 0.072, 16, 16), mat);
+      head.position.y = h * 0.925;
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.095, h * 0.28, 6, 12), mat);
+      torso.position.y = h * 0.64;
+      const legL = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.042, h * 0.37, 6, 10), mat);
+      legL.position.set(-h * 0.052, h * 0.225, 0);
+      const legR = legL.clone();
+      legR.position.x = h * 0.052;
+      const armL = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.028, h * 0.32, 6, 8), mat);
+      armL.position.set(-h * 0.135, h * 0.61, 0); armL.rotation.z = 0.09;
+      const armR = armL.clone();
+      armR.position.x = h * 0.135; armR.rotation.z = -0.09;
+      g.add(head, torso, legL, legR, armL, armR);
+
+      const floorY = -assyBoxSize.y / 2;
+      g.position.set(assyBoxSize.x / 2 + h * 0.32, floorY, 0);
+      humanGroup = g;
+      scene.add(humanGroup);
+
+      // Pull camera back gently so both assembly & person fit cleanly
+      const totalBox = new THREE.Box3().setFromObject(assyRoot).expandByObject(humanGroup);
+      const tSize = totalBox.getSize(new THREE.Vector3());
+      const vFov = camera.fov * (Math.PI / 180);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.35));
+      const d = Math.max((tSize.y / 2) / Math.tan(vFov / 2), (Math.max(tSize.x, tSize.z) / 2) / Math.tan(hFov / 2)) * 1.5;
+      controls.target.copy(totalBox.getCenter(new THREE.Vector3()));
+      camera.position.copy(controls.target).add(new THREE.Vector3(d * 0.32, d * 0.14, d * 0.94));
+      controls.update();
+    }
+
+    function updateHumanTagPos() {
+      if (!showHuman || !humanGroup || inFlatMode) { humanTag.classList.add('hidden'); return; }
+      const topPt = new THREE.Vector3(humanGroup.position.x, humanGroup.position.y + (1768 / unitsToMm) * 1.05, humanGroup.position.z);
+      const p = topPt.project(camera);
+      humanTag.style.left = `${(p.x * 0.5 + 0.5) * window.innerWidth}px`;
+      humanTag.style.top = `${(-p.y * 0.5 + 0.5) * window.innerHeight}px`;
+      humanTag.classList.remove('hidden');
+    }
+
+    // Callout Pins (saved per model ID in localStorage + loads optional meta.pins)
+    function pinStorageKey() { return `mk_pins_${currentMeta?.id || 'local'}`; }
+    function loadSavedPins() {
+      pins = [];
+      if (currentMeta?.pins && Array.isArray(currentMeta.pins)) pins = currentMeta.pins.slice();
+      try {
+        const raw = localStorage.getItem(pinStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) pins = parsed;
+        }
+      } catch (_) {}
+      renderPinMarkers();
+    }
+    function savePins() {
+      try { localStorage.setItem(pinStorageKey(), JSON.stringify(pins)); } catch (_) {}
+    }
+    function renderPinMarkers() {
+      pinsLayer.innerHTML = '';
+      if (inFlatMode) return;
+      pins.forEach((pin, idx) => {
+        const el = document.createElement('button');
+        el.className = 'pin-marker';
+        el.dataset.idx = idx;
+        el.textContent = String(idx + 1);
+        el.onclick = (e) => {
+          e.stopPropagation();
+          activePinId = pin.id;
+          document.getElementById('pp-title').textContent = `Callout Pin #${idx + 1}`;
+          document.getElementById('pp-text').textContent = pin.text;
+          pinPopover.classList.remove('hidden');
+        };
+        pinsLayer.appendChild(el);
+      });
+      updatePinPositions();
+    }
+    function updatePinPositions() {
+      if (inFlatMode || pins.length === 0) return;
+      const els = pinsLayer.children;
+      for (let i = 0; i < pins.length; i++) {
+        const el = els[i]; if (!el) continue;
+        const p = new THREE.Vector3(pins[i].x, pins[i].y, pins[i].z).project(camera);
+        if (p.z > 1) { el.style.display = 'none'; continue; }
+        el.style.display = 'flex';
+        el.style.left = `${(p.x * 0.5 + 0.5) * window.innerWidth}px`;
+        el.style.top = `${(-p.y * 0.5 + 0.5) * window.innerHeight}px`;
+      }
+    }
+
+    // Assembly Step-by-Step Playback
+    function showStep(n) {
+      if (!stepOrder.length) return;
+      stepIdx = Math.max(0, Math.min(stepOrder.length - 1, n));
+      stepOrder.forEach((pIdx, i) => {
+        assyPartEntries[pIdx].mesh.visible = (i <= stepIdx);
+        if (assyPartEntries[pIdx].edgeLine) assyPartEntries[pIdx].edgeLine.visible = edgesOn && (i <= stepIdx);
+      });
+      const curName = assyPartEntries[stepOrder[stepIdx]]?.name || `Part ${stepIdx + 1}`;
+      stepLabel.textContent = `${stepIdx + 1}/${stepOrder.length}: ${curName}`;
+    }
+    function stopStepPlay() {
+      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+      document.getElementById('btnStepPlay').textContent = 'Play';
+    }
+    function startStepMode() {
+      if (inFlatMode || !assyPartEntries.length) return;
+      toolsSheet.classList.add('hidden');
+      document.getElementById('btnTools').classList.remove('active');
+      stepMode = true;
+      // Order bottom-to-top then back-to-front so assembly builds naturally!
+      stepOrder = assyPartEntries.map((p, i) => ({
+        i, y: p.worldCenter ? p.worldCenter.y : 0, z: p.worldCenter ? p.worldCenter.z : 0
+      })).sort((a, b) => (a.y - b.y) || (a.z - b.z)).map(o => o.i);
+      stepBar.classList.remove('hidden');
+      showStep(0);
+      stopStepPlay();
+      stepTimer = setInterval(() => {
+        if (stepIdx < stepOrder.length - 1) showStep(stepIdx + 1);
+        else stopStepPlay();
+      }, 950);
+      document.getElementById('btnStepPlay').textContent = 'Pause';
+    }
+    function closeStepMode() {
+      stopStepPlay();
+      stepMode = false;
+      stepBar.classList.add('hidden');
+      assyPartEntries.forEach(p => { p.mesh.visible = !p.userHidden; });
+      applySelectionVisuals();
+    }
+
+    function setTheme(next) {
+      themeMode = next;
+      document.body.classList.remove('theme-dark', 'theme-light');
+      if (next !== 'studio') document.body.classList.add(`theme-${next}`);
+      document.getElementById('btnTheme').textContent = { studio: 'Studio', dark: 'Dark', light: 'Light' }[next];
+      const newEnv = createStudioEnv(next);
+      scene.environment = newEnv;
+      if (envTex) envTex.dispose();
+      envTex = newEnv;
+      scene.environmentIntensity = next === 'dark' ? 0.65 : (next === 'light' ? 0.45 : 0.52);
+      shadowMat.opacity = next === 'dark' ? 0.48 : 0.25;
+      if (showHuman) buildHumanSilhouette();
+    }
+
     // --- Controls ---
+    document.getElementById('btnTools').onclick = (e) => {
+      toolsSheet.classList.toggle('hidden');
+      e.target.classList.toggle('active', !toolsSheet.classList.contains('hidden'));
+    };
+    document.getElementById('btnCloseTools').onclick = () => {
+      toolsSheet.classList.add('hidden');
+      document.getElementById('btnTools').classList.remove('active');
+    };
+    document.getElementById('explodeSlider').oninput = (e) => applyExplode(Number(e.target.value));
+    document.querySelectorAll('#finish-chips .ts-chip').forEach(b => {
+      b.onclick = () => applyFinish(b.dataset.finish);
+    });
+    document.querySelectorAll('#led-chips .ts-chip').forEach(b => {
+      b.onclick = () => applyLedBacklight(b.dataset.led);
+    });
+    document.getElementById('btnStartSteps').onclick = startStepMode;
+    document.getElementById('btnStepPrev').onclick = () => { stopStepPlay(); showStep(stepIdx - 1); };
+    document.getElementById('btnStepNext').onclick = () => { stopStepPlay(); showStep(stepIdx + 1); };
+    document.getElementById('btnStepPlay').onclick = () => {
+      if (stepTimer) stopStepPlay();
+      else {
+        if (stepIdx >= stepOrder.length - 1) showStep(0);
+        stepTimer = setInterval(() => {
+          if (stepIdx < stepOrder.length - 1) showStep(stepIdx + 1);
+          else stopStepPlay();
+        }, 950);
+        document.getElementById('btnStepPlay').textContent = 'Pause';
+      }
+    };
+    document.getElementById('btnStepClose').onclick = closeStepMode;
+
+    document.getElementById('btnHumanScale').onclick = (e) => {
+      showHuman = !showHuman;
+      e.target.classList.toggle('active', showHuman);
+      buildHumanSilhouette();
+      if (!showHuman && currentRoot) fitCamera(currentRoot, 1.62);
+    };
+    document.getElementById('btnAddPin').onclick = (e) => {
+      addPinMode = !addPinMode;
+      e.target.classList.toggle('active', addPinMode);
+      if (addPinMode) {
+        toolsSheet.classList.add('hidden');
+        document.getElementById('btnTools').classList.remove('active');
+        showToast('Model par tap karein jahan Pin lagana hai!');
+      }
+    };
+    document.getElementById('btnClearPins').onclick = () => {
+      pins = []; savePins(); renderPinMarkers(); pinPopover.classList.add('hidden');
+      showToast('Saare pins clear ho gaye!');
+    };
+    document.getElementById('pp-close').onclick = () => pinPopover.classList.add('hidden');
+    document.getElementById('pp-delete').onclick = () => {
+      pins = pins.filter(p => p.id !== activePinId);
+      savePins(); renderPinMarkers(); pinPopover.classList.add('hidden');
+    };
+
     btnIsolate.onclick = () => {
       if (selectedIndices.size === 0) return;
       isIsolated = !isIsolated;
@@ -1430,7 +1939,7 @@
         `Part: ${activePartMeta.name}`,
         `Flat Size: ${activePartMeta.flatSize || '—'}`,
         `Thickness: ${activePartMeta.thicknessMm ? activePartMeta.thicknessMm + ' mm' : '—'}`,
-        `Bends: ${activePartMeta.bends ?? '—'}`,
+        `Bends: ${activePartMeta.bends ?? '—'}${activePartMeta.bendSummary ? ' (' + activePartMeta.bendSummary + ')' : ''}`,
         `Holes: ${activePartMeta.holeCount ?? '—'} (${activePartMeta.holeDetails || '—'})`,
         `Weight: ${activePartMeta.weightKg ? activePartMeta.weightKg + ' kg' : '—'}`
       ].join('\n');
@@ -1474,21 +1983,9 @@
     document.getElementById('btnClearMeasure').onclick = clearMeasurements;
 
     const themes = ['studio', 'dark', 'light'];
-    const themeLabels = { studio: 'Studio', dark: 'Dark', light: 'Light' };
-    document.getElementById('btnTheme').onclick = (e) => {
+    document.getElementById('btnTheme').onclick = () => {
       const next = themes[(themes.indexOf(themeMode) + 1) % themes.length];
-      themeMode = next;
-      document.body.classList.remove('theme-dark', 'theme-light');
-      if (next !== 'studio') document.body.classList.add(`theme-${next}`);
-      e.target.textContent = themeLabels[next];
-
-      const newEnv = createStudioEnv(next);
-      scene.environment = newEnv;
-      if (envTex) envTex.dispose();
-      envTex = newEnv;
-
-      scene.environmentIntensity = next === 'dark' ? 0.65 : (next === 'light' ? 0.45 : 0.52);
-      shadowMat.opacity = next === 'dark' ? 0.48 : 0.25;
+      setTheme(next);
     };
 
     document.getElementById('btnEdges').onclick = (e) => {
@@ -1521,6 +2018,8 @@
       controls.update();
       renderer.render(scene, camera);
       updateMeasureLabelPos();
+      updatePinPositions();
+      updateHumanTagPos();
     }
     animate();
 

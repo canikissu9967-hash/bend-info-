@@ -15,6 +15,7 @@ param(
     [Parameter(Mandatory = $false)][string]$FlatFile = "",
     [Parameter(Mandatory = $false)][string]$ThicknessMm = "",
     [Parameter(Mandatory = $false)][string]$Bends = "",
+    [Parameter(Mandatory = $false)][string]$BendSummary = "",
     [Parameter(Mandatory = $false)][string]$HoleCount = "",
     [Parameter(Mandatory = $false)][string]$HoleDetails = "",
     [Parameter(Mandatory = $false)][string]$SlotCount = "",
@@ -149,6 +150,7 @@ if ($RegisterPartOnly) {
         weightKg    = $WeightKg
         thicknessMm = $ThicknessMm
         bends       = $Bends
+        bendSummary = $BendSummary
         holeCount   = $HoleCount
         holeDetails = $HoleDetails
         slotCount   = $SlotCount
