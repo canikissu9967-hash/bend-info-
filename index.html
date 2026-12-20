@@ -3,133 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MK the Reverse Engineer — 3D Viewer</title>
+  <title>MK the Reverse Engineer — RealView 3D Studio</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: #e9eef4; color: #162436;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
-    body.dark { background: #0d1624; color: #e8eef5; }
+    body.theme-luxury { background: #0c121b; color: #eef3f9; }
+    body.theme-warm { background: #f2ede4; color: #2a2118; }
+
     #canvas-wrap {
       position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 38%, #ffffff 0%, #eaf0f6 55%, #cfd8e3 100%);
+      background: radial-gradient(circle at 50% 36%, #ffffff 0%, #edf2f7 48%, #c9d3df 100%);
+      transition: background 0.35s ease;
     }
-    body.dark #canvas-wrap {
-      background: radial-gradient(circle at 50% 38%, #1d2d44 0%, #0f1a2a 60%, #080f1a 100%);
+    body.theme-luxury #canvas-wrap {
+      background: radial-gradient(circle at 50% 35%, #233044 0%, #101824 56%, #060a10 100%);
     }
+    body.theme-warm #canvas-wrap {
+      background: radial-gradient(circle at 50% 35%, #fffcf6 0%, #efe6d8 54%, #d5c7b2 100%);
+    }
+
+    /* Header */
     header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-      padding: 10px 14px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 75%, rgba(255,255,255,0) 100%);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 12;
+      padding: 10px 12px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 75%, rgba(255,255,255,0) 100%);
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
       pointer-events: none;
     }
-    body.dark header {
-      background: linear-gradient(180deg, rgba(10,18,30,0.92) 0%, rgba(10,18,30,0.55) 75%, rgba(10,18,30,0) 100%);
+    body.theme-luxury header {
+      background: linear-gradient(180deg, rgba(8,13,22,0.92) 0%, rgba(8,13,22,0.45) 75%, rgba(8,13,22,0) 100%);
     }
-    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    body.theme-warm header {
+      background: linear-gradient(180deg, rgba(250,245,236,0.92) 0%, rgba(250,245,236,0.45) 75%, rgba(250,245,236,0) 100%);
+    }
+    .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .mk-mini-logo { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .brand-tag {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
       color: #a9770e; text-transform: uppercase;
     }
-    body.dark .brand-tag { color: #ebb937; }
+    body.theme-luxury .brand-tag { color: #ebb937; }
     #model-title {
-      font-size: 15px; font-weight: 700; color: #102033;
+      font-size: 14.5px; font-weight: 800; color: #0f2136;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.dark #model-title { color: #ffffff; }
+    body.theme-luxury #model-title { color: #ffffff; }
+    body.theme-warm #model-title { color: #2b2116; }
     #model-meta {
-      font-size: 11px; color: #475b73;
+      font-size: 10.5px; color: #4a6078;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    body.dark #model-meta { color: #b8c7d9; }
-    .badge {
+    body.theme-luxury #model-meta { color: #b5c4d6; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .call-badge {
       pointer-events: auto;
-      font-size: 11px; font-weight: 700; color: #102033;
+      font-size: 10.5px; font-weight: 700; color: #0f2136;
       border: 1px solid rgba(169,119,14,0.45);
       background: rgba(255,255,255,0.92);
-      padding: 6px 10px; border-radius: 7px; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 2px 8px rgba(16,32,51,0.08);
+      box-shadow: 0 2px 8px rgba(15,33,54,0.08);
     }
-    body.dark .badge {
-      color: #ebb937;
-      border-color: rgba(235,185,55,0.45);
-      background: rgba(15,25,40,0.85);
+    body.theme-luxury .call-badge {
+      color: #ebb937; background: rgba(15,25,40,0.88); border-color: rgba(235,185,55,0.45);
     }
-    .toolbar {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 10; display: flex; align-items: center; gap: 5px;
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(16,32,51,0.12);
-      box-shadow: 0 6px 22px rgba(16,32,51,0.12);
-      padding: 6px 8px; border-radius: 999px;
-      backdrop-filter: blur(10px);
-      max-width: calc(100vw - 16px); overflow-x: auto;
+    .spec-pills {
+      display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
+      pointer-events: auto;
     }
-    body.dark .toolbar {
-      background: rgba(13,22,36,0.88);
+    .spec-pill {
+      font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
+      background: rgba(15,33,54,0.08); color: #1d3552;
+      border: 1px solid rgba(15,33,54,0.12);
+      cursor: pointer; white-space: nowrap;
+    }
+    body.theme-luxury .spec-pill {
+      background: rgba(235,185,55,0.14); color: #f6d57c; border-color: rgba(235,185,55,0.3);
+    }
+    .unit-pill { background: #ebb937; color: #0e1b2b; border-color: #d6a520; }
+
+    /* Measure Readout */
+    #measure-banner {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 14;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(12,24,40,0.92); color: #ffffff;
+      border: 1px solid rgba(235,185,55,0.65);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      white-space: nowrap;
+    }
+    #measure-banner button {
+      background: rgba(255,255,255,0.14); color: #ebb937; border: none;
+      border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .measure-3d-label {
+      position: fixed; z-index: 11; pointer-events: none;
+      transform: translate(-50%, -130%);
+      background: #0d1d30; color: #ffd45c;
+      border: 1.5px solid #ebb937;
+      padding: 3px 8px; border-radius: 6px;
+      font-size: 12px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      white-space: nowrap;
+    }
+
+    /* Parts Drawer */
+    #parts-drawer {
+      position: fixed; top: 76px; left: 10px; bottom: 72px; z-index: 15;
+      width: min(260px, 76vw);
+      background: rgba(255,255,255,0.94); color: #12263d;
+      border: 1px solid rgba(15,33,54,0.14); border-radius: 14px;
+      box-shadow: 0 12px 34px rgba(10,22,38,0.18);
+      backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    body.theme-luxury #parts-drawer {
+      background: rgba(13,22,36,0.94); color: #e8eef5;
       border-color: rgba(180,195,210,0.22);
-      box-shadow: 0 6px 22px rgba(0,0,0,0.35);
     }
-    .btn {
-      background: transparent; color: #20344b;
-      border: 1px solid rgba(16,32,51,0.14);
-      border-radius: 999px; padding: 6px 10px;
-      font-size: 11.5px; font-weight: 600; cursor: pointer;
-      white-space: nowrap; transition: all 0.15s ease;
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-bottom: 1px solid rgba(128,145,165,0.22);
+      font-size: 12.5px; font-weight: 800;
     }
-    body.dark .btn { color: #d8e3ef; border-color: rgba(180,195,210,0.22); }
-    .btn:hover, .btn.active {
-      background: #142840; color: #ffffff; border-color: #142840;
+    .drawer-head-btns { display: flex; gap: 5px; }
+    .drawer-head button {
+      font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+      border: 1px solid rgba(128,145,165,0.35); background: transparent; color: inherit; cursor: pointer;
     }
-    body.dark .btn:hover, body.dark .btn.active {
-      background: #ebb937; color: #0d1624; border-color: #ebb937;
+    .drawer-list { overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .part-row {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 8px;
+      font-size: 11.5px; border: 1px solid transparent;
+      background: rgba(128,145,165,0.08);
     }
+    .part-row.selected { border-color: #ebb937; background: rgba(235,185,55,0.16); }
+    .part-row.hidden-part { opacity: 0.45; }
+    .part-name {
+      flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      cursor: pointer; font-weight: 600;
+    }
+    .eye-btn {
+      background: transparent; border: none; color: inherit; font-size: 13px;
+      cursor: pointer; padding: 2px 4px; border-radius: 5px;
+    }
+
+    /* Bottom Toolbar */
     .hint {
       position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%);
-      z-index: 9; font-size: 10.5px; color: #475b73;
-      background: rgba(255,255,255,0.75); padding: 4px 10px; border-radius: 999px;
+      z-index: 9; font-size: 10px; color: #475b73;
+      background: rgba(255,255,255,0.72); padding: 3px 10px; border-radius: 999px;
       border: 1px solid rgba(16,32,51,0.08);
       white-space: nowrap; pointer-events: none;
     }
-    body.dark .hint {
-      color: #8da2ba; background: rgba(13,22,36,0.65); border-color: transparent;
+    body.theme-luxury .hint {
+      color: #9bb0c7; background: rgba(13,22,36,0.68); border-color: transparent;
     }
-    #overlay {
-      position: fixed; inset: 0; z-index: 20;
+    .toolbar {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 13; display: flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(16,32,51,0.12);
+      box-shadow: 0 8px 24px rgba(16,32,51,0.14);
+      padding: 5px 7px; border-radius: 999px;
+      backdrop-filter: blur(12px);
+      max-width: calc(100vw - 14px); overflow-x: auto;
+    }
+    body.theme-luxury .toolbar {
+      background: rgba(13,22,36,0.9);
+      border-color: rgba(180,195,210,0.22);
+    }
+    .btn {
+      background: transparent; color: #1c324c;
+      border: 1px solid rgba(16,32,51,0.14);
+      border-radius: 999px; padding: 6px 9.5px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: all 0.15s ease;
+    }
+    body.theme-luxury .btn { color: #dce7f2; border-color: rgba(180,195,210,0.22); }
+    .btn:hover, .btn.active { background: #142840; color: #ffffff; border-color: #142840; }
+    body.theme-luxury .btn:hover, body.theme-luxury .btn.active {
+      background: #ebb937; color: #0d1624; border-color: #ebb937;
+    }
+    .btn-ar {
+      background: linear-gradient(135deg, #f3c84b 0%, #d49b1a 100%);
+      color: #0d1a29 !important; border-color: #c78f14 !important;
+    }
+
+    /* Splash & PIN Lock Overlays */
+    #overlay, #pin-overlay {
+      position: fixed; inset: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #eef2f6; gap: 14px; padding: 24px; text-align: center;
+      background: radial-gradient(circle at 50% 35%, #162942 0%, #0b1522 70%, #060b12 100%);
+      color: #eef4fa; gap: 14px; padding: 24px; text-align: center;
     }
-    body.dark #overlay { background: #0d1624; }
-    #overlay.hidden { display: none; }
-    .spinner {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 3px solid rgba(20,40,64,0.16); border-top-color: #c5911f;
-      animation: spin 0.8s linear infinite;
+    .splash-logo { width: 84px; height: 84px; filter: drop-shadow(0 8px 24px rgba(0,153,184,0.32)); }
+    .splash-brand {
+      font-size: 15px; font-weight: 800; letter-spacing: 0.1em;
+      color: #ebb937; text-transform: uppercase;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-sub { font-size: 11.5px; color: #9eb3ca; margin-top: -8px; }
+    .prog-wrap {
+      width: 210px; height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); overflow: hidden;
+    }
+    .prog-bar {
+      height: 100%; width: 12%; border-radius: 999px;
+      background: linear-gradient(90deg, #00a5c4, #ebb937);
+      transition: width 0.25s ease;
+    }
     .drop-box {
-      border: 1.5px dashed rgba(197,145,31,0.65); border-radius: 12px;
-      padding: 20px 24px; max-width: 360px; background: rgba(255,255,255,0.7);
+      border: 1.5px dashed rgba(235,185,55,0.55); border-radius: 12px;
+      padding: 18px 22px; max-width: 340px; background: rgba(255,255,255,0.04);
     }
-    body.dark .drop-box { background: rgba(255,255,255,0.03); }
     .drop-box label {
       display: inline-block; margin-top: 10px;
-      background: #ebb937; color: #0d1624; font-weight: 700;
+      background: #ebb937; color: #0d1624; font-weight: 800;
       padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
     .drop-box input { display: none; }
+
+    /* PIN Card */
+    .pin-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(235,185,55,0.35);
+      border-radius: 16px; padding: 22px 20px; width: min(300px, 88vw);
+      backdrop-filter: blur(12px);
+    }
+    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 18px; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #ebb937; background: transparent;
+      transition: background 0.15s;
+    }
+    .pin-dot.filled { background: #ebb937; }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pin-key {
+      padding: 12px 0; border-radius: 10px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .pin-key:active { background: #ebb937; color: #0d1624; }
+    #pin-err { font-size: 12px; color: #ff7a7a; min-height: 16px; margin-top: 8px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 40;
+      background: rgba(12,24,40,0.92); color: #ffd970;
+      border: 1px solid rgba(235,185,55,0.5);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      pointer-events: none; max-width: 90vw; text-align: center;
+    }
     .hidden { display: none !important; }
     .footer-contact {
       position: fixed; bottom: 14px; right: 14px; z-index: 8;
       font-size: 10px; color: #5c7088; display: none;
     }
-    @media (min-width: 720px) { .footer-contact { display: block; } }
+    @media (min-width: 760px) { .footer-contact { display: block; } }
   </style>
   <script type="importmap">
     {
@@ -144,37 +283,99 @@
   <div id="canvas-wrap"></div>
 
   <header>
-    <div class="brand">
-      <div class="brand-tag">MK the Reverse Engineer — 3D View</div>
-      <div id="model-title">Loading 3D model...</div>
-      <div id="model-meta">RealView Preview</div>
+    <div class="brand-row">
+      <!-- MK Branded SVG Emblem -->
+      <svg class="mk-mini-logo" viewBox="0 0 100 100" aria-label="MK Logo">
+        <polygon points="50,3 88,20 97,50 88,80 50,97 12,80 3,50 12,20" fill="#0b1a2b" stroke="#00a8c8" stroke-width="4.5"/>
+        <polygon points="50,12 81,25 88,50 81,75 50,88 19,75 12,50 19,25" fill="none" stroke="#ebb937" stroke-width="3.2"/>
+        <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">MK</text>
+      </svg>
+      <div class="brand">
+        <div class="brand-tag">MK the Reverse Engineer</div>
+        <div id="model-title">Loading 3D...</div>
+        <div id="model-meta">RealView 3D Studio</div>
+      </div>
     </div>
-    <a class="badge" href="tel:9953763803">Call: 9953763803</a>
+    <div class="header-right">
+      <a class="call-badge" href="tel:9953763803">Call: 9953763803</a>
+      <div class="spec-pills">
+        <span class="spec-pill hidden" id="weight-pill"></span>
+        <button class="spec-pill unit-pill" id="btnUnit" title="Toggle mm / inch">mm</button>
+      </div>
+    </div>
   </header>
 
-  <div class="hint">1 finger: Rotate &bull; Pinch: Zoom &bull; 2 fingers: Pan</div>
+  <div id="measure-banner" class="hidden">
+    <span id="measure-text">Tap 2 points on model</span>
+    <button id="btnClearMeasure">Clear</button>
+  </div>
+  <div id="measure-label" class="measure-3d-label hidden">0.0 mm</div>
+
+  <aside id="parts-drawer" class="hidden">
+    <div class="drawer-head">
+      <span id="parts-count">Parts</span>
+      <div class="drawer-head-btns">
+        <button id="btnShowAll">Show All</button>
+        <button id="btnCloseParts">✕</button>
+      </div>
+    </div>
+    <div class="drawer-list" id="parts-list"></div>
+  </aside>
+
+  <div class="hint" id="hint-bar">1 finger: Rotate &bull; Pinch: Zoom &bull; 2 fingers: Pan</div>
 
   <div class="toolbar">
-    <button class="btn" id="btnReset">Reset</button>
-    <button class="btn" id="btnSpin">Spin</button>
+    <button class="btn btn-ar" id="btnAR">AR</button>
+    <button class="btn" id="btnParts">Parts</button>
+    <button class="btn" id="btnMeasure">Measure</button>
+    <button class="btn" id="btnTheme">Showroom</button>
     <button class="btn active" id="btnEdges">Edges</button>
-    <button class="btn" id="btnTheme">Dark</button>
-    <button class="btn" id="btnWire">Wire</button>
+    <button class="btn" id="btnSpin">Spin</button>
+    <button class="btn" id="btnReset">Reset</button>
     <button class="btn" id="btnFull">Full</button>
   </div>
 
   <div class="footer-contact">manishkumarg094@gmail.com</div>
+  <div id="toast" class="hidden"></div>
 
+  <!-- Branded Loading Splash -->
   <div id="overlay">
-    <div class="spinner" id="spinner"></div>
-    <div id="status-text" style="font-size:14px;color:#334a63;">Preparing 3D viewer...</div>
+    <svg class="splash-logo" viewBox="0 0 100 100">
+      <polygon points="50,3 88,20 97,50 88,80 50,97 12,80 3,50 12,20" fill="#0b1a2b" stroke="#00a8c8" stroke-width="4.5"/>
+      <polygon points="50,12 81,25 88,50 81,75 50,88 19,75 12,50 19,25" fill="none" stroke="#ebb937" stroke-width="3.2"/>
+      <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">MK</text>
+    </svg>
+    <div class="splash-brand">MK the Reverse Engineer</div>
+    <div class="splash-sub">RealView 3D Studio</div>
+    <div class="prog-wrap" id="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+    <div id="status-text" style="font-size:13px;color:#cfdbe8;">Preparing photorealistic studio...</div>
     <div class="drop-box hidden" id="drop-box">
-      <div style="font-size:14px;font-weight:700;color:#a9770e;">Local Test Mode</div>
-      <div style="font-size:12px;color:#475b73;margin-top:6px;">
-        QR link mein koi model ID nahi hai. Test karne ke liye apni <b>.GLB</b> ya <b>.STL</b> file select karein.
+      <div style="font-size:14px;font-weight:700;color:#ebb937;">Local Test Mode</div>
+      <div style="font-size:12px;color:#b8c7d9;margin-top:6px;">
+        Test karne ke liye apni <b>.GLB</b> ya <b>.STL</b> file select karein.
       </div>
       <label for="fileInput">Choose .GLB / .STL File</label>
       <input type="file" id="fileInput" accept=".glb,.gltf,.stl" />
+    </div>
+  </div>
+
+  <!-- Optional 4-digit PIN Lock Overlay -->
+  <div id="pin-overlay" class="hidden">
+    <div class="pin-card">
+      <div style="font-size:13px;font-weight:800;color:#ebb937;letter-spacing:0.06em;">PROTECTED 3D VIEW</div>
+      <div id="pin-title" style="font-size:14px;font-weight:700;margin-top:4px;">Enter 4-Digit PIN</div>
+      <div class="pin-dots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad" id="pin-pad">
+        <button class="pin-key" data-k="1">1</button><button class="pin-key" data-k="2">2</button><button class="pin-key" data-k="3">3</button>
+        <button class="pin-key" data-k="4">4</button><button class="pin-key" data-k="5">5</button><button class="pin-key" data-k="6">6</button>
+        <button class="pin-key" data-k="7">7</button><button class="pin-key" data-k="8">8</button><button class="pin-key" data-k="9">9</button>
+        <button class="pin-key" data-k="C" style="font-size:13px;color:#ebb937;">CLR</button>
+        <button class="pin-key" data-k="0">0</button>
+        <button class="pin-key" data-k="B" style="font-size:14px;">⌫</button>
+      </div>
+      <div id="pin-err"></div>
     </div>
   </div>
 
@@ -184,82 +385,216 @@
     import { STLLoader } from 'three/addons/loaders/STLLoader.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay');
-    const spinner = document.getElementById('spinner');
+    const progWrap = document.getElementById('prog-wrap');
+    const progBar = document.getElementById('prog-bar');
     const statusText = document.getElementById('status-text');
     const dropBox = document.getElementById('drop-box');
     const titleEl = document.getElementById('model-title');
     const metaEl = document.getElementById('model-meta');
+    const weightPill = document.getElementById('weight-pill');
+    const toastEl = document.getElementById('toast');
 
+    function showToast(msg, ms = 2600) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add('hidden'), ms);
+    }
+
+    // --- Renderer: Photorealistic ACES Filmic Studio ---
     const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100000);
-    camera.position.set(3, 1.5, 4);
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.01, 100000);
+    camera.position.set(3, 1.4, 4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 1.02;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
-    // Real studio reflections (makes bronze/brass/steel shine like SolidWorks RealView!)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.85;
+    // --- Custom KeyShot/Visualize-Style Procedural Softbox Studio Environment ---
+    function createSoftboxEnvMap(mode = 'showroom') {
+      const envScene = new THREE.Scene();
+      const baseColor = mode === 'luxury' ? 0x0a0f18 : (mode === 'warm' ? 0x453b2f : 0x263140);
+      envScene.background = new THREE.Color(baseColor);
+
+      const addPanel = (color, intensity, pos, rot, sx, sy) => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(color).multiplyScalar(intensity),
+          side: THREE.DoubleSide
+        });
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), mat);
+        m.position.set(...pos);
+        m.rotation.set(...rot);
+        envScene.add(m);
+      };
+
+      // Huge overhead key softbox (gives crisp top highlight across bent edges!)
+      addPanel(0xfffaf0, mode === 'luxury' ? 4.8 : 3.8, [0, 9, 1], [Math.PI / 2, 0, 0], 12, 8);
+      // Tall right warm strip light (jewelry-like metallic bronze reflections!)
+      addPanel(0xffe6bf, mode === 'luxury' ? 5.2 : 3.5, [9, 3.5, 4], [0, -Math.PI / 2.2, 0], 4.5, 10);
+      // Tall left cool strip light (rich steel blue-grey contrast!)
+      addPanel(0xc8e1ff, mode === 'luxury' ? 4.2 : 3.2, [-9, 3.8, 3], [0, Math.PI / 2.2, 0], 5.5, 10);
+      // Back rim strip (separates edges sharply from background!)
+      addPanel(0xffffff, mode === 'luxury' ? 3.8 : 2.5, [0, 4.5, -10], [0, 0, 0], 14, 3.5);
+      // Subtle front fill card (keeps front arches legible without blowing out)
+      addPanel(0xeef4ff, mode === 'luxury' ? 1.8 : 2.2, [0, 2, 11], [0, Math.PI, 0], 12, 5);
+      // Dark horizon reflection band (creates real glossy metal dark/light sheen!)
+      const bandColor = mode === 'luxury' ? 0x05070b : 0x1b2430;
+      const band = new THREE.Mesh(
+        new THREE.CylinderGeometry(12, 12, 2.2, 32, 1, true),
+        new THREE.MeshBasicMaterial({ color: bandColor, side: THREE.BackSide })
+      );
+      band.position.y = 0.2;
+      envScene.add(band);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const tex = pmrem.fromScene(envScene, 0.035).texture;
+      pmrem.dispose();
+      return tex;
+    }
+
+    let envTex = createSoftboxEnvMap('showroom');
+    scene.environment = envTex;
+    scene.environmentIntensity = 1.05;
+
+    // --- Subtle Brushed Metal Micro-Grain Bump & Roughness Map ---
+    function createBrushedTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y++) {
+        const v = 112 + Math.floor(Math.random() * 34);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(0, y, 256, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+    const brushedTex = createBrushedTexture();
+
+    // --- Lights + Soft Studio Contact Shadow ---
+    const hemiLight = new THREE.HemisphereLight(0xf6f9ff, 0x5c6878, 0.55);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.8);
+    keyLight.position.set(6, 10, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.015;
+    keyLight.shadow.radius = 5;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xc2dcfa, 0.65);
+    fillLight.position.set(-7, 4, 5);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffdfb0, 0.9);
+    rimLight.position.set(-3, 5, -9);
+    scene.add(rimLight);
+
+    // Shadow catcher + soft radial ambient occlusion contact blob under model
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.24 });
+    const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    function createContactShadowTex() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 18, 128, 128, 124);
+      g.addColorStop(0, 'rgba(0,0,0,0.34)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0.12)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    const contactPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: createContactShadowTex(), transparent: true, depthWrite: false, opacity: 0.85 })
+    );
+    contactPlane.rotation.x = -Math.PI / 2;
+    scene.add(contactPlane);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.autoRotate = false;
-    controls.autoRotateSpeed = 1.6;
-
-    // Balanced RealView studio lighting (prevents white blowout, preserves bronze + steel contrast!)
-    const hemiLight = new THREE.HemisphereLight(0xeef3fa, 0x6f7e91, 0.6);
-    scene.add(hemiLight);
-
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.45);
-    keyLight.position.set(6, 10, 8);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.02;
-    keyLight.shadow.radius = 4;
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0xc9dcf5, 0.65);
-    fillLight.position.set(-7, 4, 5);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xffdfb0, 0.6);
-    rimLight.position.set(-3, 5, -9);
-    scene.add(rimLight);
-
-    // Soft transparent ground shadow plane (just like SolidWorks!)
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.22 });
-    const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
-    shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.receiveShadow = true;
-    scene.add(shadowPlane);
+    controls.autoRotateSpeed = 1.5;
 
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
+    // State
     let currentRoot = null;
+    let currentMeta = null;
+    let currentFileUrl = null;
+    let currentExt = 'glb';
+    let unitsToMm = 1000; // GLB from SolidWorks = meters (1 = 1000 mm); STL = mm
+    let useInches = false;
     let edgeLines = [];
-    let wireframeOn = false;
+    let partEntries = [];
+    let selectedPartIdx = -1;
     let edgesOn = true;
-    let darkMode = false;
-    let initialCamPos = new THREE.Vector3(3, 1.5, 4);
+    let themeMode = 'showroom'; // showroom | luxury | warm
+    let initialCamPos = new THREE.Vector3(3, 1.4, 4);
     let initialTarget = new THREE.Vector3(0, 0, 0);
+    let modelMaxDim = 1;
+
+    // Measurement state
+    let measureActive = false;
+    let measurePts = [];
+    let measureMarkers = [];
+    let measureLine = null;
+    const measureLabel = document.getElementById('measure-label');
+    const measureBanner = document.getElementById('measure-banner');
+    const measureText = document.getElementById('measure-text');
+
+    function formatLen(mm) {
+      return useInches ? `${(mm / 25.4).toFixed(2)} in` : `${mm.toFixed(1)} mm`;
+    }
+
+    function updateHeaderMeta() {
+      if (!currentMeta) return;
+      const parts = [];
+      if (currentMeta.client) parts.push(`Client: ${currentMeta.client}`);
+      if (currentMeta.size) {
+        if (useInches) {
+          const inchMatch = currentMeta.size.match(/\(([^)]+in)\)/i);
+          parts.push(inchMatch ? inchMatch[1] : currentMeta.size);
+        } else {
+          parts.push(currentMeta.size.split('(')[0].trim());
+        }
+      }
+      if (currentMeta.date) parts.push(currentMeta.date);
+      metaEl.textContent = parts.join('  |  ') || 'RealView 3D Studio';
+
+      if (currentMeta.weightKg && Number(currentMeta.weightKg) > 0) {
+        const kg = Number(currentMeta.weightKg);
+        weightPill.textContent = useInches ? `${(kg * 2.20462).toFixed(1)} lb` : `${kg.toFixed(1)} kg`;
+        weightPill.classList.remove('hidden');
+      } else {
+        weightPill.classList.add('hidden');
+      }
+    }
 
     function clearModel() {
       if (currentRoot) {
@@ -267,20 +602,86 @@
         currentRoot = null;
       }
       edgeLines = [];
+      partEntries = [];
+      selectedPartIdx = -1;
+      clearMeasurements();
     }
 
-    function addCreaseEdges(mesh, thresholdDeg, opacity) {
+    function clearMeasurements() {
+      measurePts = [];
+      measureMarkers.forEach(m => scene.remove(m));
+      measureMarkers = [];
+      if (measureLine) { scene.remove(measureLine); measureLine = null; }
+      measureLabel.classList.add('hidden');
+      if (measureActive) measureText.textContent = 'Tap 2 points on model';
+    }
+
+    function updateMeasureLabelPos() {
+      if (measurePts.length !== 2 || measureLabel.classList.contains('hidden')) return;
+      const mid = new THREE.Vector3().addVectors(measurePts[0], measurePts[1]).multiplyScalar(0.5);
+      const proj = mid.clone().project(camera);
+      const x = (proj.x * 0.5 + 0.5) * window.innerWidth;
+      const y = (-proj.y * 0.5 + 0.5) * window.innerHeight;
+      measureLabel.style.left = `${x}px`;
+      measureLabel.style.top = `${y}px`;
+      const distMm = measurePts[0].distanceTo(measurePts[1]) * unitsToMm;
+      const lbl = formatLen(distMm);
+      measureLabel.textContent = lbl;
+      measureText.textContent = `Distance: ${lbl}`;
+    }
+
+    function addCreaseEdges(mesh, thresholdDeg = 38, opacity = 0.28) {
       if (!mesh.geometry) return;
       const eGeo = new THREE.EdgesGeometry(mesh.geometry, thresholdDeg);
       const eMat = new THREE.LineBasicMaterial({
-        color: darkMode ? 0x111822 : 0x1a222d,
+        color: themeMode === 'luxury' ? 0x05080d : 0x1a222d,
         transparent: true,
         opacity
       });
       const line = new THREE.LineSegments(eGeo, eMat);
-      line.visible = edgesOn && !wireframeOn;
+      line.visible = edgesOn;
       mesh.add(line);
       edgeLines.push(line);
+    }
+
+    // Smart SolidWorks GLB material enhancer (turns flat CAD colors into rich KeyShot metals!)
+    function enhanceMaterial(mat) {
+      if (!mat || !mat.isMeshStandardMaterial) return mat;
+      const clone = mat.clone();
+      clone.side = THREE.DoubleSide;
+      const c = clone.color || new THREE.Color(0x999999);
+      const hsl = {};
+      c.getHSL(hsl);
+
+      const isWarmMetal = (hsl.h >= 0.04 && hsl.h <= 0.16 && hsl.s >= 0.18); // bronze/brass/gold/copper
+      const isDarkMetal = (hsl.l < 0.26);
+      const isNeutral = (hsl.s < 0.16);
+
+      if (isWarmMetal) {
+        // Rich brushed bronze / brass / gold
+        clone.metalness = Math.max(clone.metalness || 0, 0.86);
+        clone.roughness = 0.28;
+        clone.envMapIntensity = 1.35;
+        clone.bumpMap = brushedTex;
+        clone.bumpScale = 0.00035;
+        clone.color.multiplyScalar(0.95);
+      } else if (isDarkMetal) {
+        // Anodized dark bronze / gunmetal
+        clone.metalness = Math.max(clone.metalness || 0, 0.78);
+        clone.roughness = 0.34;
+        clone.envMapIntensity = 1.25;
+      } else if (isNeutral && hsl.l > 0.45) {
+        // Cool satin steel / powder-coat backing panels (no white blowout!)
+        clone.metalness = Math.max(clone.metalness || 0, 0.32);
+        clone.roughness = 0.38;
+        clone.envMapIntensity = 0.95;
+        if (hsl.l > 0.75) clone.color.multiplyScalar(0.86);
+      } else {
+        clone.envMapIntensity = 1.05;
+        clone.roughness = Math.min(clone.roughness || 0.42, 0.48);
+      }
+      clone.needsUpdate = true;
+      return clone;
     }
 
     function fitCamera(object) {
@@ -288,119 +689,210 @@
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+      modelMaxDim = maxDim;
 
       object.position.sub(center);
 
-      // Update soft ground shadow plane & shadow frustum cleanly
-      shadowPlane.position.set(0, -size.y / 2 - maxDim * 0.003, 0);
-      shadowPlane.scale.set(maxDim * 6, maxDim * 6, 1);
+      // Ground contact shadow plane
+      const floorY = -size.y / 2 - maxDim * 0.004;
+      shadowPlane.position.set(0, floorY, 0);
+      shadowPlane.scale.set(maxDim * 7, maxDim * 7, 1);
 
-      keyLight.position.set(maxDim * 1.4, maxDim * 2.2, maxDim * 1.8);
+      contactPlane.position.set(0, floorY + maxDim * 0.001, 0);
+      contactPlane.scale.set(size.x * 1.45, Math.max(size.z * 2.2, maxDim * 0.9), 1);
+
+      // Studio light rig scaled cleanly to model size
+      keyLight.position.set(maxDim * 1.3, maxDim * 2.1, maxDim * 1.7);
       keyLight.shadow.camera.near = maxDim * 0.1;
-      keyLight.shadow.camera.far = maxDim * 10;
-      const d = maxDim * 1.6;
-      keyLight.shadow.camera.left = -d;
-      keyLight.shadow.camera.right = d;
-      keyLight.shadow.camera.top = d;
-      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.camera.far = maxDim * 12;
+      const d = maxDim * 1.65;
+      keyLight.shadow.camera.left = -d; keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d; keyLight.shadow.camera.bottom = -d;
       keyLight.shadow.camera.updateProjectionMatrix();
 
-      fillLight.position.set(-maxDim * 1.8, maxDim * 0.9, maxDim * 1.3);
-      rimLight.position.set(-maxDim * 0.8, maxDim * 1.2, -maxDim * 2.0);
+      fillLight.position.set(-maxDim * 1.7, maxDim * 0.9, maxDim * 1.3);
+      rimLight.position.set(-maxDim * 0.7, maxDim * 1.2, -maxDim * 2.0);
 
-      // Fit ENTIRE model cleanly on both portrait phones AND landscape desktops!
+      // Fit wide models cleanly on BOTH portrait phones and desktop
       const vFov = camera.fov * (Math.PI / 180);
       const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.35));
       const fitV = (size.y / 2) / Math.tan(vFov / 2);
       const fitH = (Math.max(size.x, size.z) / 2) / Math.tan(hFov / 2);
-      const fitDist = Math.max(fitV, fitH) * 1.45;
-      camera.near = Math.max(maxDim / 5000, 0.001);
+      const fitDist = Math.max(fitV, fitH) * 1.48;
+
+      camera.near = Math.max(maxDim / 6000, 0.001);
       camera.far = maxDim * 60;
       camera.updateProjectionMatrix();
 
       initialTarget.set(0, 0, 0);
-      initialCamPos.set(fitDist * 0.42, fitDist * 0.22, fitDist * 0.92);
+      initialCamPos.set(fitDist * 0.44, fitDist * 0.2, fitDist * 0.92);
       camera.position.copy(initialCamPos);
       controls.target.copy(initialTarget);
       controls.maxDistance = maxDim * 10;
-      controls.minDistance = maxDim * 0.18;
+      controls.minDistance = maxDim * 0.16;
       controls.update();
     }
 
-    function applyWireframe() {
-      if (!currentRoot) return;
-      currentRoot.traverse(node => {
-        if (node.isMesh && node.material) {
-          const mats = Array.isArray(node.material) ? node.material : [node.material];
-          mats.forEach(m => { m.wireframe = wireframeOn; });
-        }
-      });
-      edgeLines.forEach(l => { l.visible = edgesOn && !wireframeOn; });
+    function cleanMeshName(raw, fallbackIdx) {
+      let s = (raw || '').trim();
+      if (!s || /^mesh(_\d+)?$/i.test(s) || /^node(_\d+)?$/i.test(s)) return `Part ${fallbackIdx + 1}`;
+      s = s.replace(/_Base-Flange\d*/gi, '').replace(/_+/g, ' ').trim();
+      return s || `Part ${fallbackIdx + 1}`;
     }
 
-    function applyEdges() {
-      edgeLines.forEach(l => {
-        l.visible = edgesOn && !wireframeOn;
-        l.material.color.setHex(darkMode ? 0x0b1018 : 0x1a222d);
+    function buildPartsDrawer() {
+      const list = document.getElementById('parts-list');
+      list.innerHTML = '';
+      document.getElementById('parts-count').textContent = `Parts (${partEntries.length})`;
+      partEntries.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'part-row' + (p.mesh.visible ? '' : ' hidden-part') + (selectedPartIdx === idx ? ' selected' : '');
+        const name = document.createElement('span');
+        name.className = 'part-name';
+        name.textContent = p.name;
+        name.onclick = () => toggleHighlightPart(idx);
+        const eye = document.createElement('button');
+        eye.className = 'eye-btn';
+        eye.textContent = p.mesh.visible ? '👁' : '🚫';
+        eye.title = 'Hide / Show';
+        eye.onclick = (e) => {
+          e.stopPropagation();
+          p.mesh.visible = !p.mesh.visible;
+          buildPartsDrawer();
+        };
+        row.appendChild(name);
+        row.appendChild(eye);
+        list.appendChild(row);
       });
+    }
+
+    function toggleHighlightPart(idx) {
+      if (selectedPartIdx === idx) {
+        selectedPartIdx = -1;
+        partEntries.forEach(p => {
+          const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
+          mats.forEach(m => { if (m) { m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true; } });
+        });
+      } else {
+        selectedPartIdx = idx;
+        partEntries.forEach((p, i) => {
+          const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
+          mats.forEach(m => {
+            if (!m) return;
+            if (i === idx) {
+              m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true;
+            } else {
+              m.transparent = true; m.opacity = 0.16; m.depthWrite = false;
+            }
+          });
+        });
+      }
+      buildPartsDrawer();
     }
 
     function addStlGeometry(geometry) {
       clearModel();
+      unitsToMm = 1; // SolidWorks STL export = mm
       geometry.computeVertexNormals();
-
-      // Rich brushed metallic bronze finish with real studio reflections
       const mat = new THREE.MeshStandardMaterial({
-        color: 0xa8824c,
-        metalness: 0.72,
-        roughness: 0.28,
-        envMapIntensity: 1.35,
+        color: 0xb08444, metalness: 0.85, roughness: 0.27,
+        envMapIntensity: 1.35, bumpMap: brushedTex, bumpScale: 0.4,
         side: THREE.DoubleSide
       });
       const mesh = new THREE.Mesh(geometry, mat);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
-      addCreaseEdges(mesh, 26, 0.5);
+      addCreaseEdges(mesh, 30, 0.34);
 
       const group = new THREE.Group();
       group.add(mesh);
       group.rotation.x = -Math.PI / 2;
 
+      partEntries = [{ name: currentMeta?.title || 'Part 1', mesh, origTrans: false, origOpacity: 1 }];
       currentRoot = group;
       scene.add(group);
       fitCamera(group);
-      applyWireframe();
+      buildPartsDrawer();
       overlay.classList.add('hidden');
     }
 
     function addGltfScene(gltfScene) {
       clearModel();
+      // Detect units cleanly: SolidWorks GLB is meters (1 = 1000 mm)
+      const tmpBox = new THREE.Box3().setFromObject(gltfScene);
+      const tmpSize = tmpBox.getSize(new THREE.Vector3());
+      const tmpMax = Math.max(tmpSize.x, tmpSize.y, tmpSize.z);
+      unitsToMm = tmpMax < 50 ? 1000 : 1;
 
-      // Preserve exact SolidWorks colors & boost RealView studio shine
+      let idx = 0;
       gltfScene.traverse(node => {
         if (node.isMesh) {
           node.castShadow = true;
           node.receiveShadow = true;
-          const mats = Array.isArray(node.material) ? node.material : [node.material];
-          mats.forEach(m => {
-            if (!m) return;
-            m.side = THREE.DoubleSide;
-            m.envMapIntensity = 0.9;
-            if (m.metalness !== undefined && m.metalness < 0.05) {
-              // Give CAD painted/metal faces subtle crisp sheen
-              if (m.roughness !== undefined && m.roughness > 0.75) m.roughness = 0.48;
-            }
-            m.needsUpdate = true;
+          if (Array.isArray(node.material)) {
+            node.material = node.material.map(m => enhanceMaterial(m));
+          } else {
+            node.material = enhanceMaterial(node.material);
+          }
+          addCreaseEdges(node, 40, 0.26);
+          const firstMat = Array.isArray(node.material) ? node.material[0] : node.material;
+          const pName = cleanMeshName(node.name || node.parent?.name, idx++);
+          partEntries.push({
+            name: pName, mesh: node,
+            origTrans: !!firstMat?.transparent,
+            origOpacity: firstMat?.opacity ?? 1
           });
-          addCreaseEdges(node, 40, 0.3);
         }
       });
 
       currentRoot = gltfScene;
       scene.add(gltfScene);
       fitCamera(gltfScene);
-      applyWireframe();
+      buildPartsDrawer();
       overlay.classList.add('hidden');
+    }
+
+    // --- Optional 4-digit PIN Lock (SHA-256) ---
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function askPin(expectedHash, title) {
+      return new Promise(resolve => {
+        const pinOverlay = document.getElementById('pin-overlay');
+        const dots = pinOverlay.querySelectorAll('.pin-dot');
+        const err = document.getElementById('pin-err');
+        document.getElementById('pin-title').textContent = title ? `PIN for ${title}` : 'Enter 4-Digit PIN';
+        pinOverlay.classList.remove('hidden');
+        overlay.classList.add('hidden');
+
+        let entered = '';
+        const paint = () => dots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
+        const pad = document.getElementById('pin-pad');
+        pad.onclick = async (e) => {
+          const k = e.target?.dataset?.k;
+          if (!k) return;
+          err.textContent = '';
+          if (k === 'C') entered = '';
+          else if (k === 'B') entered = entered.slice(0, -1);
+          else if (entered.length < 4) entered += k;
+          paint();
+          if (entered.length === 4) {
+            const h = await sha256Hex(entered);
+            if (h.toLowerCase() === expectedHash.toLowerCase()) {
+              pinOverlay.classList.add('hidden');
+              overlay.classList.remove('hidden');
+              resolve(true);
+            } else {
+              err.textContent = 'Galat PIN — dobara try karein.';
+              entered = '';
+              setTimeout(paint, 180);
+            }
+          }
+        };
+      });
     }
 
     async function loadById(modelId) {
@@ -409,44 +901,39 @@
 
       try {
         statusText.textContent = 'Loading model info...';
+        progBar.style.width = '20%';
         let meta = null;
         try {
-          const metaRes = await fetch(`./models/${safeId}.json`, { cache: 'no-store' });
-          if (metaRes.ok) meta = await metaRes.json();
+          const res = await fetch(`./models/${safeId}.json`, { cache: 'no-store' });
+          if (res.ok) meta = await res.json();
         } catch (_) {}
 
-        if (meta) {
-          titleEl.textContent = meta.title || safeId;
-          const parts = [];
-          if (meta.client) parts.push(`Client: ${meta.client}`);
-          if (meta.size) parts.push(meta.size);
-          if (meta.date) parts.push(meta.date);
-          metaEl.textContent = parts.join('  |  ') || 'RealView 3D Preview';
-        } else {
-          titleEl.textContent = safeId;
+        currentMeta = meta || { title: safeId };
+        titleEl.textContent = currentMeta.title || safeId;
+        updateHeaderMeta();
+
+        if (meta && meta.pinHash) {
+          await askPin(meta.pinHash, meta.title || safeId);
         }
 
-        const ext = (meta && meta.file) ? meta.file.split('.').pop().toLowerCase() : 'stl';
-        const fileUrl = (meta && meta.file) ? `./models/${meta.file}` : `./models/${safeId}.stl`;
-        statusText.textContent = 'Downloading 3D model...';
+        currentExt = (meta && meta.file) ? meta.file.split('.').pop().toLowerCase() : 'glb';
+        currentFileUrl = (meta && meta.file) ? `./models/${meta.file}` : `./models/${safeId}.glb`;
+        statusText.textContent = 'Rendering photorealistic 3D...';
+        progBar.style.width = '45%';
 
-        if (ext === 'glb' || ext === 'gltf') {
+        if (currentExt === 'glb' || currentExt === 'gltf') {
           gltfLoader.load(
-            fileUrl,
-            gltf => addGltfScene(gltf.scene),
-            xhr => {
-              if (xhr.total) statusText.textContent = `Loading 3D... ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
-            },
-            err => showError('3D GLB file load nahi hui: ' + (err.message || err))
+            currentFileUrl,
+            gltf => { progBar.style.width = '100%'; addGltfScene(gltf.scene); },
+            xhr => { if (xhr.total) progBar.style.width = `${Math.min(95, 45 + Math.round((xhr.loaded / xhr.total) * 50))}%`; },
+            err => showError('3D GLB load nahi hui: ' + (err.message || err))
           );
         } else {
           new STLLoader().load(
-            fileUrl,
-            geom => addStlGeometry(geom),
-            xhr => {
-              if (xhr.total) statusText.textContent = `Loading 3D... ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
-            },
-            err => showError('3D STL file load nahi hui: ' + (err.message || err))
+            currentFileUrl,
+            geom => { progBar.style.width = '100%'; addStlGeometry(geom); },
+            xhr => { if (xhr.total) progBar.style.width = `${Math.min(95, 45 + Math.round((xhr.loaded / xhr.total) * 50))}%`; },
+            err => showError('3D STL load nahi hui: ' + (err.message || err))
           );
         }
       } catch (e) {
@@ -455,80 +942,198 @@
     }
 
     function showError(msg) {
-      spinner.style.display = 'none';
+      progWrap.classList.add('hidden');
       statusText.textContent = msg;
       dropBox.classList.remove('hidden');
     }
-
     function showDropMode() {
-      spinner.style.display = 'none';
-      titleEl.textContent = '3D Viewer Ready';
-      metaEl.textContent = 'Select a local .GLB or .STL file to preview';
+      progWrap.classList.add('hidden');
+      titleEl.textContent = '3D Studio Ready';
+      metaEl.textContent = 'Select a .GLB or .STL file to render';
       statusText.textContent = '';
       dropBox.classList.remove('hidden');
     }
 
     document.getElementById('fileInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      handleLocalFile(file);
+      if (e.target.files[0]) handleLocalFile(e.target.files[0]);
     });
-
     window.addEventListener('dragover', e => e.preventDefault());
     window.addEventListener('drop', e => {
       e.preventDefault();
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleLocalFile(e.dataTransfer.files[0]);
-      }
+      if (e.dataTransfer.files?.[0]) handleLocalFile(e.dataTransfer.files[0]);
     });
 
     function handleLocalFile(file) {
       overlay.classList.remove('hidden');
       dropBox.classList.add('hidden');
-      spinner.style.display = 'block';
-      statusText.textContent = 'Loading ' + file.name + '...';
+      progWrap.classList.remove('hidden');
+      progBar.style.width = '60%';
+      currentMeta = { title: file.name };
       titleEl.textContent = file.name;
-      metaEl.textContent = 'Local RealView preview';
-
+      metaEl.textContent = 'Local RealView Render';
       const reader = new FileReader();
       const lower = file.name.toLowerCase();
       reader.onload = () => {
         if (lower.endsWith('.glb') || lower.endsWith('.gltf')) {
+          currentExt = 'glb';
           gltfLoader.parse(reader.result, '', gltf => addGltfScene(gltf.scene), err => showError(err.message || 'Parse failed'));
         } else {
-          const geom = new STLLoader().parse(reader.result);
-          addStlGeometry(geom);
+          currentExt = 'stl';
+          addStlGeometry(new STLLoader().parse(reader.result));
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
-    // Toolbar controls
+    // --- Tap-to-Measure Raycasting (ignores drags/rotations!) ---
+    const raycaster = new THREE.Raycaster();
+    let downX = 0, downY = 0;
+    renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (!measureActive || !currentRoot) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      const mouse = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(mouse, camera);
+      const targets = partEntries.filter(p => p.mesh.visible).map(p => p.mesh);
+      const hits = raycaster.intersectObjects(targets, false);
+      if (!hits.length) return;
+
+      const pt = hits[0].point.clone();
+      if (measurePts.length >= 2) clearMeasurements();
+      measurePts.push(pt);
+
+      const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(modelMaxDim * 0.014, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xebb937, depthTest: false })
+      );
+      dot.position.copy(pt);
+      dot.renderOrder = 999;
+      scene.add(dot);
+      measureMarkers.push(dot);
+
+      if (measurePts.length === 1) {
+        measureText.textContent = 'Tap 2nd point';
+      } else {
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(measurePts);
+        measureLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xebb937, depthTest: false }));
+        measureLine.renderOrder = 998;
+        scene.add(measureLine);
+        measureLabel.classList.remove('hidden');
+        updateMeasureLabelPos();
+      }
+    });
+
+    // --- AR Mode (Android Scene Viewer + iOS Quick Look USDZ) ---
+    document.getElementById('btnAR').onclick = async () => {
+      if (!currentRoot) return;
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (isAndroid && currentFileUrl && currentExt === 'glb') {
+        const absUrl = new URL(currentFileUrl, window.location.href).href;
+        const title = encodeURIComponent(currentMeta?.title || 'MK 3D Model');
+        const fallback = encodeURIComponent(window.location.href);
+        const intent = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(absUrl)}&mode=ar_only&title=${title}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${fallback};end;`;
+        window.location.href = intent;
+        return;
+      }
+
+      if (isIOS) {
+        showToast('Preparing AR model for iPhone...', 3500);
+        try {
+          const exporter = new USDZExporter();
+          const arr = await exporter.parse(currentRoot);
+          const blob = new Blob([arr], { type: 'model/vnd.usdz+zip' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.setAttribute('rel', 'ar');
+          a.setAttribute('href', url);
+          a.appendChild(document.createElement('img'));
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+        } catch (err) {
+          showToast('AR export error: ' + (err.message || err));
+        }
+        return;
+      }
+
+      showToast('AR Mode ke liye is page ko Android ya iPhone par open karein!');
+    };
+
+    // --- Toolbar Buttons ---
+    document.getElementById('btnUnit').onclick = (e) => {
+      useInches = !useInches;
+      e.target.textContent = useInches ? 'in' : 'mm';
+      updateHeaderMeta();
+      updateMeasureLabelPos();
+    };
+    document.getElementById('btnParts').onclick = (e) => {
+      const dr = document.getElementById('parts-drawer');
+      dr.classList.toggle('hidden');
+      e.target.classList.toggle('active', !dr.classList.contains('hidden'));
+    };
+    document.getElementById('btnCloseParts').onclick = () => {
+      document.getElementById('parts-drawer').classList.add('hidden');
+      document.getElementById('btnParts').classList.remove('active');
+    };
+    document.getElementById('btnShowAll').onclick = () => {
+      selectedPartIdx = -1;
+      partEntries.forEach(p => {
+        p.mesh.visible = true;
+        const mats = Array.isArray(p.mesh.material) ? p.mesh.material : [p.mesh.material];
+        mats.forEach(m => { if (m) { m.transparent = p.origTrans; m.opacity = p.origOpacity; m.depthWrite = true; } });
+      });
+      buildPartsDrawer();
+    };
+    document.getElementById('btnMeasure').onclick = (e) => {
+      measureActive = !measureActive;
+      e.target.classList.toggle('active', measureActive);
+      measureBanner.classList.toggle('hidden', !measureActive);
+      if (!measureActive) clearMeasurements();
+      else showToast('Model par kisi bhi 2 points ko tap karein!');
+    };
+    document.getElementById('btnClearMeasure').onclick = clearMeasurements;
+
+    const themes = ['showroom', 'luxury', 'warm'];
+    const themeNames = { showroom: 'Showroom', luxury: 'Luxury', warm: 'Warm' };
+    document.getElementById('btnTheme').onclick = (e) => {
+      const next = themes[(themes.indexOf(themeMode) + 1) % themes.length];
+      themeMode = next;
+      document.body.classList.remove('theme-luxury', 'theme-warm');
+      if (next !== 'showroom') document.body.classList.add(`theme-${next}`);
+      e.target.textContent = themeNames[next];
+
+      const newEnv = createSoftboxEnvMap(next);
+      scene.environment = newEnv;
+      if (envTex) envTex.dispose();
+      envTex = newEnv;
+
+      scene.environmentIntensity = next === 'luxury' ? 1.2 : (next === 'warm' ? 1.05 : 1.0);
+      shadowMat.opacity = next === 'luxury' ? 0.5 : 0.24;
+      contactPlane.material.opacity = next === 'luxury' ? 0.95 : 0.8;
+      edgeLines.forEach(l => l.material.color.setHex(next === 'luxury' ? 0x05080d : 0x1a222d));
+    };
+
+    document.getElementById('btnEdges').onclick = (e) => {
+      edgesOn = !edgesOn;
+      e.target.classList.toggle('active', edgesOn);
+      edgeLines.forEach(l => { l.visible = edgesOn; });
+    };
+    document.getElementById('btnSpin').onclick = (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.target.classList.toggle('active', controls.autoRotate);
+    };
     document.getElementById('btnReset').onclick = () => {
       camera.position.copy(initialCamPos);
       controls.target.copy(initialTarget);
       controls.update();
-    };
-    document.getElementById('btnSpin').onclick = e => {
-      controls.autoRotate = !controls.autoRotate;
-      e.target.classList.toggle('active', controls.autoRotate);
-    };
-    document.getElementById('btnEdges').onclick = e => {
-      edgesOn = !edgesOn;
-      e.target.classList.toggle('active', edgesOn);
-      applyEdges();
-    };
-    document.getElementById('btnTheme').onclick = e => {
-      darkMode = !darkMode;
-      document.body.classList.toggle('dark', darkMode);
-      e.target.textContent = darkMode ? 'Studio' : 'Dark';
-      shadowMat.opacity = darkMode ? 0.45 : 0.22;
-      applyEdges();
-    };
-    document.getElementById('btnWire').onclick = e => {
-      wireframeOn = !wireframeOn;
-      e.target.classList.toggle('active', wireframeOn);
-      applyWireframe();
     };
     document.getElementById('btnFull').onclick = () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -545,6 +1150,7 @@
       requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
+      updateMeasureLabelPos();
     }
     animate();
 
